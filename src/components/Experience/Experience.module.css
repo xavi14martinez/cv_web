@@ -1,0 +1,122 @@
+.timeline {
+  position: relative;
+  max-width: 850px;
+  margin-left: 8px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 20px;
+  left: 20px;
+  width: 1px;
+  background: linear-gradient(var(--cyan), rgba(88, 166, 255, 0.08));
+}
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 23px;
+  margin-bottom: 24px;
+}
+.marker {
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--cyan);
+  background: #102338;
+  border: 1px solid rgba(84, 214, 232, 0.25);
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 25px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.top h3 {
+  margin: 0 0 5px;
+  font-size: 1.1rem;
+}
+.company {
+  color: var(--cyan);
+  margin: 0;
+  font-size: 0.87rem;
+}
+.period {
+  color: var(--muted);
+  font:
+    0.7rem "DM Mono",
+    monospace;
+  white-space: nowrap;
+}
+.description {
+  color: #b4c0d1;
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+.card ul {
+  padding-left: 19px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.9;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.tag {
+  padding: 6px 9px;
+  color: #a9c5e8;
+  background: rgba(88, 166, 255, 0.08);
+  border: 1px solid rgba(88, 166, 255, 0.13);
+  border-radius: 5px;
+  font:
+    0.65rem "DM Mono",
+    monospace;
+}
+.recommendation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.recommendation:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  .top {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .item {
+    gap: 13px;
+    grid-template-columns: 36px 1fr;
+  }
+  .marker {
+    width: 36px;
+    height: 36px;
+  }
+  .timeline::before {
+    left: 17px;
+  }
+  .card {
+    padding: 19px;
+  }
+}

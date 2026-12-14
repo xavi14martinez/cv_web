@@ -1,6 +1,7 @@
 import { BriefcaseBusiness, FileText } from "lucide-react";
-import { useI18n } from "../i18n/LanguageProvider";
-import SectionTitle from "./SectionTitle";
+import { useI18n } from "../../i18n/LanguageProvider";
+import SectionTitle from "../SectionTitle/SectionTitle";
+import styles from "./Experience.module.css";
 
 export default function Experience() {
   const { profile, copy } = useI18n();
@@ -14,23 +15,23 @@ export default function Experience() {
           description={copy.experience.description}
         />
 
-        <div className="timeline">
+        <div className={styles.timeline}>
           {profile.experience.map((job) => (
-            <article className="timeline-item" key={`${job.company}-${job.role}`}>
-              <div className="timeline-marker">
+            <article className={styles.item} key={`${job.company}-${job.role}`}>
+              <div className={styles.marker}>
                 <BriefcaseBusiness size={18} />
               </div>
 
-              <div className="experience-card">
-                <div className="experience-top">
+              <div className={styles.card}>
+                <div className={styles.top}>
                   <div>
                     <h3>{job.role}</h3>
-                    <p className="company">{job.company}</p>
+                    <p className={styles.company}>{job.company}</p>
                   </div>
-                  <span className="period">{job.period}</span>
+                  <span className={styles.period}>{job.period}</span>
                 </div>
 
-                <p className="experience-description">{job.description}</p>
+                <p className={styles.description}>{job.description}</p>
 
                 {job.highlights.length > 0 && (
                   <ul>
@@ -41,9 +42,9 @@ export default function Experience() {
                 )}
 
                 {job.technologies.length > 0 && (
-                  <div className="tag-list">
+                  <div className={styles.tags}>
                     {job.technologies.map((tag) => (
-                      <span className="tag" key={tag}>
+                      <span className={styles.tag} key={tag}>
                         {tag}
                       </span>
                     ))}
@@ -55,7 +56,7 @@ export default function Experience() {
                     href="/documents/Recomendación_Tellmebye.png"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="recommendation-link"
+                    className={styles.recommendation}
                   >
                     <FileText size={17} />
                     {copy.experience.recommendation}

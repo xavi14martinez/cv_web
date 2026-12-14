@@ -1,6 +1,7 @@
 import { Code2, Layers3, Users } from "lucide-react";
-import { useI18n } from "../i18n/LanguageProvider";
-import SectionTitle from "./SectionTitle";
+import { useI18n } from "../../i18n/LanguageProvider";
+import SectionTitle from "../SectionTitle/SectionTitle";
+import styles from "./About.module.css";
 
 const strengthIcons = [Code2, Layers3, Users];
 
@@ -14,17 +15,17 @@ export default function About() {
         title={copy.about.title}
         description={copy.about.description}
       />
-      <div className="about-grid">
-        <div className="about-copy">
+      <div className={styles.grid}>
+        <div className={styles.copy}>
           <p>{profile.summary}</p>
           <p>{copy.about.extra}</p>
         </div>
-        <div className="strength-list">
+        <div className={styles.list}>
           {copy.about.strengths.map(({ title, text }, index) => {
             const Icon = strengthIcons[index];
             return (
-              <article className="strength-item" key={title}>
-                <div className="icon-box">
+              <article className={styles.item} key={title}>
+                <div className={styles.icon}>
                   <Icon size={20} />
                 </div>
                 <div>

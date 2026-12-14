@@ -1,0 +1,80 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+.card {
+  position: relative;
+  min-height: 275px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 25px;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(84, 214, 232, 0.35);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--cyan);
+}
+.top span {
+  color: #56657b;
+  font:
+    0.75rem "DM Mono",
+    monospace;
+}
+.status {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--cyan);
+  font:
+    0.62rem "DM Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.card h3 {
+  margin: 9px 0;
+  font-size: 1.2rem;
+}
+.card p {
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 0.86rem;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.tag {
+  padding: 6px 9px;
+  color: #a9c5e8;
+  background: rgba(88, 166, 255, 0.08);
+  border: 1px solid rgba(88, 166, 255, 0.13);
+  border-radius: 5px;
+  font:
+    0.65rem "DM Mono",
+    monospace;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 17px;
+  color: var(--cyan);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

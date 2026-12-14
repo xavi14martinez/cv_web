@@ -1,0 +1,36 @@
+.section {
+  background:
+    radial-gradient(ellipse at 75% 50%, rgba(35, 104, 155, 0.13), transparent 55%),
+    #0d1422;
+  border-top: 1px solid var(--line);
+}
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  max-width: 100%;
+  color: var(--cyan);
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.note {
+  color: #e5b567;
+  font-size: 0.78rem;
+}
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 35px;
+}
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.social a:hover {
+  color: var(--cyan);
+}

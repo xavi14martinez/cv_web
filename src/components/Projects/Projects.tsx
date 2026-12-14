@@ -1,6 +1,7 @@
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
-import { useI18n } from "../i18n/LanguageProvider";
-import SectionTitle from "./SectionTitle";
+import { useI18n } from "../../i18n/LanguageProvider";
+import SectionTitle from "../SectionTitle/SectionTitle";
+import styles from "./Projects.module.css";
 
 export default function Projects() {
   const { profile, copy } = useI18n();
@@ -12,26 +13,26 @@ export default function Projects() {
         title={copy.projects.title}
         description={copy.projects.description}
       />
-      <div className="projects-grid">
+      <div className={styles.grid}>
         {profile.projects.map((project, index) => (
-          <article className="project-card" key={project.name}>
-            <div className="project-top">
+          <article className={styles.card} key={project.name}>
+            <div className={styles.top}>
               <FolderGit2 size={24} />
               <span>0{index + 1}</span>
             </div>
-            <span className="project-status">{project.status}</span>
+            <span className={styles.status}>{project.status}</span>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
-            <div className="tag-list">
+            <div className={styles.tags}>
               {project.tags.map((tag) => (
-                <span className="tag" key={tag}>
+                <span className={styles.tag} key={tag}>
                   {tag}
                 </span>
               ))}
             </div>
             {project.url && (
               <a
-                className="project-link"
+                className={styles.link}
                 href={project.url}
                 target="_blank"
                 rel="noreferrer"

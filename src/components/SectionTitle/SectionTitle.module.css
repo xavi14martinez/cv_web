@@ -1,0 +1,21 @@
+.title {
+  max-width: 690px;
+  margin-bottom: 48px;
+}
+.eyebrow {
+  color: var(--cyan);
+  font:
+    500 0.7rem "DM Mono",
+    monospace;
+  letter-spacing: 0.12em;
+}
+.title h2 {
+  margin: 15px 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.06em;
+}
+.title p {
+  color: var(--muted);
+  line-height: 1.75;
+  margin: 0;
+}

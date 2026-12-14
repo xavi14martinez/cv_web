@@ -1,0 +1,49 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 13px;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 13px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+}
+.symbol {
+  display: grid;
+  place-items: center;
+  flex: 0 0 37px;
+  height: 37px;
+  color: var(--cyan);
+  background: rgba(84, 214, 232, 0.08);
+  border-radius: 8px;
+  font:
+    0.72rem "DM Mono",
+    monospace;
+}
+.card strong,
+.card small {
+  display: block;
+}
+.card strong {
+  font-size: 0.8rem;
+}
+.card small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

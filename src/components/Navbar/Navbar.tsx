@@ -1,20 +1,21 @@
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { useI18n } from "../i18n/LanguageProvider";
-import { locales } from "../i18n/locale";
+import { useI18n } from "../../i18n/LanguageProvider";
+import { locales } from "../../i18n/locale";
+import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { locale, setLocale, copy } = useI18n();
 
   return (
-    <header className="site-header">
-      <nav className="nav container" aria-label={copy.nav.label}>
-        <div className="brand-row">
-          <a className="brand" href="#inicio" onClick={() => setOpen(false)}>
+    <header className={styles.header}>
+      <nav className={`${styles.nav} container`} aria-label={copy.nav.label}>
+        <div className={styles.brandRow}>
+          <a className={styles.brand} href="#inicio" onClick={() => setOpen(false)}>
             JM<span></span>
           </a>
-          <div className="lang-toggle" role="group" aria-label={copy.nav.language}>
+          <div className={styles.langToggle} role="group" aria-label={copy.nav.language}>
             {locales.map((code) => (
               <button
                 key={code}
@@ -28,20 +29,20 @@ export default function Navbar() {
           </div>
         </div>
         <button
-          className="menu-toggle"
+          className={styles.menuToggle}
           aria-label={open ? copy.nav.closeMenu : copy.nav.openMenu}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
           {open ? <X size={21} /> : <Menu size={21} />}
         </button>
-        <div className={`nav-links ${open ? "is-open" : ""}`}>
+        <div className={`${styles.links} ${open ? styles.open : ""}`}>
           {copy.nav.links.map(({ label, href }) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>
               {label}
             </a>
           ))}
-          <a className="nav-contact" href="#contacto" onClick={() => setOpen(false)}>
+          <a className={styles.contact} href="#contacto" onClick={() => setOpen(false)}>
             {copy.nav.contact} <ArrowUpRight size={15} />
           </a>
         </div>

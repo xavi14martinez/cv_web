@@ -20,6 +20,7 @@ export const profile = {
     { name: "REST APIs", level: "Arquitectura" },
     { name: "Git", level: "Herramientas" },
     { name: "Elasticsearch", level: "Datos" },
+    { name: "Arquitectura Hexagonal", level: "Arquitectura" },
   ],
 
   experience: [

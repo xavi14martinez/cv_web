@@ -641,6 +641,22 @@ button {
   color: #718198;
   font-size: 0.72rem;
 }
+.recommendation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.recommendation-link:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
 @media (max-width: 900px) {
   .hero {
     gap: 25px;

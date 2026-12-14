@@ -1,4 +1,4 @@
-import { BriefcaseBusiness } from "lucide-react";
+import { BriefcaseBusiness, FileText } from "lucide-react";
 import { profile } from "../data/profile";
 import SectionTitle from "./SectionTitle";
 
@@ -11,12 +11,14 @@ export default function Experience() {
           title="Experiencia profesional."
           description="Mi recorrido construyendo y evolucionando aplicaciones web."
         />
+
         <div className="timeline">
           {profile.experience.map((job) => (
             <article className="timeline-item" key={`${job.company}-${job.role}`}>
               <div className="timeline-marker">
                 <BriefcaseBusiness size={18} />
               </div>
+
               <div className="experience-card">
                 <div className="experience-top">
                   <div>
@@ -25,19 +27,38 @@ export default function Experience() {
                   </div>
                   <span className="period">{job.period}</span>
                 </div>
+
                 <p className="experience-description">{job.description}</p>
-                <ul>
-                  {job.highlights.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <div className="tag-list">
-                  {job.technologies.map((tag) => (
-                    <span className="tag" key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+
+                {job.highlights.length > 0 && (
+                  <ul>
+                    {job.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {job.technologies.length > 0 && (
+                  <div className="tag-list">
+                    {job.technologies.map((tag) => (
+                      <span className="tag" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {job.recommendation && (
+                  <a
+                    href="/documents/Recomendación_Tellmebye.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="recommendation-link"
+                  >
+                    <FileText size={17} />
+                    Ver carta de recomendación
+                  </a>
+                )}
               </div>
             </article>
           ))}

@@ -21,9 +21,10 @@ export const profile = {
     { name: "Git", level: "Herramientas" },
     { name: "Elasticsearch", level: "Datos" },
   ],
+
   experience: [
     {
-      role: "Desarrollador de aplicaciones web",
+      role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
       company: "Wattwin",
       period: "Febrero 2021 – Diciembre 2026",
       description:
@@ -46,7 +47,40 @@ export const profile = {
         "MongoDB",
         "Elasticsearch",
         "REST APIs",
+        "Arquitectura Hexagonal",
+        "Git",
       ],
+    },
+    {
+      role: "Full Stack Developer Junior",
+      company: "Tellmebye",
+      period: "Enero 2017 – Noviembre 2017",
+      description:
+        "Experiencia profesional como desarrollador Full Stack, participando en el desarrollo y mantenimiento de aplicaciones web.",
+      highlights: [
+        "Desarrollo de aplicaciones web utilizando PHP y JQuery.",
+        "Trabajo con bases de datos MySQL.",
+        "Mantenimiento de arquitecturas y aplicaciones existentes.",
+      ],
+      technologies: ["PHP", "JQuery", "MySQL", "Git"],
+      recommendation: true,
+    },
+    {
+      role: "Administrador de sitio web",
+      company: "Maverick Braus",
+      period: "Mayo 2016 – Octubre 2016",
+      description: "Administración y mantenimiento de un sitio web.",
+      highlights: [],
+      technologies: [],
+    },
+    {
+      role: "Técnico informático",
+      company: "Fundació Privada GEM",
+      period: "Enero 2014 – Marzo 2014",
+      description:
+        "Prácticas profesionales del Ciclo Formativo de Grado Medio, realizando tareas relacionadas con el ámbito de la informática.",
+      highlights: [],
+      technologies: [],
     },
   ],
   education: [

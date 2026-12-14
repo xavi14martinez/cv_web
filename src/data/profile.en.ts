@@ -75,7 +75,7 @@ export const profileEn: Profile = {
     },
     {
       role: "Junior Full Stack Developer",
-      company: "Tellmebye",
+      company: "Tellmebye · Mataró",
       period: "January 2017 – November 2017",
       description:
         "Professional experience as a full-stack developer, taking part in the development and maintenance of web applications.",
@@ -89,7 +89,7 @@ export const profileEn: Profile = {
     },
     {
       role: "Website administrator",
-      company: "Maverick Braus",
+      company: "Maverick Braus · Mataró",
       period: "May 2016 – October 2016",
       description:
         "Administration and management of the product catalog for an online store specializing in work equipment, workwear, and footwear.",
@@ -112,7 +112,7 @@ export const profileEn: Profile = {
     },
     {
       role: "IT technician",
-      company: "Fundació Privada GEM",
+      company: "Fundació Privada GEM · Mataró",
       period: "January 2014 – March 2014",
       description:
         "Maintenance, technical support, and administration of the educational institution's IT resources.",

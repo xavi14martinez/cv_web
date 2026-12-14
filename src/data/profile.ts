@@ -1,4 +1,5 @@
 import type { Locale } from "../i18n/locale";
+import { profileCa } from "./profile.ca";
 import { profileEn } from "./profile.en";
 
 export const profileEs = {
@@ -76,7 +77,7 @@ export const profileEs = {
     },
     {
       role: "Full Stack Developer Junior",
-      company: "Tellmebye",
+      company: "Tellmebye · Mataró",
       period: "Enero 2017 – Noviembre 2017",
       description:
         "Experiencia profesional como desarrollador Full Stack, participando en el desarrollo y mantenimiento de aplicaciones web.",
@@ -90,7 +91,7 @@ export const profileEs = {
     },
     {
       role: "Administrador de sitio web",
-      company: "Maverick Braus",
+      company: "Maverick Braus · Mataró",
       period: "Mayo 2016 – Octubre 2016",
       description:
         "Administración y gestión del catálogo de una tienda online especializada en material laboral, ropa y calzado de trabajo.",
@@ -113,7 +114,7 @@ export const profileEs = {
     },
     {
       role: "Técnico informático",
-      company: "Fundació Privada GEM",
+      company: "Fundació Privada GEM · Mataró",
       period: "Enero 2014 – Marzo 2014",
       description:
         "Tareas de mantenimiento, soporte técnico y administración de los recursos informáticos del centro educativo.",
@@ -225,5 +226,6 @@ export type Profile = typeof profileEs;
 
 export const profiles: Record<Locale, Profile> = {
   es: profileEs,
+  ca: profileCa,
   en: profileEn,
 };

@@ -164,6 +164,100 @@ export const messages: Record<Locale, Copy> = {
       backToTop: "Volver arriba",
     },
   },
+  ca: {
+    documentTitle: "Javier Martínez Abril | Desenvolupador Full Stack",
+    documentDescription:
+      "Portafolis professional d'un desenvolupador Full Stack especialitzat en Node.js, TypeScript i Angular.",
+    nav: {
+      label: "Navegació principal",
+      language: "Idioma",
+      links: [
+        { label: "Sobre mi", href: "#sobre-mi" },
+        { label: "Experiència", href: "#experiencia" },
+        { label: "Lideratge tècnic", href: "#liderazgo-tecnico" },
+        { label: "Tecnologies", href: "#tecnologias" },
+        { label: "Formació", href: "#formacion" },
+        { label: "Projectes", href: "#proyectos" },
+      ],
+      contact: "Contactar",
+      openMenu: "Obrir menú",
+      closeMenu: "Tancar menú",
+    },
+    hero: {
+      available: "OBERT A UN NOU EQUIP",
+      greeting: "Hola, soc",
+      talk: "Parlem",
+      downloadCv: "Descarregar CV",
+      discover: "DESCOBRIR MÉS",
+      years: "ANYS D'EXPERIÈNCIA",
+      photoAlt: "Fotografia professional d'en",
+      workMode: "Barcelona, presencial o híbrid · Remot",
+    },
+    about: {
+      eyebrow: "01 / SOBRE MI",
+      title: "Tecnologia amb propòsit",
+      description:
+        "Una visió global del producte, de l'arquitectura a l'experiència d'usuari.",
+      extra:
+        "M'agrada afrontar reptes tècnics, aprendre eines noves i transformar necessitats complexes en solucions clares i útils.",
+      strengths: [
+        {
+          title: "Desenvolupament Full Stack",
+          text: "Experiència treballant tant en frontend com en backend.",
+        },
+        {
+          title: "Visió tècnica",
+          text: "Interès per l'arquitectura, la mantenibilitat i la qualitat del programari.",
+        },
+        {
+          title: "Coordinació",
+          text: "Col·laboració i coordinació tècnica per avançar com a equip.",
+        },
+      ],
+    },
+    experience: {
+      eyebrow: "02 / EXPERIÈNCIA",
+      title: "Experiència professional",
+      description: "El meu recorregut construint i fent evolucionar aplicacions web.",
+      recommendation: "Veure la carta de recomanació",
+    },
+    leadership: {
+      eyebrow: "03 / LIDERATGE",
+      title: "Lideratge tècnic",
+      description:
+        "Combino el desenvolupament de programari amb la presa de decisions tècniques, la coordinació d'equips i la millora contínua.",
+    },
+    skills: {
+      eyebrow: "04 / TECNOLOGIES",
+      title: "La meva caixa d'eines",
+      description:
+        "Tecnologies i eines amb què treballo o he treballat en projectes professionals.",
+    },
+    education: {
+      eyebrow: "05 / FORMACIÓ",
+      title: "Aprenentatge continu",
+      description: "Formació acadèmica i especialització tècnica.",
+      logoAlt: "Logotip de",
+    },
+    projects: {
+      eyebrow: "06 / PROJECTES",
+      title: "Projectes",
+      description: "Feina pròpia, del problema a una solució que es pot ensenyar.",
+      view: "Veure el projecte",
+    },
+    contact: {
+      eyebrow: "07 / CONTACTE",
+      title: "Parlem del teu proper projecte?",
+      description:
+        "Estic obert a noves oportunitats professionals i a conèixer projectes interessants.",
+      placeholder:
+        "Recorda substituir aquest correu per la teva adreça real a src/data/profile.ts.",
+    },
+    footer: {
+      madeWith: "Fet amb React i TypeScript.",
+      backToTop: "Tornar a dalt",
+    },
+  },
   en: {
     documentTitle: "Javier Martínez Abril | Full Stack Developer",
     documentDescription:

@@ -113,22 +113,32 @@ export const profile = {
       end: "Jul. de 2014",
     },
   ],
+
   projects: [
     {
-      name: "Proyecto personal",
+      name: "Sistema de autenticación SSO",
       description:
-        "Sustituye este bloque por un proyecto real: qué problema resuelve, qué decisiones técnicas tomaste y qué resultado conseguiste.",
-      tags: ["React", "TypeScript"],
-      url: "",
-      status: "Próximamente",
+        "Diseño e implementación de un sistema de Single Sign-On como proyecto del máster de Ciberseguridad y Privacidad de la UOC. Integración de Keycloak mediante OpenID Connect, con autenticación centralizada, gestión de sesiones en servidor y control de acceso basado en roles.",
+      tags: [
+        "Node.js",
+        "Express",
+        "JavaScript",
+        "Keycloak",
+        "OpenID Connect",
+        "PKCE",
+        "Docker",
+        "OAuth 2.0",
+      ],
+      url: "https://github.com/xavi14martinez/SSO",
+      status: "Proyecto académico",
     },
     {
-      name: "Proyecto técnico",
+      name: "Portfolio Web",
       description:
-        "Puedes mostrar una demo, una herramienta propia o una contribución técnica que permita evaluar tu forma de trabajar.",
-      tags: ["Node.js", "API REST"],
-      url: "",
-      status: "Próximamente",
+        "Diseño y desarrollo de mi portafolio profesional como carta de presentación tecnológica. Aplicación web desarrollada con React y TypeScript, utilizando Vite, con diseño responsive y una estructura modular orientada a mostrar mi experiencia, formación y proyectos.",
+      tags: ["React", "TypeScript", "JavaScript", "Vite", "CSS", "ESLint"],
+      url: "https://github.com/xavi14martinez/cv_web",
+      status: "Proyecto personal",
     },
   ],
 };

@@ -1,59 +1,46 @@
-# CV Web — React + TypeScript + Vite
+# JM — Personal Portfolio
 
-Portfolio personal estático preparado para publicar gratuitamente en Cloudflare Pages.
+Personal portfolio of **Javier Martínez**, Full Stack Developer specialized in Node.js and TypeScript, with experience in frontend and backend development, web application architecture, and technical team coordination.
 
-## Requisitos
+This portfolio showcases my professional experience, technical skills, education, and selected personal and academic projects.
 
-- Node.js LTS
-- npm
+## 🚀 Live Demo
 
-## Desarrollo local
+🌐 **Portfolio:** [Add portfolio URL]
 
-```bash
-npm install
-npm run dev
-```
+## 🛠️ Technologies
 
-## Compilación
+- React
+- TypeScript
+- JavaScript
+- Vite
+- HTML5
+- CSS3
 
-```bash
-npm run build
-npm run preview
-```
+## 📂 Portfolio Sections
 
-El resultado de producción se genera en `dist/`.
+- **About Me:** Professional profile and introduction.
+- **Experience:** Professional background, responsibilities, and achievements.
+- **Skills:** Technologies, tools, and technical expertise.
+- **Education:** Academic background and professional training.
+- **Projects:** Selected personal and academic projects.
+- **Contact:** Ways to get in touch.
 
-## Personalización imprescindible
+## 👨‍💻 About Me
 
-Edita `src/data/profile.ts`:
+I'm a Full Stack Developer with experience designing, developing, and maintaining web applications and software solutions.
 
-- Sustituye el correo de ejemplo.
-- Verifica nombre, experiencia, empresa y fechas.
-- Completa los centros educativos.
-- Sustituye los proyectos de ejemplo por proyectos reales.
-- Añade tu URL de GitHub si quieres mostrarla.
+My main areas of expertise are Node.js and TypeScript, with additional experience in Angular, React, REST APIs, databases, and application architecture.
 
-Añade tus archivos:
+I also have experience coordinating technical teams and making development-related decisions. I'm currently expanding my knowledge in cybersecurity and privacy.
 
-- Fotografía: `public/images/profile.jpg`
-- CV PDF: `public/documents/cv.pdf`
+## 📬 Contact
 
-No publiques hasta comprobar que todos los datos son correctos.
+- **LinkedIn:** [linkedin.com/in/javiermartinezabril14](https://www.linkedin.com/in/javiermartinezabril14/)
+- **GitHub:** [@xavi14martinez](https://github.com/xavi14martinez)
 
-## Publicación en Cloudflare Pages
+---
 
-1. Sube el proyecto a un repositorio de GitHub.
-2. En Cloudflare, entra en Workers & Pages y crea una aplicación Pages conectada a Git.
-3. Selecciona el repositorio.
-4. Configura:
-   - Framework preset: Vite
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-5. Publica. Cloudflare asignará un subdominio gratuito `*.pages.dev`.
-6. Cada `git push` a la rama configurada desencadenará un nuevo despliegue.
+Developed with React, TypeScript, and Vite.
 
-## Notas
-
-- Es una web estática: no necesita servidor Node.js en producción ni base de datos.
-- La primera versión es una SPA de una sola página. Los metadatos SEO están incluidos en `index.html`; si se desea maximizar la indexación, el siguiente paso puede ser añadir prerenderizado estático.
-- No se ha configurado analítica ni formulario externo para evitar servicios y tratamiento de datos innecesarios.
+© 2026 Javier Martínez. All rights reserved.

@@ -142,4 +142,30 @@ export const profile = {
       status: "Proyecto personal",
     },
   ],
+  leadership: [
+    {
+      title: "Arquitectura y decisiones técnicas",
+      description:
+        "Participación activa en decisiones de arquitectura, selección de tecnologías y evolución de soluciones de software, buscando un equilibrio entre mantenibilidad, escalabilidad y necesidades del negocio.",
+      icon: "architecture",
+    },
+    {
+      title: "Calidad de código y revisiones",
+      description:
+        "Revisión de código, supervisión de implementaciones y aplicación de buenas prácticas de desarrollo para garantizar la calidad, consistencia y mantenibilidad del software.",
+      icon: "code-review",
+    },
+    {
+      title: "Coordinación y planificación",
+      description:
+        "Organización de tareas, estimaciones, priorización del trabajo y coordinación técnica del equipo para facilitar el seguimiento y cumplimiento de los objetivos.",
+      icon: "coordination",
+    },
+    {
+      title: "Mentoría y desarrollo de equipo",
+      description:
+        "Acompañamiento a otros desarrolladores mediante orientación técnica, resolución de problemas y transferencia de conocimientos, fomentando el aprendizaje y la colaboración.",
+      icon: "mentoring",
+    },
+  ],
 };

@@ -6,7 +6,7 @@ export default function Projects() {
   return (
     <section className="section container" id="proyectos">
       <SectionTitle
-        eyebrow="05 / PROYECTOS"
+        eyebrow="06 / PROYECTOS"
         title="Trabajo en construcción."
         description="Una selección de proyectos, experimentos y soluciones técnicas. Esta sección está preparada para incorporar tus trabajos reales."
       />

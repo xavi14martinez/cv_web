@@ -8,7 +8,7 @@ export default function Contact() {
     <section className="section contact-section" id="contacto">
       <div className="container">
         <SectionTitle
-          eyebrow="06 / CONTACTO"
+          eyebrow="07 / CONTACTO"
           title="¿Hablamos de tu próximo proyecto?"
           description="Estoy abierto a nuevas oportunidades profesionales y a conocer proyectos interesantes."
         />

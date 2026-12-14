@@ -94,7 +94,7 @@ button {
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: 70px;
-  padding-block: 80px 105px;
+  padding-block: 72px 64px;
   overflow: hidden;
 }
 .availability,
@@ -297,12 +297,12 @@ button {
   border-color: rgba(84, 214, 232, 0.12);
 }
 .section {
-  padding-block: 105px;
+  padding-block: 64px;
 }
 .section-muted {
   background: #0d1422;
   border-block: 1px solid rgba(148, 163, 184, 0.06);
-  padding-block: 105px;
+  padding-block: 64px;
 }
 .section-title {
   max-width: 690px;
@@ -393,7 +393,8 @@ button {
 }
 .experience-card,
 .education-card,
-.project-card {
+.project-card,
+.leadership-card {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -657,6 +658,42 @@ button {
   opacity: 0.75;
   text-decoration: underline;
 }
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px;
+}
+.leadership-card {
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.leadership-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(84, 214, 232, 0.35);
+}
+.leadership-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.leadership-card .icon-box {
+  width: 44px;
+  flex: 0 0 44px;
+}
+.leadership-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.leadership-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 0.86rem;
+}
+
 @media (max-width: 900px) {
   .hero {
     gap: 25px;
@@ -704,7 +741,7 @@ button {
   .hero {
     min-height: auto;
     grid-template-columns: 1fr;
-    padding-block: 70px 80px;
+    padding-block: 56px 48px;
   }
   .hero-visual {
     min-height: 400px;
@@ -734,7 +771,7 @@ button {
   }
   .section,
   .section-muted {
-    padding-block: 75px;
+    padding-block: 48px;
   }
   .about-grid {
     grid-template-columns: 1fr;
@@ -748,7 +785,8 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
   .education-grid,
-  .projects-grid {
+  .projects-grid,
+  .leadership-grid {
     grid-template-columns: 1fr;
   }
   .timeline-item {

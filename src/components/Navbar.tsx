@@ -4,6 +4,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 const links = [
   ["Sobre mí", "#sobre-mi"],
   ["Experiencia", "#experiencia"],
+  ["Liderazgo técnico", "#liderazgo-tecnico"],
   ["Tecnologías", "#tecnologias"],
   ["Formación", "#formacion"],
   ["Proyectos", "#proyectos"],

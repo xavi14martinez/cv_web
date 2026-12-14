@@ -6,7 +6,7 @@ export default function Education() {
     <section className="section section-muted" id="formacion">
       <div className="container">
         <SectionTitle
-          eyebrow="04 / FORMACIÓN"
+          eyebrow="05 / FORMACIÓN"
           title="Aprendizaje continuo."
           description="Formación académica y especialización técnica."
         />

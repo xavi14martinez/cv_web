@@ -1,0 +1,100 @@
+export const profile = {
+  name: "Javier Martínez Abril",
+  principalRole: "Full Stack Developer · Software Engineer",
+  secondaryRole: "Tech Lead",
+  tagline: "Construyo aplicaciones web robustas, escalables y orientadas a las personas.",
+  location: "Mataró, Barcelona",
+  email: "xavier14martinez@gmail.com",
+  linkedin: "https://www.linkedin.com/in/javiermartinezabril14/",
+  github: "https://github.com/xavi14martinez",
+  yearsExperience: "6+",
+  summary:
+    "Desarrollador de aplicaciones web especializado en Node.js y TypeScript, con experiencia en frontend, backend y coordinación técnica de equipos. Me interesa crear soluciones mantenibles, mejorar la calidad del software y participar en decisiones técnicas.",
+  skills: [
+    { name: "Node.js", level: "Backend" },
+    { name: "TypeScript", level: "Lenguaje" },
+    { name: "Angular", level: "Frontend" },
+    { name: "JavaScript", level: "Lenguaje" },
+    { name: "LoopBack", level: "Backend" },
+    { name: "MongoDB", level: "Datos" },
+    { name: "REST APIs", level: "Arquitectura" },
+    { name: "Git", level: "Herramientas" },
+    { name: "Elasticsearch", level: "Datos" },
+  ],
+  experience: [
+    {
+      role: "Desarrollador de aplicaciones web",
+      company: "Wattwin",
+      period: "Febrero 2021 – Diciembre 2026",
+      description:
+        "Desarrollo y evolución de una plataforma web especializada en la gestión y comercialización de energía, participando en el desarrollo frontend y backend, la evolución tecnológica y la coordinación técnica.",
+      highlights: [
+        "Desarrollo de aplicaciones web utilizando Node.js y TypeScript.",
+        "Desarrollo frontend con Angular y AngularJS.",
+        "Diseño, desarrollo e integración de APIs REST.",
+        "Trabajo con bases de datos MongoDB y motores de búsqueda Elasticsearch.",
+        "Mantenimiento y evolución de arquitecturas y aplicaciones existentes.",
+        "Coordinación técnica de equipos y colaboración en la toma de decisiones de desarrollo.",
+      ],
+      technologies: [
+        "Node.js",
+        "TypeScript",
+        "JavaScript",
+        "Angular",
+        "AngularJS",
+        "LoopBack 3",
+        "MongoDB",
+        "Elasticsearch",
+        "REST APIs",
+      ],
+    },
+  ],
+  education: [
+    {
+      title: "Máster Universitario en Ciberseguridad y Privacidad",
+      institution: "Universitat Oberta de Catalunya (UOC)",
+      logo: "/images/logo-uoc.jpeg",
+      init: "Sept. de 2021",
+      end: "En curso",
+    },
+    {
+      title: "Grado en Ingeniería Informática",
+      institution: "Universitat Autònoma de Barcelona (UAB)",
+      logo: "/images/logo-uab.png",
+      init: "Sept. de 2017 ",
+      end: "Jul. de 2021",
+    },
+    {
+      title: "Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Web",
+      institution: "Institut Thos i Codina",
+      logo: "/images/logo-thos.png",
+      init: "Sept. de 2015",
+      end: "Jul. de 2017",
+    },
+    {
+      title: "Ciclo Formativo de Grado Medio en Sistemas Microinformáticos y Redes",
+      institution: "Institut Thos i Codina",
+      logo: "/images/logo-thos.png",
+      init: "Sept. de 2012",
+      end: "Jul. de 2014",
+    },
+  ],
+  projects: [
+    {
+      name: "Proyecto personal",
+      description:
+        "Sustituye este bloque por un proyecto real: qué problema resuelve, qué decisiones técnicas tomaste y qué resultado conseguiste.",
+      tags: ["React", "TypeScript"],
+      url: "",
+      status: "Próximamente",
+    },
+    {
+      name: "Proyecto técnico",
+      description:
+        "Puedes mostrar una demo, una herramienta propia o una contribución técnica que permita evaluar tu forma de trabajar.",
+      tags: ["Node.js", "API REST"],
+      url: "",
+      status: "Próximamente",
+    },
+  ],
+};

@@ -30,7 +30,7 @@ export const profileEs = {
     {
       role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
       company: "Wattwin · Barcelona",
-      period: "Junio 2023 – Actualidad",
+      period: "Junio 2023 – Diciembre 2026",
       description:
         "Referente técnico del equipo en la plataforma de gestión y comercialización de energía.",
       highlights: [

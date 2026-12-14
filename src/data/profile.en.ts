@@ -28,7 +28,7 @@ export const profileEn: Profile = {
     {
       role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
       company: "Wattwin · Barcelona",
-      period: "June 2023 – Present",
+      period: "June 2023 – December 2026",
       description:
         "Technical lead for the team on the energy management and commercialization platform.",
       highlights: [

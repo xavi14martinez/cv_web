@@ -84,6 +84,21 @@
     0.65rem "DM Mono",
     monospace;
 }
+.recommendation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--cyan);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.recommendation svg {
+  flex: 0 0 auto;
+}
+.recommendation:hover {
+  text-decoration: underline;
+}
 
 @media (max-width: 680px) {
   .top {

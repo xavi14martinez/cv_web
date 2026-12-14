@@ -1,15 +1,17 @@
 import { BriefcaseBusiness, FileText } from "lucide-react";
-import { profile } from "../data/profile";
+import { useI18n } from "../i18n/LanguageProvider";
 import SectionTitle from "./SectionTitle";
 
 export default function Experience() {
+  const { profile, copy } = useI18n();
+
   return (
     <section className="section section-muted" id="experiencia">
       <div className="container">
         <SectionTitle
-          eyebrow="02 / EXPERIENCIA"
-          title="Experiencia profesional."
-          description="Mi recorrido construyendo y evolucionando aplicaciones web."
+          eyebrow={copy.experience.eyebrow}
+          title={copy.experience.title}
+          description={copy.experience.description}
         />
 
         <div className="timeline">
@@ -56,7 +58,7 @@ export default function Experience() {
                     className="recommendation-link"
                   >
                     <FileText size={17} />
-                    Ver carta de recomendación
+                    {copy.experience.recommendation}
                   </a>
                 )}
               </div>

@@ -5,7 +5,7 @@ import {
   ListChecks,
   type LucideIcon,
 } from "lucide-react";
-import { profile } from "../data/profile";
+import { useI18n } from "../i18n/LanguageProvider";
 import SectionTitle from "./SectionTitle";
 
 const leadershipIcons: Record<string, LucideIcon> = {
@@ -16,12 +16,14 @@ const leadershipIcons: Record<string, LucideIcon> = {
 };
 
 export default function TechnicalLeadership() {
+  const { profile, copy } = useI18n();
+
   return (
     <section className="section container" id="liderazgo-tecnico">
       <SectionTitle
-        eyebrow="03 / LIDERAZGO"
-        title="Liderazgo técnico."
-        description="Combino el desarrollo de software con la toma de decisiones técnicas, la coordinación de equipos y la mejora continua."
+        eyebrow={copy.leadership.eyebrow}
+        title={copy.leadership.title}
+        description={copy.leadership.description}
       />
 
       <div className="leadership-grid">

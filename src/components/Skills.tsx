@@ -1,13 +1,15 @@
-import { profile } from "../data/profile";
+import { useI18n } from "../i18n/LanguageProvider";
 import SectionTitle from "./SectionTitle";
 
 export default function Skills() {
+  const { profile, copy } = useI18n();
+
   return (
     <section className="section container" id="tecnologias">
       <SectionTitle
-        eyebrow="04 / TECNOLOGÍAS"
-        title="Mi caja de herramientas."
-        description="Tecnologías y herramientas con las que trabajo o he trabajado en proyectos profesionales."
+        eyebrow={copy.skills.eyebrow}
+        title={copy.skills.title}
+        description={copy.skills.description}
       />
       <div className="skills-grid">
         {profile.skills.map((skill) => (

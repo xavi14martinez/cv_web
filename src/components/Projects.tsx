@@ -1,14 +1,16 @@
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
-import { profile } from "../data/profile";
+import { useI18n } from "../i18n/LanguageProvider";
 import SectionTitle from "./SectionTitle";
 
 export default function Projects() {
+  const { profile, copy } = useI18n();
+
   return (
     <section className="section container" id="proyectos">
       <SectionTitle
-        eyebrow="06 / PROYECTOS"
-        title="Trabajo en construcción."
-        description="Una selección de proyectos, experimentos y soluciones técnicas. Esta sección está preparada para incorporar tus trabajos reales."
+        eyebrow={copy.projects.eyebrow}
+        title={copy.projects.title}
+        description={copy.projects.description}
       />
       <div className="projects-grid">
         {profile.projects.map((project, index) => (
@@ -34,7 +36,7 @@ export default function Projects() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Ver proyecto <ArrowUpRight size={16} />
+                {copy.projects.view} <ArrowUpRight size={16} />
               </a>
             )}
           </article>

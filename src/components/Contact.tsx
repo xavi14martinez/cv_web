@@ -1,16 +1,17 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import { profile } from "../data/profile";
+import { useI18n } from "../i18n/LanguageProvider";
 import SectionTitle from "./SectionTitle";
 
 export default function Contact() {
+  const { profile, copy } = useI18n();
   const emailIsPlaceholder = profile.email.includes("ejemplo.com");
   return (
     <section className="section contact-section" id="contacto">
       <div className="container">
         <SectionTitle
-          eyebrow="07 / CONTACTO"
-          title="¿Hablamos de tu próximo proyecto?"
-          description="Estoy abierto a nuevas oportunidades profesionales y a conocer proyectos interesantes."
+          eyebrow={copy.contact.eyebrow}
+          title={copy.contact.title}
+          description={copy.contact.description}
         />
         <a className="contact-email" href={`mailto:${profile.email}`}>
           {profile.email}
@@ -18,7 +19,7 @@ export default function Contact() {
         </a>
         {emailIsPlaceholder && (
           <p className="placeholder-note">
-            Recuerda sustituir este correo por tu dirección real en src/data/profile.ts.
+            {copy.contact.placeholder}
           </p>
         )}
         <div className="social-links">

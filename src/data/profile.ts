@@ -1,4 +1,7 @@
-export const profile = {
+import type { Locale } from "../i18n/locale";
+import { profileEn } from "./profile.en";
+
+export const profileEs = {
   name: "Javier Martínez Abril",
   principalRole: "Full Stack Developer · Software Engineer",
   secondaryRole: "Tech Lead",
@@ -168,4 +171,11 @@ export const profile = {
       icon: "mentoring",
     },
   ],
+};
+
+export type Profile = typeof profileEs;
+
+export const profiles: Record<Locale, Profile> = {
+  es: profileEs,
+  en: profileEn,
 };

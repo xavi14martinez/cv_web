@@ -1,0 +1,171 @@
+import type { Profile } from "./profile";
+
+export const profileEn: Profile = {
+  name: "Javier Martínez Abril",
+  principalRole: "Full Stack Developer · Software Engineer",
+  secondaryRole: "Tech Lead",
+  tagline: "I build robust, scalable web applications designed around people.",
+  location: "Mataró, Barcelona",
+  email: "xavier14martinez@gmail.com",
+  linkedin: "https://www.linkedin.com/in/javiermartinezabril14/",
+  github: "https://github.com/xavi14martinez",
+  yearsExperience: "6+",
+  summary:
+    "Web application developer specialized in Node.js and TypeScript, with experience in frontend, backend, and technical team coordination. I care about building maintainable solutions, improving software quality, and taking part in technical decisions.",
+  skills: [
+    { name: "Node.js", level: "Backend" },
+    { name: "TypeScript", level: "Language" },
+    { name: "Angular", level: "Frontend" },
+    { name: "JavaScript", level: "Language" },
+    { name: "LoopBack", level: "Backend" },
+    { name: "MongoDB", level: "Data" },
+    { name: "REST APIs", level: "Architecture" },
+    { name: "Git", level: "Tools" },
+    { name: "Elasticsearch", level: "Data" },
+    { name: "Hexagonal Architecture", level: "Architecture" },
+  ],
+  experience: [
+    {
+      role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
+      company: "Wattwin",
+      period: "February 2021 – December 2026",
+      description:
+        "Development and evolution of a web platform specialized in energy management and commercialization, contributing to frontend and backend development, technology evolution, and technical coordination.",
+      highlights: [
+        "Building web applications with Node.js and TypeScript.",
+        "Frontend development with Angular and AngularJS.",
+        "Design, development, and integration of REST APIs.",
+        "Working with MongoDB databases and Elasticsearch search engines.",
+        "Maintenance and evolution of existing architectures and applications.",
+        "Technical coordination of teams and collaboration on development decisions.",
+      ],
+      technologies: [
+        "Node.js",
+        "TypeScript",
+        "JavaScript",
+        "Angular",
+        "AngularJS",
+        "LoopBack 3",
+        "MongoDB",
+        "Elasticsearch",
+        "REST APIs",
+        "Hexagonal Architecture",
+        "Git",
+      ],
+    },
+    {
+      role: "Junior Full Stack Developer",
+      company: "Tellmebye",
+      period: "January 2017 – November 2017",
+      description:
+        "Professional experience as a full-stack developer, taking part in the development and maintenance of web applications.",
+      highlights: [
+        "Building web applications with PHP and jQuery.",
+        "Working with MySQL databases.",
+        "Maintenance of existing architectures and applications.",
+      ],
+      technologies: ["PHP", "JQuery", "MySQL", "Git"],
+      recommendation: true,
+    },
+    {
+      role: "Website administrator",
+      company: "Maverick Braus",
+      period: "May 2016 – October 2016",
+      description: "Administration and maintenance of a website.",
+      highlights: [],
+      technologies: [],
+    },
+    {
+      role: "IT technician",
+      company: "Fundació Privada GEM",
+      period: "January 2014 – March 2014",
+      description:
+        "Internship for the intermediate vocational program, carrying out tasks related to information technology.",
+      highlights: [],
+      technologies: [],
+    },
+  ],
+  education: [
+    {
+      title: "Master's Degree in Cybersecurity and Privacy",
+      institution: "Universitat Oberta de Catalunya (UOC)",
+      logo: "/images/logo-uoc.jpeg",
+      init: "Sep 2021",
+      end: "In progress",
+    },
+    {
+      title: "Bachelor's Degree in Computer Engineering",
+      institution: "Universitat Autònoma de Barcelona (UAB)",
+      logo: "/images/logo-uab.png",
+      init: "Sep 2017",
+      end: "Jul 2021",
+    },
+    {
+      title: "Higher Vocational Diploma in Web Application Development",
+      institution: "Institut Thos i Codina",
+      logo: "/images/logo-thos.png",
+      init: "Sep 2015",
+      end: "Jul 2017",
+    },
+    {
+      title: "Intermediate Vocational Diploma in Microcomputer Systems and Networks",
+      institution: "Institut Thos i Codina",
+      logo: "/images/logo-thos.png",
+      init: "Sep 2012",
+      end: "Jul 2014",
+    },
+  ],
+  projects: [
+    {
+      name: "SSO authentication system",
+      description:
+        "Design and implementation of a Single Sign-On system as a project for the Cybersecurity and Privacy master's degree at the UOC. Keycloak integration via OpenID Connect, with centralized authentication, server-side session management, and role-based access control.",
+      tags: [
+        "Node.js",
+        "Express",
+        "JavaScript",
+        "Keycloak",
+        "OpenID Connect",
+        "PKCE",
+        "Docker",
+        "OAuth 2.0",
+      ],
+      url: "https://github.com/xavi14martinez/SSO",
+      status: "Academic project",
+    },
+    {
+      name: "Web portfolio",
+      description:
+        "Design and development of my professional portfolio as a technical introduction. Web application built with React and TypeScript, using Vite, with a responsive layout and a modular structure meant to present my experience, education, and projects.",
+      tags: ["React", "TypeScript", "JavaScript", "Vite", "CSS", "ESLint"],
+      url: "https://github.com/xavi14martinez/cv_web",
+      status: "Personal project",
+    },
+  ],
+  leadership: [
+    {
+      title: "Architecture and technical decisions",
+      description:
+        "Active participation in architecture decisions, technology choices, and the evolution of software solutions, balancing maintainability, scalability, and business needs.",
+      icon: "architecture",
+    },
+    {
+      title: "Code quality and reviews",
+      description:
+        "Code review, implementation oversight, and development best practices to keep the software consistent, maintainable, and high quality.",
+      icon: "code-review",
+    },
+    {
+      title: "Coordination and planning",
+      description:
+        "Organizing tasks, estimates, and priorities, and coordinating the team technically so work stays on track and goals are met.",
+      icon: "coordination",
+    },
+    {
+      title: "Mentoring and team development",
+      description:
+        "Supporting other developers with technical guidance, problem solving, and knowledge sharing, encouraging learning and collaboration.",
+      icon: "mentoring",
+    },
+  ],
+};

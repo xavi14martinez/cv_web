@@ -11,6 +11,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  max-width: 100%;
   padding: 9px 12px;
   border: 1px solid rgba(84, 214, 232, 0.2);
   border-radius: 99px;
@@ -20,8 +21,10 @@
     500 0.7rem "DM Mono",
     monospace;
   letter-spacing: 0.12em;
+  line-height: 1.45;
 }
-.availability span {
+.dot {
+  flex: 0 0 7px;
   width: 7px;
   height: 7px;
   background: #5de0a5;
@@ -60,11 +63,19 @@
 }
 .meta {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   color: var(--muted);
   font-size: 0.86rem;
   margin-top: 23px;
+}
+.meta svg {
+  margin-top: 2px;
+  flex: 0 0 auto;
+}
+.workMode {
+  display: block;
+  margin-top: 4px;
 }
 .actions {
   display: flex;

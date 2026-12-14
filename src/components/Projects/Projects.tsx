@@ -14,13 +14,12 @@ export default function Projects() {
         description={copy.projects.description}
       />
       <div className={styles.grid}>
-        {profile.projects.map((project, index) => (
+        {profile.projects.map((project) => (
           <article className={styles.card} key={project.name}>
             <div className={styles.top}>
-              <FolderGit2 size={24} />
-              <span>0{index + 1}</span>
+              <FolderGit2 size={22} />
+              <span className={styles.status}>{project.status}</span>
             </div>
-            <span className={styles.status}>{project.status}</span>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
             <div className={styles.tags}>

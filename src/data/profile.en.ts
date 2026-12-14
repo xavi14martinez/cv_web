@@ -27,31 +27,51 @@ export const profileEn: Profile = {
   experience: [
     {
       role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
-      company: "Wattwin",
-      period: "February 2021 – December 2026",
+      company: "Wattwin · Barcelona",
+      period: "June 2023 – Present",
       description:
-        "Development and evolution of a web platform specialized in energy management and commercialization, contributing to frontend and backend development, technology evolution, and technical coordination.",
+        "Technical lead for the team on the energy management and commercialization platform.",
       highlights: [
-        "Building web applications with Node.js and TypeScript.",
-        "Frontend development with Angular and AngularJS.",
-        "Design, development, and integration of REST APIs.",
-        "Working with MongoDB databases and Elasticsearch search engines.",
-        "Maintenance and evolution of existing architectures and applications.",
-        "Technical coordination of teams and collaboration on development decisions.",
+        "Defining the product architecture and technical decisions.",
+        "Designing solutions with hexagonal architecture and Clean Architecture, for a modular, scalable, and maintainable system.",
+        "Building features with a focus on backend and systems design, with attention to robustness and security.",
+        "Integrating external services to bring artificial intelligence capabilities into the product.",
+        "Mentoring the team, reviewing code, and establishing practices aligned with business goals.",
       ],
       technologies: [
         "Node.js",
         "TypeScript",
-        "JavaScript",
         "Angular",
-        "AngularJS",
         "LoopBack 3",
         "MongoDB",
         "Elasticsearch",
         "REST APIs",
-        "Hexagonal Architecture",
+        "Hexagonal architecture",
+        "Clean Architecture",
         "Git",
       ],
+    },
+    {
+      role: "Full Stack Developer · Software Engineer",
+      company: "Wattwin · Barcelona",
+      period: "July 2021 – June 2023",
+      description:
+        "Platform development, taking part in the evolution of the architecture and in code quality.",
+      highlights: [
+        "Developing and shipping new platform features using agile methods.",
+        "Taking part in the evolution of the architecture and the continuous improvement of code quality.",
+      ],
+      technologies: ["Node.js", "TypeScript", "Angular", "MongoDB", "REST APIs", "Git"],
+    },
+    {
+      role: "Software development intern",
+      company: "Wattwin · Barcelona",
+      period: "February 2021 – July 2021",
+      description: "First stretch on the Wattwin development team.",
+      highlights: [
+        "Joining the development team and making the first contributions to the product.",
+      ],
+      technologies: [],
     },
     {
       role: "Junior Full Stack Developer",

@@ -9,7 +9,8 @@ export default function Hero() {
     <section className={`${styles.hero} container`} id="inicio">
       <div>
         <div className={styles.availability}>
-          <span /> {copy.hero.available}
+          <span className={styles.dot} />
+          <span>{copy.hero.available}</span>
         </div>
         <p className={styles.intro}>{copy.hero.greeting}</p>
         <h1>
@@ -22,7 +23,11 @@ export default function Hero() {
         </h2>
         <p className={styles.description}>{profile.tagline}</p>
         <div className={styles.meta}>
-          <MapPin size={16} /> {profile.location}
+          <MapPin size={16} />
+          <span>
+            {profile.location}
+            <span className={styles.workMode}>{copy.hero.workMode}</span>
+          </span>
         </div>
         <div className={styles.actions}>
           <a className={`${styles.button} ${styles.primary}`} href="#contacto">

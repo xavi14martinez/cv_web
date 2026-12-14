@@ -19,6 +19,7 @@ export type Copy = {
     discover: string;
     years: string;
     photoAlt: string;
+    workMode: string;
   };
   about: {
     eyebrow: string;
@@ -88,13 +89,14 @@ export const messages: Record<Locale, Copy> = {
       closeMenu: "Cerrar menú",
     },
     hero: {
-      available: "DISPONIBLE PARA NUEVOS PROYECTOS",
+      available: "ABIERTO A UN NUEVO EQUIPO",
       greeting: "Hola, soy",
       talk: "Hablemos",
       downloadCv: "Descargar CV",
       discover: "DESCUBRIR MÁS",
       years: "AÑOS DE EXPERIENCIA",
       photoAlt: "Fotografía profesional de",
+      workMode: "Barcelona, presencial o híbrido · Remoto",
     },
     about: {
       eyebrow: "01 / SOBRE MÍ",
@@ -144,9 +146,9 @@ export const messages: Record<Locale, Copy> = {
     },
     projects: {
       eyebrow: "06 / PROYECTOS",
-      title: "Trabajo en construcción",
+      title: "Proyectos",
       description:
-        "Una selección de proyectos, experimentos y soluciones técnicas. Esta sección está preparada para incorporar tus trabajos reales.",
+        "Trabajo propio, del problema a una solución que se puede enseñar.",
       view: "Ver proyecto",
     },
     contact: {
@@ -182,13 +184,14 @@ export const messages: Record<Locale, Copy> = {
       closeMenu: "Close menu",
     },
     hero: {
-      available: "AVAILABLE FOR NEW PROJECTS",
+      available: "OPEN TO A NEW TEAM",
       greeting: "Hi, I'm",
       talk: "Let's talk",
       downloadCv: "Download CV",
       discover: "DISCOVER MORE",
       years: "YEARS OF EXPERIENCE",
       photoAlt: "Professional photo of",
+      workMode: "Barcelona, on-site or hybrid · Remote",
     },
     about: {
       eyebrow: "01 / ABOUT",
@@ -237,9 +240,9 @@ export const messages: Record<Locale, Copy> = {
     },
     projects: {
       eyebrow: "06 / PROJECTS",
-      title: "Work in progress",
+      title: "Projects",
       description:
-        "A selection of projects, experiments, and technical solutions. This section is ready for real work to be added.",
+        "Work of my own, from a problem to a solution worth showing.",
       view: "View project",
     },
     contact: {

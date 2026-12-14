@@ -25,35 +25,54 @@ export const profileEs = {
     { name: "Elasticsearch", level: "Datos" },
     { name: "Arquitectura Hexagonal", level: "Arquitectura" },
   ],
-
   experience: [
     {
       role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
-      company: "Wattwin",
-      period: "Febrero 2021 – Diciembre 2026",
+      company: "Wattwin · Barcelona",
+      period: "Junio 2023 – Actualidad",
       description:
-        "Desarrollo y evolución de una plataforma web especializada en la gestión y comercialización de energía, participando en el desarrollo frontend y backend, la evolución tecnológica y la coordinación técnica.",
+        "Referente técnico del equipo en la plataforma de gestión y comercialización de energía.",
       highlights: [
-        "Desarrollo de aplicaciones web utilizando Node.js y TypeScript.",
-        "Desarrollo frontend con Angular y AngularJS.",
-        "Diseño, desarrollo e integración de APIs REST.",
-        "Trabajo con bases de datos MongoDB y motores de búsqueda Elasticsearch.",
-        "Mantenimiento y evolución de arquitecturas y aplicaciones existentes.",
-        "Coordinación técnica de equipos y colaboración en la toma de decisiones de desarrollo.",
+        "Definición de la arquitectura y de las decisiones técnicas del producto.",
+        "Diseño de soluciones con arquitectura hexagonal y Clean Architecture, para un sistema modular, escalable y mantenible.",
+        "Desarrollo de funcionalidades con foco en el backend y el diseño de sistemas, cuidando su robustez y seguridad.",
+        "Integración de servicios externos para incorporar inteligencia artificial al producto.",
+        "Mentoría del equipo, revisión de código y buenas prácticas alineadas con los objetivos de negocio.",
       ],
       technologies: [
         "Node.js",
         "TypeScript",
-        "JavaScript",
         "Angular",
-        "AngularJS",
         "LoopBack 3",
         "MongoDB",
         "Elasticsearch",
         "REST APIs",
-        "Arquitectura Hexagonal",
+        "Arquitectura hexagonal",
+        "Clean Architecture",
         "Git",
       ],
+    },
+    {
+      role: "Full Stack Developer · Software Engineer",
+      company: "Wattwin · Barcelona",
+      period: "Julio 2021 – Junio 2023",
+      description:
+        "Desarrollo de la plataforma, con participación en la evolución de la arquitectura y en la calidad del código.",
+      highlights: [
+        "Desarrollo e implementación de nuevas funcionalidades con metodologías ágiles.",
+        "Participación en la evolución de la arquitectura y en la mejora continua de la calidad del código.",
+      ],
+      technologies: ["Node.js", "TypeScript", "Angular", "MongoDB", "REST APIs", "Git"],
+    },
+    {
+      role: "Becario en desarrollo de software",
+      company: "Wattwin · Barcelona",
+      period: "Febrero 2021 – Julio 2021",
+      description: "Primera etapa en el equipo de desarrollo de Wattwin.",
+      highlights: [
+        "Incorporación al equipo de desarrollo y primeras aportaciones al producto.",
+      ],
+      technologies: [],
     },
     {
       role: "Full Stack Developer Junior",

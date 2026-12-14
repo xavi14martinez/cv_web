@@ -20,18 +20,11 @@
 }
 .top {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   color: var(--cyan);
 }
-.top span {
-  color: #56657b;
-  font:
-    0.75rem "DM Mono",
-    monospace;
-}
 .status {
-  display: inline-block;
-  margin-top: 24px;
   color: var(--cyan);
   font:
     0.62rem "DM Mono",
@@ -40,7 +33,7 @@
   letter-spacing: 0.1em;
 }
 .card h3 {
-  margin: 9px 0;
+  margin: 22px 0 9px;
   font-size: 1.2rem;
 }
 .card p {

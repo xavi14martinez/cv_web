@@ -84,21 +84,6 @@
     0.65rem "DM Mono",
     monospace;
 }
-.recommendation {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  color: var(--color-primary);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-.recommendation:hover {
-  opacity: 0.75;
-  text-decoration: underline;
-}
 
 @media (max-width: 680px) {
   .top {
@@ -117,6 +102,10 @@
     left: 17px;
   }
   .card {
+    padding: 19px;
+  }
+  .quote {
+    margin-left: 0;
     padding: 19px;
   }
 }

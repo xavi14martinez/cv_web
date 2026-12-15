@@ -21,6 +21,7 @@ This portfolio showcases my professional experience, technical skills, education
 
 - **About Me:** Professional profile and introduction.
 - **Experience:** Professional background, responsibilities, and achievements.
+- **Technical Leadership:** Technical decision-making, team coordination, software architecture, project ownership, and engineering best practices.
 - **Skills:** Technologies, tools, and technical expertise.
 - **Education:** Academic background and professional training.
 - **Projects:** Selected personal and academic projects.

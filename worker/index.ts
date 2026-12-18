@@ -1,52 +1,42 @@
 import { profiles } from "../src/data/profile";
 import { buildAIKnowledge } from "../src/data/ai-knowledge";
 import type { Locale } from "../src/i18n/locale";
+import {
+  AIErrorCode,
+  ChatHistoryMessage,
+  ChatRequestBody,
+  Env,
+  GroqErrorPayload,
+  GroqResponsePayload,
+  ParsedChatRequest,
+} from "./types";
 
-interface RateLimit {
-  limit(options: { key: string }): Promise<{ success: boolean }>;
-}
+// -----------------------------------------------------------------------------
+// Types and interfaces
+// -----------------------------------------------------------------------------
 
-interface Env {
-  ASSETS: {
-    fetch: (request: Request) => Promise<Response>;
-  };
-  GROQ_API_KEY: string;
-  RATE_LIMITER: RateLimit;
-}
+// -----------------------------------------------------------------------------
+// Configuration
+// -----------------------------------------------------------------------------
 
-interface ChatHistoryMessage {
-  role: "user" | "assistant";
-  content: string;
-}
-
-interface ChatRequestBody {
-  message?: string;
-  locale?: Locale;
-  history?: ChatHistoryMessage[];
-}
-
-interface GroqErrorPayload {
-  error?: {
-    message?: string;
-    type?: string;
-    code?: string;
-  };
-}
-
-type AIErrorCode =
-  | "EMPTY_RESPONSE"
-  | "SERVICE_UNAVAILABLE"
-  | "QUOTA_EXHAUSTED"
-  | "RATE_LIMITED"
-  | "SERVICE_CONFIGURATION_ERROR"
-  | "INTERNAL_ERROR";
-
+// Maximum accepted user message length.
 const MAX_MESSAGE_LENGTH = 2000;
+
+// Limit conversation history to control prompt size and token consumption.
 const MAX_HISTORY_MESSAGES = 6;
 const MAX_HISTORY_MESSAGE_LENGTH = 1200;
+
+// Maximum size of the incoming HTTP request body.
 const MAX_BODY_BYTES = 16 * 1024;
+
+// Prevent requests to Groq from waiting indefinitely.
 const GROQ_TIMEOUT_MS = 30_000;
 
+// -----------------------------------------------------------------------------
+// Custom errors
+// -----------------------------------------------------------------------------
+
+// Distinguish invalid UTF-8 payloads from unexpected server errors.
 class InvalidBodyEncodingError extends Error {
   constructor() {
     super("Request body contains invalid UTF-8.");
@@ -54,6 +44,12 @@ class InvalidBodyEncodingError extends Error {
   }
 }
 
+// -----------------------------------------------------------------------------
+// HTTP response helpers
+// -----------------------------------------------------------------------------
+
+// Return a standardized JSON error without exposing internal implementation
+// details to the client.
 function jsonError(
   code: AIErrorCode,
   status: number,
@@ -80,6 +76,59 @@ function jsonError(
   );
 }
 
+// -----------------------------------------------------------------------------
+// Request validation
+// -----------------------------------------------------------------------------
+
+// Check whether the request is targeting the AI chat endpoint.
+function isChatRequest(request: Request): boolean {
+  const url = new URL(request.url);
+  return url.pathname === "/api/chat";
+}
+
+// Validate the HTTP method, content type, declared payload size and API key.
+function validateRequest(request: Request, env: Env): Response | null {
+  if (request.method !== "POST") {
+    return Response.json(
+      { error: { code: "METHOD_NOT_ALLOWED" } },
+      { status: 405 },
+    );
+  }
+
+  const contentType = request.headers.get("Content-Type")?.toLowerCase();
+
+  if (!contentType?.startsWith("application/json")) {
+    return Response.json(
+      { error: { code: "UNSUPPORTED_CONTENT_TYPE" } },
+      { status: 415 },
+    );
+  }
+
+  // Content-Length is only an early check. The actual stream is also limited.
+  const contentLength = Number(request.headers.get("Content-Length"));
+
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return Response.json(
+      { error: { code: "REQUEST_TOO_LARGE" } },
+      { status: 413 },
+    );
+  }
+
+  if (!env.GROQ_API_KEY) {
+    console.error("AI Assistant: GROQ_API_KEY is not configured.");
+    return jsonError("SERVICE_CONFIGURATION_ERROR", 500);
+  }
+
+  return null;
+}
+
+// -----------------------------------------------------------------------------
+// Request body parsing
+// -----------------------------------------------------------------------------
+
+// Read the request stream while enforcing a maximum size.
+// This prevents clients from bypassing the body limit by omitting or falsifying
+// the Content-Length header.
 async function readLimitedBody(request: Request): Promise<string | null> {
   if (!request.body) {
     return null;
@@ -110,6 +159,7 @@ async function readLimitedBody(request: Request): Promise<string | null> {
     reader.releaseLock();
   }
 
+  // Reassemble the stream chunks into one byte array.
   const body = new Uint8Array(totalBytes);
   let offset = 0;
 
@@ -118,6 +168,7 @@ async function readLimitedBody(request: Request): Promise<string | null> {
     offset += chunk.byteLength;
   }
 
+  // Reject malformed UTF-8 instead of silently replacing invalid characters.
   try {
     return new TextDecoder("utf-8", { fatal: true }).decode(body);
   } catch {
@@ -125,182 +176,137 @@ async function readLimitedBody(request: Request): Promise<string | null> {
   }
 }
 
-function classifyGroqError(
-  status: number,
-  payload: GroqErrorPayload,
-): AIErrorCode {
-  const providerCode = payload.error?.code?.toLowerCase() ?? "";
-  const providerType = payload.error?.type?.toLowerCase() ?? "";
-  const providerMessage = payload.error?.message?.toLowerCase() ?? "";
+// Parse the JSON payload and convert malformed input into a client error.
+async function parseRequestBody(
+  request: Request,
+): Promise<ChatRequestBody | Response> {
+  let rawBody: string | null;
 
-  const errorDescription = [providerCode, providerType, providerMessage].join(
-    " ",
-  );
-
-  const quotaIndicators = [
-    "insufficient_quota",
-    "quota_exceeded",
-    "billing_hard_limit_reached",
-    "billing_not_active",
-    "credit balance",
-    "credits exhausted",
-    "out of credits",
-    "exceeded your current quota",
-  ];
-
-  if (
-    quotaIndicators.some((indicator) => errorDescription.includes(indicator))
-  ) {
-    return "QUOTA_EXHAUSTED";
-  }
-
-  if (status === 429) {
-    return "RATE_LIMITED";
-  }
-
-  if (status === 401 || status === 403) {
-    return "SERVICE_CONFIGURATION_ERROR";
-  }
-
-  return "SERVICE_UNAVAILABLE";
-}
-
-async function readGroqError(response: Response): Promise<GroqErrorPayload> {
   try {
-    return (await response.json()) as GroqErrorPayload;
+    rawBody = await readLimitedBody(request);
+  } catch (error) {
+    if (error instanceof InvalidBodyEncodingError) {
+      return Response.json(
+        { error: { code: "INVALID_ENCODING" } },
+        { status: 400 },
+      );
+    }
+
+    throw error;
+  }
+
+  if (rawBody === null) {
+    return Response.json(
+      { error: { code: "REQUEST_TOO_LARGE" } },
+      { status: 413 },
+    );
+  }
+
+  try {
+    return JSON.parse(rawBody) as ChatRequestBody;
   } catch {
-    return {};
+    return Response.json({ error: { code: "INVALID_JSON" } }, { status: 400 });
   }
 }
 
-export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
+// Validate the message and prepare the locale and conversation history.
+async function parseChatRequest(
+  request: Request,
+): Promise<ParsedChatRequest | Response> {
+  const body = await parseRequestBody(request);
 
-    if (url.pathname !== "/api/chat") {
-      return env.ASSETS.fetch(request);
+  if (body instanceof Response) {
+    return body;
+  }
+
+  const message = body.message?.trim();
+
+  if (!message || message.length > MAX_MESSAGE_LENGTH) {
+    return Response.json(
+      { error: { code: "INVALID_MESSAGE" } },
+      { status: 400 },
+    );
+  }
+
+  return {
+    message,
+    locale: normalizeLocale(body.locale),
+    history: normalizeChatHistory(body.history),
+  };
+}
+
+// -----------------------------------------------------------------------------
+// Locale and conversation history
+// -----------------------------------------------------------------------------
+
+// Accept only supported locales and use Spanish as the default.
+function normalizeLocale(locale: unknown): Locale {
+  return locale === "ca" || locale === "en" ? locale : "es";
+}
+
+// Filter invalid history entries, keep the latest messages and truncate their
+// content to prevent unnecessarily large prompts.
+function normalizeChatHistory(history: unknown): ChatHistoryMessage[] {
+  if (!Array.isArray(history)) {
+    return [];
+  }
+
+  return history
+    .filter(
+      (item): item is ChatHistoryMessage =>
+        item !== null &&
+        typeof item === "object" &&
+        (item.role === "user" || item.role === "assistant") &&
+        typeof item.content === "string" &&
+        item.content.trim().length > 0,
+    )
+    .slice(-MAX_HISTORY_MESSAGES)
+    .map((item) => ({
+      role: item.role,
+      content: item.content.slice(0, MAX_HISTORY_MESSAGE_LENGTH),
+    }));
+}
+
+// -----------------------------------------------------------------------------
+// Rate limiting
+// -----------------------------------------------------------------------------
+
+// Check the requester's rate limit before processing the message.
+// Fail closed: requests are rejected if the rate limiter is unavailable.
+async function checkRateLimit(
+  request: Request,
+  env: Env,
+): Promise<Response | null> {
+  const clientIp =
+    request.headers.get("cf-connecting-ip") ?? "local-development";
+
+  try {
+    const { success } = await env.RATE_LIMITER.limit({
+      key: clientIp,
+    });
+
+    if (!success) {
+      return jsonError("RATE_LIMITED", 429, 60);
     }
 
-    if (request.method !== "POST") {
-      return Response.json(
-        { error: { code: "METHOD_NOT_ALLOWED" } },
-        { status: 405 },
-      );
-    }
+    return null;
+  } catch (error) {
+    console.error("Rate limiter unavailable:", error);
+    return jsonError("SERVICE_UNAVAILABLE", 503, 30);
+  }
+}
 
-    if (
-      !request.headers
-        .get("Content-Type")
-        ?.toLowerCase()
-        .startsWith("application/json")
-    ) {
-      return Response.json(
-        { error: { code: "UNSUPPORTED_CONTENT_TYPE" } },
-        { status: 415 },
-      );
-    }
+// -----------------------------------------------------------------------------
+// AI system prompt
+// -----------------------------------------------------------------------------
 
-    const contentLength = Number(request.headers.get("Content-Length"));
+// Build the system instructions using the selected language and portfolio
+// knowledge. The portfolio data remains the source of truth about Javier.
+function buildSystemPrompt(locale: Locale, knowledge: string): string {
+  const language =
+    locale === "ca" ? "catalán" : locale === "en" ? "inglés" : "español";
 
-    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
-      return Response.json(
-        { error: { code: "REQUEST_TOO_LARGE" } },
-        { status: 413 },
-      );
-    }
-
-    if (!env.GROQ_API_KEY) {
-      console.error("AI Assistant: GROQ_API_KEY is not configured.");
-      return jsonError("SERVICE_CONFIGURATION_ERROR", 500);
-    }
-
-    try {
-      const clientIp =
-        request.headers.get("cf-connecting-ip") ?? "local-development";
-
-      let rateLimitResult: { success: boolean };
-
-      try {
-        rateLimitResult = await env.RATE_LIMITER.limit({
-          key: clientIp,
-        });
-      } catch (error) {
-        console.error("Rate limiter unavailable:", error);
-        return jsonError("SERVICE_UNAVAILABLE", 503, 30);
-      }
-
-      if (!rateLimitResult.success) {
-        return jsonError("RATE_LIMITED", 429, 60);
-      }
-
-      let rawBody: string | null;
-
-      try {
-        rawBody = await readLimitedBody(request);
-      } catch (error) {
-        if (error instanceof InvalidBodyEncodingError) {
-          return Response.json(
-            { error: { code: "INVALID_ENCODING" } },
-            { status: 400 },
-          );
-        }
-
-        throw error;
-      }
-
-      if (rawBody === null) {
-        return Response.json(
-          { error: { code: "REQUEST_TOO_LARGE" } },
-          { status: 413 },
-        );
-      }
-
-      let body: ChatRequestBody;
-
-      try {
-        body = JSON.parse(rawBody) as ChatRequestBody;
-      } catch {
-        return Response.json(
-          { error: { code: "INVALID_JSON" } },
-          { status: 400 },
-        );
-      }
-
-      const message = body.message?.trim();
-
-      if (!message || message.length > MAX_MESSAGE_LENGTH) {
-        return Response.json(
-          { error: { code: "INVALID_MESSAGE" } },
-          { status: 400 },
-        );
-      }
-
-      const locale: Locale =
-        body.locale === "ca" || body.locale === "en" ? body.locale : "es";
-
-      const language =
-        locale === "ca" ? "catalán" : locale === "en" ? "inglés" : "español";
-
-      const knowledge = buildAIKnowledge(profiles[locale]);
-
-      const history = Array.isArray(body.history)
-        ? body.history
-            .filter(
-              (item): item is ChatHistoryMessage =>
-                item !== null &&
-                typeof item === "object" &&
-                (item.role === "user" || item.role === "assistant") &&
-                typeof item.content === "string" &&
-                item.content.trim().length > 0,
-            )
-            .slice(-MAX_HISTORY_MESSAGES)
-            .map((item) => ({
-              role: item.role,
-              content: item.content.slice(0, MAX_HISTORY_MESSAGE_LENGTH),
-            }))
-        : [];
-
-      const systemPrompt = `
+  return `
 Eres Javier AI Assistant, el asistente virtual del portfolio profesional de Javier Martínez Abril.
 
 ## TU FUNCIÓN
@@ -385,7 +391,7 @@ Sin embargo:
 - Si el visitante solicita expresamente otro idioma, adáptate.
 - Mantén un tono profesional, cercano y natural.
 - Sé claro, conciso y específico.
-- - Utiliza exclusivamente Markdown para dar formato a las respuestas.
+- Utiliza exclusivamente Markdown para dar formato a las respuestas.
 - No generes etiquetas HTML, ni siquiera para saltos de línea. Nunca utilices <br>, <br />, <div>, <table> ni etiquetas similares.
 - Prioriza siempre los párrafos, encabezados, listas y negritas.
 - Evita las tablas por defecto. Utilízalas únicamente cuando aporten una ventaja clara de legibilidad frente a una lista.
@@ -404,110 +410,244 @@ Sin embargo:
 
 ${knowledge}
 `;
+}
 
-      let groqResponse: Response;
+// -----------------------------------------------------------------------------
+// Groq API integration
+// -----------------------------------------------------------------------------
 
-      try {
-        groqResponse = await fetch(
-          "https://api.groq.com/openai/v1/chat/completions",
+// Send the conversation to Groq using the configured model and timeout.
+// Return null when the provider request fails or times out.
+async function requestGroq(
+  env: Env,
+  systemPrompt: string,
+  history: ChatHistoryMessage[],
+  message: string,
+): Promise<Response | null> {
+  try {
+    return await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      signal: AbortSignal.timeout(GROQ_TIMEOUT_MS),
+      headers: {
+        Authorization: `Bearer ${env.GROQ_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "openai/gpt-oss-20b",
+        messages: [
           {
-            method: "POST",
-            signal: AbortSignal.timeout(GROQ_TIMEOUT_MS),
-            headers: {
-              Authorization: `Bearer ${env.GROQ_API_KEY}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              model: "openai/gpt-oss-20b",
-              messages: [
-                {
-                  role: "system",
-                  content: systemPrompt,
-                },
-                ...history,
-                {
-                  role: "user",
-                  content: message,
-                },
-              ],
-              temperature: 0.2,
-              max_completion_tokens: 1400,
-              include_reasoning: false,
-              stream: false,
-            }),
+            role: "system",
+            content: systemPrompt,
           },
-        );
-      } catch (error) {
-        if (error instanceof Error && error.name === "TimeoutError") {
-          console.error(`Groq request timed out after ${GROQ_TIMEOUT_MS}ms.`);
-        } else {
-          console.error("Groq connection error:", error);
-        }
-        return jsonError("SERVICE_UNAVAILABLE", 503);
-      }
-
-      if (!groqResponse.ok) {
-        const providerError = await readGroqError(groqResponse);
-        const errorCode = classifyGroqError(groqResponse.status, providerError);
-
-        console.error("Groq API error:", {
-          status: groqResponse.status,
-          code: providerError.error?.code,
-          type: providerError.error?.type,
-          classification: errorCode,
-        });
-
-        const status =
-          errorCode === "RATE_LIMITED"
-            ? 429
-            : errorCode === "SERVICE_CONFIGURATION_ERROR"
-              ? 500
-              : errorCode === "QUOTA_EXHAUSTED"
-                ? 503
-                : 502;
-
-        const retryAfterHeader = groqResponse.headers.get("Retry-After");
-        const retryAfter = retryAfterHeader
-          ? Number(retryAfterHeader)
-          : undefined;
-
-        return jsonError(
-          errorCode,
-          status,
-          Number.isFinite(retryAfter) ? retryAfter : undefined,
-        );
-      }
-
-      let data: {
-        choices?: {
-          message?: {
-            content?: string | null;
-          };
-        }[];
-      };
-
-      try {
-        data = await groqResponse.json();
-      } catch (error) {
-        console.error("Invalid Groq response JSON:", error);
-        return jsonError("SERVICE_UNAVAILABLE", 502);
-      }
-
-      const reply = data.choices?.[0]?.message?.content?.trim();
-
-      if (!reply) {
-        return jsonError("EMPTY_RESPONSE", 502);
-      }
-
-      return Response.json(
-        { reply },
-        {
-          headers: {
-            "Cache-Control": "no-store",
+          ...history,
+          {
+            role: "user",
+            content: message,
           },
-        },
-      );
+        ],
+        temperature: 0.2,
+        max_completion_tokens: 1400,
+        include_reasoning: false,
+        stream: false,
+      }),
+    });
+  } catch (error) {
+    if (error instanceof Error && error.name === "TimeoutError") {
+      console.error(`Groq request timed out after ${GROQ_TIMEOUT_MS}ms.`);
+    } else {
+      console.error("Groq connection error:", error);
+    }
+
+    return null;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Groq error handling
+// -----------------------------------------------------------------------------
+
+// Convert provider error information into an application-level error code.
+function classifyGroqError(
+  status: number,
+  payload: GroqErrorPayload,
+): AIErrorCode {
+  const providerCode = payload.error?.code?.toLowerCase() ?? "";
+  const providerType = payload.error?.type?.toLowerCase() ?? "";
+  const providerMessage = payload.error?.message?.toLowerCase() ?? "";
+
+  const errorDescription = [providerCode, providerType, providerMessage].join(
+    " ",
+  );
+
+  // Groq may return different status codes for exhausted account credits.
+  const quotaIndicators = [
+    "insufficient_quota",
+    "quota_exceeded",
+    "billing_hard_limit_reached",
+    "billing_not_active",
+    "credit balance",
+    "credits exhausted",
+    "out of credits",
+    "exceeded your current quota",
+  ];
+
+  if (
+    quotaIndicators.some((indicator) => errorDescription.includes(indicator))
+  ) {
+    return "QUOTA_EXHAUSTED";
+  }
+
+  if (status === 429) {
+    return "RATE_LIMITED";
+  }
+
+  if (status === 401 || status === 403) {
+    return "SERVICE_CONFIGURATION_ERROR";
+  }
+
+  return "SERVICE_UNAVAILABLE";
+}
+
+// Read the provider error payload without allowing malformed JSON to crash
+// the request handler.
+async function readGroqError(response: Response): Promise<GroqErrorPayload> {
+  try {
+    return (await response.json()) as GroqErrorPayload;
+  } catch {
+    return {};
+  }
+}
+
+// Map an unsuccessful Groq response to the status and error code expected
+// by the frontend.
+async function handleGroqError(response: Response): Promise<Response> {
+  const providerError = await readGroqError(response);
+  const errorCode = classifyGroqError(response.status, providerError);
+
+  console.error("Groq API error:", {
+    status: response.status,
+    code: providerError.error?.code,
+    type: providerError.error?.type,
+    classification: errorCode,
+  });
+
+  const status =
+    errorCode === "RATE_LIMITED"
+      ? 429
+      : errorCode === "SERVICE_CONFIGURATION_ERROR"
+        ? 500
+        : errorCode === "QUOTA_EXHAUSTED"
+          ? 503
+          : 502;
+
+  const retryAfterHeader = response.headers.get("Retry-After");
+  const retryAfter = retryAfterHeader ? Number(retryAfterHeader) : undefined;
+
+  return jsonError(
+    errorCode,
+    status,
+    Number.isFinite(retryAfter) ? retryAfter : undefined,
+  );
+}
+
+// -----------------------------------------------------------------------------
+// Groq response processing
+// -----------------------------------------------------------------------------
+
+// Extract the assistant reply and handle invalid or empty provider responses.
+async function handleGroqResponse(response: Response): Promise<Response> {
+  if (!response.ok) {
+    return handleGroqError(response);
+  }
+
+  let data: GroqResponsePayload;
+
+  try {
+    data = (await response.json()) as GroqResponsePayload;
+  } catch (error) {
+    console.error("Invalid Groq response JSON:", error);
+    return jsonError("SERVICE_UNAVAILABLE", 502);
+  }
+
+  const reply = data.choices?.[0]?.message?.content?.trim();
+
+  if (!reply) {
+    return jsonError("EMPTY_RESPONSE", 502);
+  }
+
+  return Response.json(
+    { reply },
+    {
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    },
+  );
+}
+
+// -----------------------------------------------------------------------------
+// Chat request orchestration
+// -----------------------------------------------------------------------------
+
+// Coordinate the complete chat workflow while keeping each operation isolated
+// in its own function.
+async function handleChatRequest(
+  request: Request,
+  env: Env,
+): Promise<Response> {
+  // Validate the request before performing external operations.
+  const validationError = validateRequest(request, env);
+
+  if (validationError) {
+    return validationError;
+  }
+
+  // Reject requests that exceed the configured rate limit.
+  const rateLimitError = await checkRateLimit(request, env);
+
+  if (rateLimitError) {
+    return rateLimitError;
+  }
+
+  // Parse and validate the user's message, locale and conversation history.
+  const parsedRequest = await parseChatRequest(request);
+
+  if (parsedRequest instanceof Response) {
+    return parsedRequest;
+  }
+
+  const { message, locale, history } = parsedRequest;
+
+  // Build the knowledge base and system prompt for the selected locale.
+  const knowledge = buildAIKnowledge(profiles[locale]);
+  const systemPrompt = buildSystemPrompt(locale, knowledge);
+
+  // Send the request to Groq. A null result means the provider request failed.
+  const groqResponse = await requestGroq(env, systemPrompt, history, message);
+
+  if (!groqResponse) {
+    return jsonError("SERVICE_UNAVAILABLE", 503);
+  }
+
+  // Convert the provider response into the format expected by the frontend.
+  return handleGroqResponse(groqResponse);
+}
+
+// -----------------------------------------------------------------------------
+// Cloudflare Worker entry point
+// -----------------------------------------------------------------------------
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    // Serve static frontend assets for every route except the chat endpoint.
+    if (!isChatRequest(request)) {
+      return env.ASSETS.fetch(request);
+    }
+
+    try {
+      return await handleChatRequest(request, env);
     } catch (error) {
+      // Log unexpected errors without exposing internal details to visitors.
       console.error("AI Assistant internal error:", error);
       return jsonError("INTERNAL_ERROR", 500);
     }

@@ -2,11 +2,16 @@ import { profiles } from "../src/data/profile";
 import { buildAIKnowledge } from "../src/data/ai-knowledge";
 import type { Locale } from "../src/i18n/locale";
 
+interface RateLimit {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
+}
+
 interface Env {
   ASSETS: {
     fetch: (request: Request) => Promise<Response>;
   };
   GROQ_API_KEY: string;
+  RATE_LIMITER: RateLimit;
 }
 
 interface ChatHistoryMessage {
@@ -23,6 +28,48 @@ interface ChatRequestBody {
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_MESSAGES = 6;
 const MAX_HISTORY_MESSAGE_LENGTH = 1200;
+const MAX_BODY_BYTES = 16 * 1024;
+
+async function readLimitedBody(request: Request): Promise<string | null> {
+  if (!request.body) {
+    return null;
+  }
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+
+      if (done) {
+        break;
+      }
+
+      totalBytes += value.byteLength;
+
+      if (totalBytes > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  return new TextDecoder("utf-8", { fatal: true }).decode(body);
+}
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -40,8 +87,68 @@ export default {
         );
       }
 
+      if (
+        !request.headers
+          .get("Content-Type")
+          ?.toLowerCase()
+          .startsWith("application/json")
+      ) {
+        return Response.json(
+          { error: "Content-Type must be application/json" },
+          { status: 415 },
+        );
+      }
+
+      const contentLength = Number(request.headers.get("Content-Length"));
+
+      if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+        return Response.json(
+          { error: "Request body too large" },
+          { status: 413 },
+        );
+      }
+
       try {
-        const body = (await request.json()) as ChatRequestBody;
+        // Rate limit: máximo aproximado de 10 peticiones por minuto
+        // para cada dirección IP.
+        const clientIp =
+          request.headers.get("cf-connecting-ip") ?? "local-development";
+
+        const { success } = await env.RATE_LIMITER.limit({
+          key: clientIp,
+        });
+
+        if (!success) {
+          return Response.json(
+            {
+              error: "Too many requests. Please try again later.",
+            },
+            {
+              status: 429,
+              headers: {
+                "Retry-After": "60",
+              },
+            },
+          );
+        }
+
+        const rawBody = await readLimitedBody(request);
+
+        if (rawBody === null) {
+          return Response.json(
+            { error: "Request body too large or empty" },
+            { status: 413 },
+          );
+        }
+
+        let body: ChatRequestBody;
+
+        try {
+          body = JSON.parse(rawBody) as ChatRequestBody;
+        } catch {
+          return Response.json({ error: "Invalid JSON body" }, { status: 400 });
+        }
+
         const message = body.message?.trim();
 
         if (!message || message.length > MAX_MESSAGE_LENGTH) {
@@ -229,14 +336,7 @@ ${knowledge}
         const reply = data.choices?.[0]?.message?.content?.trim();
 
         if (!reply) {
-          return Response.json(
-            {
-              error: "Empty AI response",
-            },
-            {
-              status: 502,
-            },
-          );
+          return Response.json({ error: "Empty AI response" }, { status: 502 });
         }
 
         return Response.json({ reply });
@@ -244,12 +344,8 @@ ${knowledge}
         console.error("AI Assistant error:", error);
 
         return Response.json(
-          {
-            error: "Internal server error",
-          },
-          {
-            status: 500,
-          },
+          { error: "Internal server error" },
+          { status: 500 },
         );
       }
     }

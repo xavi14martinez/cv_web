@@ -75,6 +75,11 @@ export type Copy = {
     send: string;
     typing: string;
     error: string;
+    emptyResponse: string;
+    serviceUnavailable: string;
+    quotaExhausted: string;
+    rateLimited: string;
+    serviceError: string;
     close: string;
     open: string;
   };
@@ -184,10 +189,19 @@ export const messages: Record<Locale, Copy> = {
       send: "Enviar",
       typing: "Escribiendo...",
       error: "No he podido responder. Inténtalo de nuevo.",
+      emptyResponse: "No he podido generar una respuesta. Inténtalo de nuevo.",
+      serviceUnavailable:
+        "El servicio de inteligencia artificial no está disponible temporalmente. Inténtalo más tarde.",
+      quotaExhausted: "El asistente ha agotado su cuota de uso. Inténtalo más tarde.",
+      rateLimited:
+        "Se ha alcanzado el límite temporal de consultas. Espera un poco antes de volver a intentarlo.",
+      serviceError:
+        "Ha ocurrido un error interno en el servicio de inteligencia artificial. Inténtalo más tarde.",
       close: "Cerrar",
       open: "Abrir",
     },
   },
+
   ca: {
     documentTitle: "Javier Martínez Abril | Desenvolupador Full Stack",
     documentDescription:
@@ -291,10 +305,19 @@ export const messages: Record<Locale, Copy> = {
       send: "Enviar",
       typing: "Escrivint...",
       error: "No he pogut respondre. Torna-ho a provar.",
+      emptyResponse: "No he pogut generar una resposta. Torna-ho a provar.",
+      serviceUnavailable:
+        "El servei d'intel·ligència artificial no està disponible temporalment. Torna-ho a provar més tard.",
+      quotaExhausted: "L'assistent ha esgotat la quota d'ús. Torna-ho a provar més tard.",
+      rateLimited:
+        "S'ha assolit el límit temporal de consultes. Espera una mica abans de tornar-ho a provar.",
+      serviceError:
+        "S'ha produït un error intern al servei d'intel·ligència artificial. Torna-ho a provar més tard.",
       close: "Tancar",
       open: "Obrir",
     },
   },
+
   en: {
     documentTitle: "Javier Martínez Abril | Full Stack Developer",
     documentDescription:
@@ -397,6 +420,14 @@ export const messages: Record<Locale, Copy> = {
       send: "Send",
       typing: "Typing...",
       error: "I couldn't generate a response. Please try again.",
+      emptyResponse: "I couldn't generate a response. Please try again.",
+      serviceUnavailable:
+        "The AI service is temporarily unavailable. Please try again later.",
+      quotaExhausted:
+        "The assistant's usage quota has been exhausted. Please try again later.",
+      rateLimited:
+        "The temporary request limit has been reached. Please wait a moment before trying again.",
+      serviceError: "An internal AI service error occurred. Please try again later.",
       close: "Close",
       open: "Open",
     },

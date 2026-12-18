@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import styles from "./AIAssistant.module.css";
-import { sendMessage } from "../../services/aiAssistant.service";
+import { ChatServiceError, sendMessage } from "../../services/aiAssistant.service";
 import { useI18n } from "../../i18n/useI18n";
 
 type Message = {
@@ -60,13 +60,40 @@ export default function AIAssistant() {
           content: response,
         },
       ]);
-    } catch {
+    } catch (error) {
+      let errorMessage = copy.aiAssistant.error;
+
+      if (error instanceof ChatServiceError) {
+        switch (error.code) {
+          case "EMPTY_RESPONSE":
+            errorMessage = copy.aiAssistant.emptyResponse;
+            break;
+
+          case "SERVICE_UNAVAILABLE":
+            errorMessage = copy.aiAssistant.serviceUnavailable;
+            break;
+
+          case "QUOTA_EXHAUSTED":
+            errorMessage = copy.aiAssistant.quotaExhausted;
+            break;
+
+          case "RATE_LIMITED":
+            errorMessage = copy.aiAssistant.rateLimited;
+            break;
+
+          case "SERVICE_CONFIGURATION_ERROR":
+          case "INTERNAL_ERROR":
+            errorMessage = copy.aiAssistant.serviceError;
+            break;
+        }
+      }
+
       setMessages((previous) => [
         ...previous,
         {
           id: Date.now() + 1,
           role: "assistant",
-          content: copy.aiAssistant.error,
+          content: errorMessage,
         },
       ]);
     } finally {

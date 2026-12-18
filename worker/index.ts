@@ -25,10 +25,52 @@ interface ChatRequestBody {
   history?: ChatHistoryMessage[];
 }
 
+interface GroqErrorPayload {
+  error?: {
+    message?: string;
+    type?: string;
+    code?: string;
+  };
+}
+
+type AIErrorCode =
+  | "EMPTY_RESPONSE"
+  | "SERVICE_UNAVAILABLE"
+  | "QUOTA_EXHAUSTED"
+  | "RATE_LIMITED"
+  | "SERVICE_CONFIGURATION_ERROR"
+  | "INTERNAL_ERROR";
+
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_MESSAGES = 6;
 const MAX_HISTORY_MESSAGE_LENGTH = 1200;
 const MAX_BODY_BYTES = 16 * 1024;
+
+function jsonError(
+  code: AIErrorCode,
+  status: number,
+  retryAfter?: number,
+): Response {
+  const headers = new Headers({
+    "Cache-Control": "no-store",
+  });
+
+  if (retryAfter !== undefined) {
+    headers.set("Retry-After", String(retryAfter));
+  }
+
+  return Response.json(
+    {
+      error: {
+        code,
+      },
+    },
+    {
+      status,
+      headers,
+    },
+  );
+}
 
 async function readLimitedBody(request: Request): Promise<string | null> {
   if (!request.body) {
@@ -71,116 +113,162 @@ async function readLimitedBody(request: Request): Promise<string | null> {
   return new TextDecoder("utf-8", { fatal: true }).decode(body);
 }
 
+function classifyGroqError(
+  status: number,
+  payload: GroqErrorPayload,
+): AIErrorCode {
+  const providerCode = payload.error?.code?.toLowerCase() ?? "";
+  const providerType = payload.error?.type?.toLowerCase() ?? "";
+  const providerMessage = payload.error?.message?.toLowerCase() ?? "";
+
+  const errorDescription = [providerCode, providerType, providerMessage].join(
+    " ",
+  );
+
+  const quotaIndicators = [
+    "insufficient_quota",
+    "quota_exceeded",
+    "billing_hard_limit_reached",
+    "billing_not_active",
+    "credit balance",
+    "credits exhausted",
+    "out of credits",
+    "exceeded your current quota",
+  ];
+
+  if (
+    quotaIndicators.some((indicator) => errorDescription.includes(indicator))
+  ) {
+    return "QUOTA_EXHAUSTED";
+  }
+
+  if (status === 429) {
+    return "RATE_LIMITED";
+  }
+
+  if (status === 401 || status === 403) {
+    return "SERVICE_CONFIGURATION_ERROR";
+  }
+
+  return "SERVICE_UNAVAILABLE";
+}
+
+async function readGroqError(response: Response): Promise<GroqErrorPayload> {
+  try {
+    return (await response.json()) as GroqErrorPayload;
+  } catch {
+    return {};
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api/chat") {
-      if (request.method !== "POST") {
-        return Response.json({ error: "Method not allowed" }, { status: 405 });
+    if (url.pathname !== "/api/chat") {
+      return env.ASSETS.fetch(request);
+    }
+
+    if (request.method !== "POST") {
+      return Response.json(
+        { error: { code: "METHOD_NOT_ALLOWED" } },
+        { status: 405 },
+      );
+    }
+
+    if (
+      !request.headers
+        .get("Content-Type")
+        ?.toLowerCase()
+        .startsWith("application/json")
+    ) {
+      return Response.json(
+        { error: { code: "UNSUPPORTED_CONTENT_TYPE" } },
+        { status: 415 },
+      );
+    }
+
+    const contentLength = Number(request.headers.get("Content-Length"));
+
+    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+      return Response.json(
+        { error: { code: "REQUEST_TOO_LARGE" } },
+        { status: 413 },
+      );
+    }
+
+    if (!env.GROQ_API_KEY) {
+      console.error("AI Assistant: GROQ_API_KEY is not configured.");
+      return jsonError("SERVICE_CONFIGURATION_ERROR", 500);
+    }
+
+    try {
+      const clientIp =
+        request.headers.get("cf-connecting-ip") ?? "local-development";
+
+      const { success } = await env.RATE_LIMITER.limit({
+        key: clientIp,
+      });
+
+      if (!success) {
+        return jsonError("RATE_LIMITED", 429, 60);
       }
 
-      if (!env.GROQ_API_KEY) {
-        return Response.json(
-          { error: "AI service not configured" },
-          { status: 500 },
-        );
-      }
+      const rawBody = await readLimitedBody(request);
 
-      if (
-        !request.headers
-          .get("Content-Type")
-          ?.toLowerCase()
-          .startsWith("application/json")
-      ) {
+      if (rawBody === null) {
         return Response.json(
-          { error: "Content-Type must be application/json" },
-          { status: 415 },
-        );
-      }
-
-      const contentLength = Number(request.headers.get("Content-Length"));
-
-      if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
-        return Response.json(
-          { error: "Request body too large" },
+          { error: { code: "REQUEST_TOO_LARGE" } },
           { status: 413 },
         );
       }
 
+      let body: ChatRequestBody;
+
       try {
-        // Rate limit: máximo aproximado de 10 peticiones por minuto
-        // para cada dirección IP.
-        const clientIp =
-          request.headers.get("cf-connecting-ip") ?? "local-development";
+        body = JSON.parse(rawBody) as ChatRequestBody;
+      } catch {
+        return Response.json(
+          { error: { code: "INVALID_JSON" } },
+          { status: 400 },
+        );
+      }
 
-        const { success } = await env.RATE_LIMITER.limit({
-          key: clientIp,
-        });
+      const message = body.message?.trim();
 
-        if (!success) {
-          return Response.json(
-            {
-              error: "Too many requests. Please try again later.",
-            },
-            {
-              status: 429,
-              headers: {
-                "Retry-After": "60",
-              },
-            },
-          );
-        }
+      if (!message || message.length > MAX_MESSAGE_LENGTH) {
+        return Response.json(
+          { error: { code: "INVALID_MESSAGE" } },
+          { status: 400 },
+        );
+      }
 
-        const rawBody = await readLimitedBody(request);
+      const locale: Locale =
+        body.locale === "ca" || body.locale === "en" ? body.locale : "es";
 
-        if (rawBody === null) {
-          return Response.json(
-            { error: "Request body too large or empty" },
-            { status: 413 },
-          );
-        }
+      const language =
+        locale === "ca" ? "catalán" : locale === "en" ? "inglés" : "español";
 
-        let body: ChatRequestBody;
+      const knowledge = buildAIKnowledge(profiles[locale]);
 
-        try {
-          body = JSON.parse(rawBody) as ChatRequestBody;
-        } catch {
-          return Response.json({ error: "Invalid JSON body" }, { status: 400 });
-        }
+      const history = Array.isArray(body.history)
+        ? body.history
+            .filter(
+              (item): item is ChatHistoryMessage =>
+                item !== null &&
+                typeof item === "object" &&
+                (item.role === "user" || item.role === "assistant") &&
+                typeof item.content === "string" &&
+                item.content.trim().length > 0,
+            )
+            .slice(-MAX_HISTORY_MESSAGES)
+            .map((item) => ({
+              role: item.role,
+              content: item.content.slice(0, MAX_HISTORY_MESSAGE_LENGTH),
+            }))
+        : [];
 
-        const message = body.message?.trim();
-
-        if (!message || message.length > MAX_MESSAGE_LENGTH) {
-          return Response.json({ error: "Invalid message" }, { status: 400 });
-        }
-
-        const locale: Locale =
-          body.locale === "ca" || body.locale === "en" ? body.locale : "es";
-
-        const language =
-          locale === "ca" ? "catalán" : locale === "en" ? "inglés" : "español";
-
-        const knowledge = buildAIKnowledge(profiles[locale]);
-
-        const history = Array.isArray(body.history)
-          ? body.history
-              .filter(
-                (item): item is ChatHistoryMessage =>
-                  item !== null &&
-                  typeof item === "object" &&
-                  (item.role === "user" || item.role === "assistant") &&
-                  typeof item.content === "string" &&
-                  item.content.trim().length > 0,
-              )
-              .slice(-MAX_HISTORY_MESSAGES)
-              .map((item) => ({
-                role: item.role,
-                content: item.content.slice(0, MAX_HISTORY_MESSAGE_LENGTH),
-              }))
-          : [];
-
-        const systemPrompt = `
+      const systemPrompt = `
 Eres Javier AI Assistant, el asistente virtual del portfolio profesional de Javier Martínez Abril.
 
 ## TU FUNCIÓN
@@ -276,7 +364,10 @@ Sin embargo:
 ${knowledge}
 `;
 
-        const groqResponse = await fetch(
+      let groqResponse: Response;
+
+      try {
+        groqResponse = await fetch(
           "https://api.groq.com/openai/v1/chat/completions",
           {
             method: "POST",
@@ -304,52 +395,75 @@ ${knowledge}
             }),
           },
         );
-
-        if (!groqResponse.ok) {
-          console.error(
-            "Groq API error:",
-            groqResponse.status,
-            await groqResponse.text(),
-          );
-
-          return Response.json(
-            {
-              error:
-                groqResponse.status === 429
-                  ? "AI service rate limit reached"
-                  : "AI service unavailable",
-            },
-            {
-              status: groqResponse.status === 429 ? 429 : 502,
-            },
-          );
-        }
-
-        const data = (await groqResponse.json()) as {
-          choices?: {
-            message?: {
-              content?: string;
-            };
-          }[];
-        };
-
-        const reply = data.choices?.[0]?.message?.content?.trim();
-
-        if (!reply) {
-          return Response.json({ error: "Empty AI response" }, { status: 502 });
-        }
-
-        return Response.json({ reply });
       } catch (error) {
-        console.error("AI Assistant error:", error);
+        console.error("Groq connection error:", error);
+        return jsonError("SERVICE_UNAVAILABLE", 503);
+      }
 
-        return Response.json(
-          { error: "Internal server error" },
-          { status: 500 },
+      if (!groqResponse.ok) {
+        const providerError = await readGroqError(groqResponse);
+        const errorCode = classifyGroqError(groqResponse.status, providerError);
+
+        console.error("Groq API error:", {
+          status: groqResponse.status,
+          code: providerError.error?.code,
+          type: providerError.error?.type,
+          classification: errorCode,
+        });
+
+        const status =
+          errorCode === "RATE_LIMITED"
+            ? 429
+            : errorCode === "SERVICE_CONFIGURATION_ERROR"
+              ? 500
+              : errorCode === "QUOTA_EXHAUSTED"
+                ? 503
+                : 502;
+
+        const retryAfterHeader = groqResponse.headers.get("Retry-After");
+        const retryAfter = retryAfterHeader
+          ? Number(retryAfterHeader)
+          : undefined;
+
+        return jsonError(
+          errorCode,
+          status,
+          Number.isFinite(retryAfter) ? retryAfter : undefined,
         );
       }
-    }
 
-    return env.ASSETS.fetch(request);
+      let data: {
+        choices?: {
+          message?: {
+            content?: string | null;
+          };
+        }[];
+      };
+
+      try {
+        data = await groqResponse.json();
+      } catch (error) {
+        console.error("Invalid Groq response JSON:", error);
+        return jsonError("SERVICE_UNAVAILABLE", 502);
+      }
+
+      const reply = data.choices?.[0]?.message?.content?.trim();
+
+      if (!reply) {
+        return jsonError("EMPTY_RESPONSE", 502);
+      }
+
+      return Response.json(
+        { reply },
+        {
+          headers: {
+            "Cache-Control": "no-store",
+          },
+        },
+      );
+    } catch (error) {
+      console.error("AI Assistant internal error:", error);
+      return jsonError("INTERNAL_ERROR", 500);
+    }
   },
 };

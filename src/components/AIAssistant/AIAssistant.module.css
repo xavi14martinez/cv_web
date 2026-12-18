@@ -89,6 +89,8 @@
 
 .assistantMessage {
   max-width: 90%;
+  width: fit-content;
+  margin: 0 0 12px;
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 4px 14px 14px 14px;
@@ -96,6 +98,7 @@
   color: var(--text);
   font-size: 13px;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .userMessage {
@@ -109,6 +112,148 @@
   font-size: 13px;
   line-height: 1.7;
   overflow-wrap: anywhere;
+}
+
+/* Markdown */
+
+.assistantMessage p {
+  margin: 0 0 10px;
+}
+
+.assistantMessage p:last-child {
+  margin-bottom: 0;
+}
+
+.assistantMessage h1,
+.assistantMessage h2,
+.assistantMessage h3,
+.assistantMessage h4 {
+  margin: 14px 0 8px;
+  color: var(--text);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.assistantMessage h1 {
+  font-size: 18px;
+}
+
+.assistantMessage h2 {
+  font-size: 16px;
+}
+
+.assistantMessage h3,
+.assistantMessage h4 {
+  font-size: 14px;
+}
+
+.assistantMessage ul,
+.assistantMessage ol {
+  margin: 8px 0 12px;
+  padding-left: 22px;
+}
+
+.assistantMessage li {
+  margin: 4px 0;
+  padding-left: 2px;
+}
+
+.assistantMessage li > p {
+  margin-bottom: 4px;
+}
+
+.assistantMessage strong {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.assistantMessage a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.assistantMessage a:hover {
+  opacity: 0.8;
+}
+
+.assistantMessage blockquote {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.assistantMessage blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.assistantMessage hr {
+  margin: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Tables */
+
+.assistantMessage table {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.assistantMessage th,
+.assistantMessage td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.assistantMessage th {
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.assistantMessage td {
+  color: var(--text);
+}
+
+/* Inline code and code blocks */
+
+.assistantMessage :not(pre) > code {
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--blue);
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.assistantMessage pre {
+  max-width: 100%;
+  margin: 12px 0;
+  padding: 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.assistantMessage pre code {
+  color: var(--text);
+  font-family: monospace;
+  white-space: pre;
 }
 
 .inputArea {

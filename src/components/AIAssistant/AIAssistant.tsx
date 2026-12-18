@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import styles from "./AIAssistant.module.css";
 import { sendMessage } from "../../services/aiAssistant.service";
 import { useI18n } from "../../i18n/useI18n";
@@ -101,7 +103,20 @@ export default function AIAssistant() {
                   message.role === "user" ? styles.userMessage : styles.assistantMessage
                 }
               >
-                {message.content}
+                {message.role === "assistant" ? (
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm]}
+                    components={{
+                      a: ({ ...props }) => (
+                        <a {...props} target="_blank" rel="noopener noreferrer" />
+                      ),
+                    }}
+                  >
+                    {message.content}
+                  </ReactMarkdown>
+                ) : (
+                  message.content
+                )}
               </div>
             ))}
 

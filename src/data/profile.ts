@@ -12,7 +12,6 @@ export const profileEs = {
   linkedin: "https://www.linkedin.com/in/javiermartinezabril14/",
   github: "https://github.com/xavi14martinez",
   yearsExperience: "6+",
-  phone: "+34648735452",
   summary:
     "Desarrollador de aplicaciones web especializado en Node.js y TypeScript, con experiencia en frontend, backend y coordinación técnica de equipos. Me interesa crear soluciones mantenibles, mejorar la calidad del software y participar en decisiones técnicas.",
   skills: [

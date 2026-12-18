@@ -52,7 +52,6 @@ Experiencia profesional: ${profile.yearsExperience} años
 
 ## CONTACTO
 
-Teléfono: ${profile.phone || "No disponible"}
 Email: ${profile.email}
 LinkedIn: ${profile.linkedin}
 GitHub: ${profile.github}

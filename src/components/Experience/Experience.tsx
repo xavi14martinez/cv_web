@@ -53,7 +53,7 @@ export default function Experience() {
 
                 {job.recommendation && (
                   <a
-                    href="/documents/Recomendación_Tellmebye.png"
+                    href="/documents/Recomendacion_Tellmebye.png"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.recommendation}

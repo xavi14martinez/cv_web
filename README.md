@@ -4,6 +4,10 @@ A personal portfolio showcasing my professional experience, technical skills, pr
 
 **Live website:** [cv.javiermartinez.workers.dev](https://cv.javiermartinez.workers.dev)
 
+**GitHub repository:** [cv_web](https://github.com/xavi14martinez/cv_web)
+
+---
+
 ## Overview
 
 This project is more than a traditional online CV. It is a multilingual portfolio featuring an AI-powered assistant that allows visitors to explore my professional background, experience, technical expertise, and projects through natural language conversations.
@@ -14,8 +18,8 @@ The application combines a modern React frontend with a serverless backend runni
 
 - **Multilingual interface:** Available in Spanish, Catalan, and English.
 - **Professional profile:** Education, work experience, technical skills, and professional achievements.
-- **Project showcase:** An overview of selected professional and personal projects.
-- **Technical leadership:** Information about my experience coordinating development teams, mentoring developers, and contributing to technical decisions.
+- **Project showcase:** An overview of selected professional, personal, and academic projects.
+- **Technical leadership:** Information about my experience coordinating development teams, mentoring developers, reviewing code, and contributing to technical decisions.
 - **AI-powered assistant:** A conversational assistant that answers questions about my experience, skills, projects, and professional background.
 - **Responsive design:** Adapted to desktop and mobile devices.
 - **Serverless backend:** AI requests are processed through a Cloudflare Worker, keeping API credentials out of the frontend.
@@ -26,7 +30,7 @@ The application combines a modern React frontend with a serverless backend runni
 | ----------------- | --------------------------- |
 | Frontend          | React, TypeScript           |
 | Build tool        | Vite                        |
-| Styling           | CSS                         |
+| Styling           | CSS Modules, CSS            |
 | Backend           | Cloudflare Workers          |
 | AI integration    | Groq API                    |
 | AI model          | `openai/gpt-oss-20b`        |
@@ -72,9 +76,11 @@ The application follows a frontend/backend separation, with the AI integration h
 
 The frontend is built with React and TypeScript, using Vite as the development server and build tool.
 
-The codebase separates the main application, reusable components, data, services, and internationalization.
+The codebase separates the main application, reusable components, profile data, services, and internationalization resources.
 
-### AI backend
+The professional information is maintained independently for each supported language, making it easier to update and maintain the portfolio.
+
+### AI Backend
 
 The AI assistant communicates with a Cloudflare Worker through the `/api/chat` endpoint.
 
@@ -89,11 +95,13 @@ The Worker:
 
 The Groq API key is stored as a server-side environment secret and is never exposed in the client application.
 
-### AI knowledge base
+### AI Knowledge Base
 
 The assistant uses a curated knowledge base containing information about my professional profile.
 
-This approach helps keep responses focused on verified information about my experience, responsibilities, technologies, education, and projects, rather than relying on generic AI-generated assumptions.
+This approach helps keep responses focused on documented information about my experience, responsibilities, technologies, education, and projects, rather than relying on generic AI-generated assumptions.
+
+The knowledge base is generated according to the language selected by the visitor.
 
 ## AI Assistant
 
@@ -108,7 +116,9 @@ Instead of navigating through different sections of a traditional CV, visitors c
 - What is his experience with Node.js and TypeScript?
 - What kind of position is he currently looking for?
 
-The assistant uses the portfolio's knowledge base to provide contextual answers and make the information easier to explore.
+The assistant uses the portfolio's knowledge base to provide contextual answers and make professional information easier to explore.
+
+The system prompt also includes rules designed to prevent the assistant from inventing professional experience, technical responsibilities, or achievements that are not documented in the portfolio.
 
 ## Project Structure
 
@@ -127,7 +137,9 @@ The assistant uses the portfolio's knowledge base to provide contextual answers 
 │   ├── services/              # Frontend service integrations
 │   │   └── aiAssistant.service.ts
 │   ├── i18n/                  # Internationalization resources
-│   └── App.tsx                # Main application
+│   ├── styles/                # Global styles
+│   ├── App.tsx                # Main application
+│   └── main.tsx               # Application entry point
 ├── worker/
 │   └── index.ts               # Cloudflare Worker and AI endpoint
 ├── index.html
@@ -159,7 +171,7 @@ Install dependencies:
 npm install
 ```
 
-### Environment configuration
+### Environment Configuration
 
 For local Worker development, create a `.dev.vars` file in the project root:
 
@@ -169,7 +181,7 @@ GROQ_API_KEY=your_groq_api_key
 
 This file contains sensitive credentials and must never be committed to the repository.
 
-### Run locally
+### Run Locally
 
 Start the frontend development server:
 
@@ -177,11 +189,21 @@ Start the frontend development server:
 npm run dev
 ```
 
-To test the application together with its Cloudflare Worker backend, use:
+This starts the Vite development server and runs the frontend application.
+
+To test the application together with its Cloudflare Worker backend, first build the frontend assets:
+
+```bash
+npm run build
+```
+
+Then start the local Cloudflare development environment:
 
 ```bash
 npx wrangler dev
 ```
+
+The Worker serves the built frontend assets and handles requests to the `/api/chat` endpoint.
 
 ## Build and Quality Checks
 
@@ -201,19 +223,22 @@ npm run lint
 
 The application is deployed using Cloudflare Workers and Cloudflare Assets.
 
-Configure the Groq API key as a Worker secret:
+The production deployment is connected to the GitHub repository. Changes merged into the `main` branch trigger the configured production deployment process.
+
+The Groq API key is configured as a Cloudflare Worker secret and is not stored in the repository.
+
+To configure or update the secret manually:
 
 ```bash
 npx wrangler secret put GROQ_API_KEY
 ```
 
-Deploy the application:
+To deploy manually from a local environment:
 
 ```bash
+npm run build
 npx wrangler deploy
 ```
-
-The production deployment is integrated with the GitHub workflow: changes merged into the `main` branch trigger the deployment process.
 
 ## Security Considerations
 

@@ -49,7 +49,6 @@ export const profileEs = {
         "Elasticsearch",
         "REST APIs",
         "Arquitectura hexagonal",
-        "Clean Architecture",
         "Git",
       ],
     },

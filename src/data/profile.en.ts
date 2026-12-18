@@ -32,8 +32,8 @@ export const profileEn: Profile = {
       description:
         "Technical lead for the team on the energy management and commercialization platform.",
       highlights: [
-        "Defining the product architecture and technical decisions.",
-        "Designing solutions with hexagonal architecture and Clean Architecture, for a modular, scalable, and maintainable system.",
+        "Active participation in the evolution of the architecture and the product's technical decisions.",
+        "Contributed to the adoption and evolution of hexagonal architecture, helping improve the system's modularity and maintainability.",
         "Building features with a focus on backend and systems design, with attention to robustness and security.",
         "Integration with external services such as Microsoft Graph for customer email synchronization, Signaturit for electronic contract signatures, and PVGIS for photovoltaic energy production calculations.",
         "Mentoring the team, reviewing code, and establishing practices aligned with business goals.",
@@ -47,7 +47,6 @@ export const profileEn: Profile = {
         "Elasticsearch",
         "REST APIs",
         "Hexagonal architecture",
-        "Clean Architecture",
         "Git",
       ],
     },

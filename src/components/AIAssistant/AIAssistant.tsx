@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import styles from "./AIAssistant.module.css";
 import { ChatServiceError, sendMessage } from "../../services/aiAssistant.service";
+import { normalizeAssistantMarkdown } from "../../utils/assistantMarkdown";
 import { useI18n } from "../../i18n/useI18n";
 
 type Message = {
@@ -139,7 +140,7 @@ export default function AIAssistant() {
                       ),
                     }}
                   >
-                    {message.content}
+                    {normalizeAssistantMarkdown(message.content)}
                   </ReactMarkdown>
                 ) : (
                   message.content

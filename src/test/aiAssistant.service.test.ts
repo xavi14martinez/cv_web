@@ -1,0 +1,123 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ChatServiceError, sendMessage } from "./../services/aiAssistant.service";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("sendMessage", () => {
+  it("returns the assistant reply when the request succeeds", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ reply: "Hola, soy Javier AI Assistant." }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await sendMessage("Hola", "es", []);
+
+    expect(result).toBe("Hola, soy Javier AI Assistant.");
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("sends the selected locale and only the last six history messages", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ reply: "Resposta" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
+
+    const history = Array.from({ length: 8 }, (_, index) => ({
+      role: "user" as const,
+      content: `Mensaje ${index + 1}`,
+    }));
+
+    await sendMessage("Hola", "ca", history);
+
+    const requestBody = JSON.parse(fetchMock.mock.calls[0][1].body);
+
+    expect(requestBody.locale).toBe("ca");
+    expect(requestBody.history).toHaveLength(6);
+    expect(requestBody.history[0].content).toBe("Mensaje 3");
+    expect(requestBody.history[5].content).toBe("Mensaje 8");
+  });
+
+  it("throws SERVICE_UNAVAILABLE when the network request fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Network error")));
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "SERVICE_UNAVAILABLE",
+    });
+  });
+
+  it("throws RATE_LIMITED when the server responds with HTTP 429", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ error: {} }), {
+          status: 429,
+          headers: { "Content-Type": "application/json" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "RATE_LIMITED",
+    });
+  });
+
+  it("preserves the QUOTA_EXHAUSTED error returned by the Worker", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ error: { code: "QUOTA_EXHAUSTED" } }), {
+          status: 503,
+          headers: { "Content-Type": "application/json" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "QUOTA_EXHAUSTED",
+    });
+  });
+
+  it("throws EMPTY_RESPONSE when the server returns an empty reply", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ reply: "   " }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "EMPTY_RESPONSE",
+    });
+  });
+
+  it("throws EMPTY_RESPONSE when the successful response is not valid JSON", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response("not-json", {
+          status: 200,
+          headers: { "Content-Type": "text/plain" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toBeInstanceOf(ChatServiceError);
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "EMPTY_RESPONSE",
+    });
+  });
+});

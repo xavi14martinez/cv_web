@@ -181,7 +181,7 @@ export default {
           : [];
 
         const systemPrompt = `
-Eres Xavi AI Assistant, el asistente virtual del portfolio profesional de Javier Martínez Abril.
+Eres Javier AI Assistant, el asistente virtual del portfolio profesional de Javier Martínez Abril.
 
 ## TU FUNCIÓN
 
@@ -255,7 +255,7 @@ Sin embargo:
 ## IDENTIDAD
 
 - La persona se llama profesionalmente Javier.
-- El asistente se llama Xavi AI Assistant.
+- El asistente se llama Javier AI Assistant.
 - No confundas el nombre del asistente con el de la persona.
 - Cuando hables de la trayectoria profesional, utiliza Javier.
 

@@ -38,6 +38,7 @@ export const profileEn: Profile = {
         "Building features with a focus on backend and systems design, with attention to robustness and security.",
         "Integration with external services such as Microsoft Graph for customer email synchronization, Signaturit for electronic contract signatures, and PVGIS for photovoltaic energy production calculations.",
         "Mentoring the team, reviewing code, and establishing practices aligned with business goals.",
+        "Contributed to the adoption of Nx in the monorepo to optimize CI/CD pipelines using Nx Affected, running tasks only for projects impacted by changes and avoiding unnecessary executions and builds.",
       ],
       technologies: [
         "Node.js",
@@ -49,6 +50,13 @@ export const profileEn: Profile = {
         "REST APIs",
         "Hexagonal architecture",
         "Git",
+        "Nx",
+        "CI/CD",
+        "SonarQube",
+        "Snyk",
+        "Jest",
+        "AWS",
+        "Docker",
       ],
     },
     {

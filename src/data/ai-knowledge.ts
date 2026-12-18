@@ -231,6 +231,7 @@ Datos e infraestructura:
 - Introducción de pruebas unitarias en el backend.
 - Utilización de Jest.
 - Trabajo en un fork de LoopBack 3 para resolver problemas de calidad y vulnerabilidades identificados mediante SonarQube y Snyk.
+- Participación en la incorporación de Nx al monorepo para optimizar las pipelines CI/CD mediante Nx Affected, identificando los proyectos y tareas afectados por los cambios para evitar ejecuciones y compilaciones innecesarias.
 
 ### Integraciones confirmadas
 

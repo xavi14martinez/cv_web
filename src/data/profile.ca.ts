@@ -39,6 +39,7 @@ export const profileCa: Profile = {
         "Desenvolupament de funcionalitats amb focus al backend i al disseny de sistemes, tenint cura de la robustesa i la seguretat.",
         "Integració de serveis externs com Microsoft Graph per a la sincronització de correus dels clients, Signaturit per a la signatura electrònica de contractes i PVGIS per als càlculs de producció fotovoltaica.",
         "Mentoria de l'equip, revisió de codi i bones pràctiques alineades amb els objectius de negoci.",
+        "Participació en la incorporació de Nx al monorepo per optimitzar les pipelines CI/CD mitjançant Nx Affected, executant tasques únicament als projectes afectats pels canvis i evitant execucions i compilacions innecessàries.",
       ],
       technologies: [
         "Node.js",
@@ -50,6 +51,13 @@ export const profileCa: Profile = {
         "REST APIs",
         "Arquitectura hexagonal",
         "Git",
+        "Nx",
+        "CI/CD",
+        "SonarQube",
+        "Snyk",
+        "Jest",
+        "AWS",
+        "Docker",
       ],
     },
     {

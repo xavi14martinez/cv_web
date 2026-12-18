@@ -34,10 +34,10 @@ export const profileEs = {
       description:
         "Referente técnico del equipo en la plataforma de gestión y comercialización de energía.",
       highlights: [
-        "Definición de la arquitectura y de las decisiones técnicas del producto.",
-        "Diseño de soluciones con arquitectura hexagonal y Clean Architecture, para un sistema modular, escalable y mantenible.",
+        "Participación activa en la evolución de la arquitectura y en las decisiones técnicas del producto.",
+        "Participación en la adopción y evolución de la arquitectura hexagonal, contribuyendo a mejorar la modularidad y mantenibilidad del sistema.",
         "Desarrollo de funcionalidades con foco en el backend y el diseño de sistemas, cuidando su robustez y seguridad.",
-        "Integración de servicios externos para incorporar inteligencia artificial al producto.",
+        "Integración de servicios externos como Microsoft Graph para la sincronización de correos de clientes, Signaturit para la firma electrónica de contratos y PVGIS para los cálculos de producción fotovoltaica.",
         "Mentoría del equipo, revisión de código y buenas prácticas alineadas con los objetivos de negocio.",
       ],
       technologies: [
@@ -49,7 +49,6 @@ export const profileEs = {
         "Elasticsearch",
         "REST APIs",
         "Arquitectura hexagonal",
-        "Clean Architecture",
         "Git",
       ],
     },

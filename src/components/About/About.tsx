@@ -1,5 +1,5 @@
 import { Code2, Layers3, Users } from "lucide-react";
-import { useI18n } from "../../i18n/LanguageProvider";
+import { useI18n } from "../../i18n/useI18n";
 import SectionTitle from "../SectionTitle/SectionTitle";
 import styles from "./About.module.css";
 

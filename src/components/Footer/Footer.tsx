@@ -1,5 +1,5 @@
 import { ArrowUp } from "lucide-react";
-import { useI18n } from "../../i18n/LanguageProvider";
+import { useI18n } from "../../i18n/useI18n";
 import styles from "./Footer.module.css";
 
 export default function Footer() {

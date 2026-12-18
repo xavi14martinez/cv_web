@@ -1,5 +1,5 @@
 import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import { useI18n } from "../../i18n/LanguageProvider";
+import { useI18n } from "../../i18n/useI18n";
 import SectionTitle from "../SectionTitle/SectionTitle";
 import styles from "./Contact.module.css";
 

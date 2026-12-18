@@ -66,6 +66,18 @@ export type Copy = {
     madeWith: string;
     backToTop: string;
   };
+  aiAssistant: {
+    title: string;
+    subtitle: string;
+    welcome: string;
+    placeholder: string;
+    placeholderAria: string;
+    send: string;
+    typing: string;
+    error: string;
+    close: string;
+    open: string;
+  };
 };
 
 export const messages: Record<Locale, Copy> = {
@@ -147,8 +159,7 @@ export const messages: Record<Locale, Copy> = {
     projects: {
       eyebrow: "06 / PROYECTOS",
       title: "Proyectos",
-      description:
-        "Trabajo propio, del problema a una solución que se puede enseñar.",
+      description: "Trabajo propio, del problema a una solución que se puede enseñar.",
       view: "Ver proyecto",
     },
     contact: {
@@ -162,6 +173,19 @@ export const messages: Record<Locale, Copy> = {
     footer: {
       madeWith: "Hecho con React y TypeScript.",
       backToTop: "Volver arriba",
+    },
+    aiAssistant: {
+      title: "Asistente Virtual de Javier",
+      subtitle: "Tu asistente virtual",
+      welcome:
+        "¡Hola! 👋 Soy el asistente virtual de Javier. Puedo ayudarte a conocer la experiencia profesional, las tecnologías y los proyectos de Javier. ¿Qué te gustaría saber?",
+      placeholder: "Escribe tu pregunta...",
+      placeholderAria: "Escribe tu pregunta",
+      send: "Enviar",
+      typing: "Escribiendo...",
+      error: "No he podido responder. Inténtalo de nuevo.",
+      close: "Cerrar",
+      open: "Abrir",
     },
   },
   ca: {
@@ -257,6 +281,19 @@ export const messages: Record<Locale, Copy> = {
       madeWith: "Fet amb React i TypeScript.",
       backToTop: "Tornar a dalt",
     },
+    aiAssistant: {
+      title: "Assistent Virtual de Javier",
+      subtitle: "El teu assistent virtual",
+      welcome:
+        "Hola! 👋 Soc l'assistent virtual de Javier. Puc ajudar-te a conèixer l'experiència professional, les tecnologies i els projectes d'en Javier. Què t'agradaria saber?",
+      placeholder: "Escriu la teva pregunta...",
+      placeholderAria: "Escriu la teva pregunta",
+      send: "Enviar",
+      typing: "Escrivint...",
+      error: "No he pogut respondre. Torna-ho a provar.",
+      close: "Tancar",
+      open: "Obrir",
+    },
   },
   en: {
     documentTitle: "Javier Martínez Abril | Full Stack Developer",
@@ -335,8 +372,7 @@ export const messages: Record<Locale, Copy> = {
     projects: {
       eyebrow: "06 / PROJECTS",
       title: "Projects",
-      description:
-        "Work of my own, from a problem to a solution worth showing.",
+      description: "Work of my own, from a problem to a solution worth showing.",
       view: "View project",
     },
     contact: {
@@ -350,6 +386,19 @@ export const messages: Record<Locale, Copy> = {
     footer: {
       madeWith: "Built with React and TypeScript.",
       backToTop: "Back to top",
+    },
+    aiAssistant: {
+      title: "Javier AI Assistant",
+      subtitle: "Your virtual assistant",
+      welcome:
+        "Hi! 👋 I'm Javier AI Assistant. I can help you learn about Javier's professional experience, technologies, and projects. What would you like to know?",
+      placeholder: "Type your question...",
+      placeholderAria: "Type your question",
+      send: "Send",
+      typing: "Typing...",
+      error: "I couldn't generate a response. Please try again.",
+      close: "Close",
+      open: "Open",
     },
   },
 };

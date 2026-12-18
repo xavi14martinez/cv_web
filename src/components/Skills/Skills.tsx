@@ -1,4 +1,4 @@
-import { useI18n } from "../../i18n/LanguageProvider";
+import { useI18n } from "../../i18n/useI18n";
 import SectionTitle from "../SectionTitle/SectionTitle";
 import styles from "./Skills.module.css";
 

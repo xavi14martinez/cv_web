@@ -1,0 +1,134 @@
+import { useState, type FormEvent } from "react";
+import styles from "./AIAssistant.module.css";
+import { sendMessage } from "../../services/aiAssistant.service";
+import { useI18n } from "../../i18n/useI18n";
+
+type Message = {
+  id: number;
+  role: "assistant" | "user";
+  content: string;
+};
+
+export default function AIAssistant() {
+  const { locale, copy } = useI18n();
+  const [isOpen, setIsOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: 1,
+      role: "assistant",
+      content: copy.aiAssistant.welcome,
+    },
+  ]);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const trimmedMessage = input.trim();
+
+    if (!trimmedMessage || isLoading) return;
+
+    const userMessage: Message = {
+      id: Date.now(),
+      role: "user",
+      content: trimmedMessage,
+    };
+
+    setMessages((previous) => [...previous, userMessage]);
+    setInput("");
+    setIsLoading(true);
+
+    try {
+      const response = await sendMessage(trimmedMessage, locale);
+
+      setMessages((previous) => [
+        ...previous,
+        {
+          id: Date.now() + 1,
+          role: "assistant",
+          content: response,
+        },
+      ]);
+    } catch {
+      setMessages((previous) => [
+        ...previous,
+        {
+          id: Date.now() + 1,
+          role: "assistant",
+          content: copy.aiAssistant.error,
+        },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className={styles.container}>
+      {isOpen && (
+        <section className={styles.chatWindow} aria-label={copy.aiAssistant.title}>
+          <header className={styles.header}>
+            <div>
+              <span className={styles.status} />
+              <strong>{copy.aiAssistant.title}</strong>
+              <p>{copy.aiAssistant.subtitle}</p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label={copy.aiAssistant.close}
+              className={styles.closeButton}
+            >
+              ×
+            </button>
+          </header>
+
+          <div className={styles.messages} aria-live="polite">
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={
+                  message.role === "user" ? styles.userMessage : styles.assistantMessage
+                }
+              >
+                {message.content}
+              </div>
+            ))}
+
+            {isLoading && (
+              <div className={styles.assistantMessage}>{copy.aiAssistant.typing}</div>
+            )}
+          </div>
+
+          <form className={styles.inputArea} onSubmit={handleSubmit}>
+            <input
+              type="text"
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              placeholder={copy.aiAssistant.placeholder}
+              aria-label={copy.aiAssistant.placeholderAria}
+              disabled={isLoading}
+            />
+
+            <button type="submit" disabled={!input.trim() || isLoading}>
+              {copy.aiAssistant.send}
+            </button>
+          </form>
+        </section>
+      )}
+
+      <button
+        type="button"
+        className={styles.floatingButton}
+        onClick={() => setIsOpen((previous) => !previous)}
+        aria-label={isOpen ? copy.aiAssistant.close : copy.aiAssistant.open}
+        aria-expanded={isOpen}
+      >
+        {isOpen ? "×" : "AI"}
+      </button>
+    </div>
+  );
+}

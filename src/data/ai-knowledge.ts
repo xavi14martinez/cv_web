@@ -50,6 +50,13 @@ Rol secundario: ${profile.secondaryRole}
 Ubicación: ${profile.location}
 Experiencia profesional: ${profile.yearsExperience} años
 
+## CONTACTO
+
+Teléfono: ${profile.phone || "No disponible"}
+Email: ${profile.email}
+LinkedIn: ${profile.linkedin}
+GitHub: ${profile.github}
+
 ## RESUMEN
 
 ${profile.summary}

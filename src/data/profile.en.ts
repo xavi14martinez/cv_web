@@ -10,6 +10,7 @@ export const profileEn: Profile = {
   linkedin: "https://www.linkedin.com/in/javiermartinezabril14/",
   github: "https://github.com/xavi14martinez",
   yearsExperience: "6+",
+  phone: "+34648735452",
   summary:
     "Web application developer specialized in Node.js and TypeScript, with experience in frontend, backend, and technical team coordination. I care about building maintainable solutions, improving software quality, and taking part in technical decisions.",
   skills: [

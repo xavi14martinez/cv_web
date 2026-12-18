@@ -35,7 +35,7 @@ export const profileEn: Profile = {
         "Defining the product architecture and technical decisions.",
         "Designing solutions with hexagonal architecture and Clean Architecture, for a modular, scalable, and maintainable system.",
         "Building features with a focus on backend and systems design, with attention to robustness and security.",
-        "Integrating external services to bring artificial intelligence capabilities into the product.",
+        "Integration with external services such as Microsoft Graph for customer email synchronization, Signaturit for electronic contract signatures, and PVGIS for photovoltaic energy production calculations.",
         "Mentoring the team, reviewing code, and establishing practices aligned with business goals.",
       ],
       technologies: [

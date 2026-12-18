@@ -29,6 +29,10 @@ export default {
         const body = (await request.json()) as {
           message?: string;
           locale?: Locale;
+          history?: {
+            role: "user" | "assistant";
+            content: string;
+          }[];
         };
 
         const message = body.message?.trim();
@@ -41,6 +45,21 @@ export default {
           body.locale === "ca" || body.locale === "en" ? body.locale : "es";
 
         const knowledge = buildAIKnowledge(profiles[locale]);
+
+        const history = Array.isArray(body.history)
+          ? body.history
+              .filter(
+                (item) =>
+                  (item.role === "user" || item.role === "assistant") &&
+                  typeof item.content === "string" &&
+                  item.content.trim().length > 0,
+              )
+              .slice(-10)
+              .map((item) => ({
+                role: item.role,
+                content: item.content.slice(0, 2000),
+              }))
+          : [];
 
         const groqResponse = await fetch(
           "https://api.groq.com/openai/v1/chat/completions",
@@ -66,9 +85,10 @@ export default {
               
               Responde inicialmente en el idioma seleccionado en el portfolio:
               ${locale === "ca" ? "catalán" : locale === "en" ? "inglés" : "español"}.
-
+              
               Si el visitante cambia explícitamente de idioma durante la conversación,
               adáptate al nuevo idioma.
+              
               Mantén un tono profesional, cercano y natural. Sé conciso y evita respuestas genéricas.
               
               INFORMACIÓN DEL PORTFOLIO:
@@ -76,6 +96,7 @@ export default {
               ${knowledge}
               `,
                 },
+                ...history,
                 {
                   role: "user",
                   content: message,

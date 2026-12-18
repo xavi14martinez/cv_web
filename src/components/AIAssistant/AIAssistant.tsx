@@ -41,7 +41,14 @@ export default function AIAssistant() {
     setIsLoading(true);
 
     try {
-      const response = await sendMessage(trimmedMessage, locale);
+      const response = await sendMessage(
+        trimmedMessage,
+        locale,
+        messages.map(({ role, content }) => ({
+          role,
+          content,
+        })),
+      );
 
       setMessages((previous) => [
         ...previous,

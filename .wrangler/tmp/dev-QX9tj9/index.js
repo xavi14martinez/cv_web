@@ -35,7 +35,7 @@ var profileCa = {
         "Definici\xF3 de l'arquitectura i de les decisions t\xE8cniques del producte.",
         "Disseny de solucions amb arquitectura hexagonal i Clean Architecture, per a un sistema modular, escalable i mantenible.",
         "Desenvolupament de funcionalitats amb focus al backend i al disseny de sistemes, tenint cura de la robustesa i la seguretat.",
-        "Integraci\xF3 de serveis externs per incorporar intel\xB7lig\xE8ncia artificial al producte.",
+        "Integraci\xF3 de serveis externs com Microsoft Graph per a la sincronitzaci\xF3 de correus dels clients, Signaturit per a la signatura electr\xF2nica de contractes i PVGIS per als c\xE0lculs de producci\xF3 fotovoltaica.",
         "Mentoria de l'equip, revisi\xF3 de codi i bones pr\xE0ctiques alineades amb els objectius de negoci."
       ],
       technologies: [
@@ -243,7 +243,7 @@ var profileEn = {
         "Defining the product architecture and technical decisions.",
         "Designing solutions with hexagonal architecture and Clean Architecture, for a modular, scalable, and maintainable system.",
         "Building features with a focus on backend and systems design, with attention to robustness and security.",
-        "Integrating external services to bring artificial intelligence capabilities into the product.",
+        "Integration with external services such as Microsoft Graph for customer email synchronization, Signaturit for electronic contract signatures, and PVGIS for photovoltaic energy production calculations.",
         "Mentoring the team, reviewing code, and establishing practices aligned with business goals."
       ],
       technologies: [
@@ -448,10 +448,10 @@ var profileEs = {
       period: "Junio 2023 \u2013 Diciembre 2026",
       description: "Referente t\xE9cnico del equipo en la plataforma de gesti\xF3n y comercializaci\xF3n de energ\xEDa.",
       highlights: [
-        "Definici\xF3n de la arquitectura y de las decisiones t\xE9cnicas del producto.",
-        "Dise\xF1o de soluciones con arquitectura hexagonal y Clean Architecture, para un sistema modular, escalable y mantenible.",
+        "Participaci\xF3n activa en la evoluci\xF3n de la arquitectura y en las decisiones t\xE9cnicas del producto.",
+        "Participaci\xF3n en la adopci\xF3n y evoluci\xF3n de la arquitectura hexagonal, contribuyendo a mejorar la modularidad y mantenibilidad del sistema.",
         "Desarrollo de funcionalidades con foco en el backend y el dise\xF1o de sistemas, cuidando su robustez y seguridad.",
-        "Integraci\xF3n de servicios externos para incorporar inteligencia artificial al producto.",
+        "Integraci\xF3n de servicios externos como Microsoft Graph para la sincronizaci\xF3n de correos de clientes, Signaturit para la firma electr\xF3nica de contratos y PVGIS para los c\xE1lculos de producci\xF3n fotovoltaica.",
         "Mentor\xEDa del equipo, revisi\xF3n de c\xF3digo y buenas pr\xE1cticas alineadas con los objetivos de negocio."
       ],
       technologies: [
@@ -723,6 +723,12 @@ var worker_default = {
         }
         const locale = body.locale === "ca" || body.locale === "en" ? body.locale : "es";
         const knowledge = buildAIKnowledge(profiles[locale]);
+        const history = Array.isArray(body.history) ? body.history.filter(
+          (item) => (item.role === "user" || item.role === "assistant") && typeof item.content === "string" && item.content.trim().length > 0
+        ).slice(-10).map((item) => ({
+          role: item.role,
+          content: item.content.slice(0, 2e3)
+        })) : [];
         const groqResponse = await fetch(
           "https://api.groq.com/openai/v1/chat/completions",
           {
@@ -747,9 +753,10 @@ var worker_default = {
               
               Responde inicialmente en el idioma seleccionado en el portfolio:
               ${locale === "ca" ? "catal\xE1n" : locale === "en" ? "ingl\xE9s" : "espa\xF1ol"}.
-
+              
               Si el visitante cambia expl\xEDcitamente de idioma durante la conversaci\xF3n,
               ad\xE1ptate al nuevo idioma.
+              
               Mant\xE9n un tono profesional, cercano y natural. S\xE9 conciso y evita respuestas gen\xE9ricas.
               
               INFORMACI\xD3N DEL PORTFOLIO:
@@ -757,6 +764,7 @@ var worker_default = {
               ${knowledge}
               `
                 },
+                ...history,
                 {
                   role: "user",
                   content: message
@@ -839,7 +847,7 @@ var jsonError = /* @__PURE__ */ __name(async (request, env, _ctx, middlewareCtx)
 }, "jsonError");
 var middleware_miniflare3_json_error_default = jsonError;
 
-// .wrangler/tmp/bundle-uQcNiK/middleware-insertion-facade.js
+// .wrangler/tmp/bundle-TdML20/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
   middleware_miniflare3_json_error_default
@@ -871,7 +879,7 @@ function __facade_invoke__(request, env, ctx, dispatch, finalMiddleware) {
 }
 __name(__facade_invoke__, "__facade_invoke__");
 
-// .wrangler/tmp/bundle-uQcNiK/middleware-loader.entry.ts
+// .wrangler/tmp/bundle-TdML20/middleware-loader.entry.ts
 var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   constructor(scheduledTime, cron, noRetry) {
     this.scheduledTime = scheduledTime;

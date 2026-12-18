@@ -45,6 +45,14 @@ const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_MESSAGES = 6;
 const MAX_HISTORY_MESSAGE_LENGTH = 1200;
 const MAX_BODY_BYTES = 16 * 1024;
+const GROQ_TIMEOUT_MS = 30_000;
+
+class InvalidBodyEncodingError extends Error {
+  constructor() {
+    super("Request body contains invalid UTF-8.");
+    this.name = "InvalidBodyEncodingError";
+  }
+}
 
 function jsonError(
   code: AIErrorCode,
@@ -110,7 +118,11 @@ async function readLimitedBody(request: Request): Promise<string | null> {
     offset += chunk.byteLength;
   }
 
-  return new TextDecoder("utf-8", { fatal: true }).decode(body);
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(body);
+  } catch {
+    throw new InvalidBodyEncodingError();
+  }
 }
 
 function classifyGroqError(
@@ -206,15 +218,35 @@ export default {
       const clientIp =
         request.headers.get("cf-connecting-ip") ?? "local-development";
 
-      const { success } = await env.RATE_LIMITER.limit({
-        key: clientIp,
-      });
+      let rateLimitResult: { success: boolean };
 
-      if (!success) {
+      try {
+        rateLimitResult = await env.RATE_LIMITER.limit({
+          key: clientIp,
+        });
+      } catch (error) {
+        console.error("Rate limiter unavailable:", error);
+        return jsonError("SERVICE_UNAVAILABLE", 503, 30);
+      }
+
+      if (!rateLimitResult.success) {
         return jsonError("RATE_LIMITED", 429, 60);
       }
 
-      const rawBody = await readLimitedBody(request);
+      let rawBody: string | null;
+
+      try {
+        rawBody = await readLimitedBody(request);
+      } catch (error) {
+        if (error instanceof InvalidBodyEncodingError) {
+          return Response.json(
+            { error: { code: "INVALID_ENCODING" } },
+            { status: 400 },
+          );
+        }
+
+        throw error;
+      }
 
       if (rawBody === null) {
         return Response.json(
@@ -377,6 +409,7 @@ ${knowledge}
           "https://api.groq.com/openai/v1/chat/completions",
           {
             method: "POST",
+            signal: AbortSignal.timeout(GROQ_TIMEOUT_MS),
             headers: {
               Authorization: `Bearer ${env.GROQ_API_KEY}`,
               "Content-Type": "application/json",
@@ -402,7 +435,11 @@ ${knowledge}
           },
         );
       } catch (error) {
-        console.error("Groq connection error:", error);
+        if (error instanceof Error && error.name === "TimeoutError") {
+          console.error(`Groq request timed out after ${GROQ_TIMEOUT_MS}ms.`);
+        } else {
+          console.error("Groq connection error:", error);
+        }
         return jsonError("SERVICE_UNAVAILABLE", 503);
       }
 

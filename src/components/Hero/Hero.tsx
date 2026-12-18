@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
 import { useI18n } from "../../i18n/useI18n";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
   const { profile, copy } = useI18n();
+  const [imageError, setImageError] = useState(false);
 
   return (
     <section className={`${styles.hero} container`} id="inicio">
@@ -46,15 +48,14 @@ export default function Hero() {
         </a>
       </div>
       <div className={styles.visual}>
-        <div className={styles.portrait}>
-          <img
-            src="/images/profile.jpg"
-            alt={`${copy.hero.photoAlt} ${profile.name}`}
-            onError={(event) => {
-              event.currentTarget.style.display = "none";
-              event.currentTarget.parentElement?.classList.add("portrait-placeholder");
-            }}
-          />
+        <div className={`${styles.portrait} ${imageError ? "portrait-placeholder" : ""}`}>
+          {!imageError && (
+            <img
+              src="/images/profile.jpg"
+              alt={`${copy.hero.photoAlt} ${profile.name}`}
+              onError={() => setImageError(true)}
+            />
+          )}
         </div>
         <div className={styles.floatingCard}>
           <strong>{profile.yearsExperience}</strong>

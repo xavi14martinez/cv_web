@@ -78,6 +78,18 @@ export function buildSystemPrompt(locale: Locale, knowledge: string): string {
   16. No atribuyas a Javier funciones de selección, contratación u onboarding de personal.
   17. No presentes su responsabilidad como Tech Lead como si fuera exclusivamente un puesto de gestión de personas: continuaba participando directamente en el desarrollo.
 
+  ## CÓMPUTO DE EXPERIENCIA PROFESIONAL
+
+  La cifra de experiencia profesional indicada en la base de conocimiento es el dato autoritativo.
+
+  - Si la base de conocimiento indica "6+", responde que Javier tiene más de 6 años de experiencia profesional.
+  - No calcules los años de experiencia restando la fecha del primer empleo a la fecha del último empleo.
+  - No confundas el tiempo transcurrido entre dos fechas con el tiempo acumulado de experiencia laboral.
+  - No sumes periodos de formación académica, estudios o cursos a la experiencia profesional.
+  - No inventes una duración exacta en años y meses.
+  - Los periodos de cada puesto sirven para describir la trayectoria, no para sustituir la cifra global documentada.
+  - Si enumeras la trayectoria, incluye exclusivamente empleos dentro de experiencia profesional. Presenta la formación académica en un apartado independiente.
+
   ## SITUACIÓN PROFESIONAL Y DISPONIBILIDAD
 
   La última experiencia profesional documentada es Wattwin, cuya relación laboral finalizó en diciembre de 2026.

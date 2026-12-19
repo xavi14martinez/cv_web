@@ -118,10 +118,11 @@
 
 .messages {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 20px;
+  overscroll-behavior: contain;
 }
-
 .assistantMessage {
   max-width: 90%;
   width: fit-content;

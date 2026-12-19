@@ -1,0 +1,142 @@
+import { MAX_BODY_BYTES } from "../config";
+import { jsonError } from "./http-response";
+import type { ChatRequestBody, Env } from "../types";
+
+/**
+ * Represents an invalid UTF-8 request body.
+ */
+class InvalidBodyEncodingError extends Error {
+  constructor() {
+    super("Request body contains invalid UTF-8.");
+    this.name = "InvalidBodyEncodingError";
+  }
+}
+
+/**
+ * Validate the HTTP method, content type, declared payload size and API key.
+ *
+ * Content-Length is only an early check. The actual request stream is also
+ * limited to prevent clients from bypassing the payload size restriction.
+ */
+export function validateRequest(request: Request, env: Env): Response | null {
+  if (request.method !== "POST") {
+    return Response.json(
+      { error: { code: "METHOD_NOT_ALLOWED" } },
+      { status: 405 },
+    );
+  }
+
+  const contentType = request.headers.get("Content-Type")?.toLowerCase();
+
+  if (!contentType?.startsWith("application/json")) {
+    return Response.json(
+      { error: { code: "UNSUPPORTED_CONTENT_TYPE" } },
+      { status: 415 },
+    );
+  }
+
+  const contentLength = Number(request.headers.get("Content-Length"));
+
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return Response.json(
+      { error: { code: "REQUEST_TOO_LARGE" } },
+      { status: 413 },
+    );
+  }
+
+  if (!env.GROQ_API_KEY) {
+    console.error("AI Assistant: GROQ_API_KEY is not configured.");
+    return jsonError("SERVICE_CONFIGURATION_ERROR", 500);
+  }
+
+  return null;
+}
+
+/**
+ * Read the request stream while enforcing the maximum allowed body size.
+ *
+ * Returns null when the body is missing or exceeds the configured limit.
+ * Throws InvalidBodyEncodingError when the payload is not valid UTF-8.
+ */
+async function readLimitedBody(request: Request): Promise<string | null> {
+  if (!request.body) {
+    return null;
+  }
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+
+      if (done) {
+        break;
+      }
+
+      totalBytes += value.byteLength;
+
+      if (totalBytes > MAX_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(totalBytes);
+  let offset = 0;
+
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(body);
+  } catch {
+    throw new InvalidBodyEncodingError();
+  }
+}
+
+/**
+ * Read and parse the JSON request body.
+ *
+ * Expected client errors are returned as HTTP responses. Unexpected errors
+ * are allowed to propagate to the Worker-level error handler.
+ */
+export async function parseRequestBody(
+  request: Request,
+): Promise<ChatRequestBody | Response> {
+  let rawBody: string | null;
+
+  try {
+    rawBody = await readLimitedBody(request);
+  } catch (error) {
+    if (error instanceof InvalidBodyEncodingError) {
+      return Response.json(
+        { error: { code: "INVALID_ENCODING" } },
+        { status: 400 },
+      );
+    }
+
+    throw error;
+  }
+
+  if (rawBody === null) {
+    return Response.json(
+      { error: { code: "REQUEST_TOO_LARGE" } },
+      { status: 413 },
+    );
+  }
+
+  try {
+    return JSON.parse(rawBody) as ChatRequestBody;
+  } catch {
+    return Response.json({ error: { code: "INVALID_JSON" } }, { status: 400 });
+  }
+}

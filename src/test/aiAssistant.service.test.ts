@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ChatServiceError, sendMessage } from "./../services/aiAssistant.service";
+import { ChatServiceError, sendMessage } from "../services/aiAssistant.service";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -118,6 +118,86 @@ describe("sendMessage", () => {
 
     await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
       code: "EMPTY_RESPONSE",
+    });
+  });
+
+  it("throws EMPTY_RESPONSE when the successful JSON response is null", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response("null", {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "EMPTY_RESPONSE",
+    });
+  });
+
+  it("throws EMPTY_RESPONSE when the successful JSON response is an array", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify([{ reply: "Respuesta" }]), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "EMPTY_RESPONSE",
+    });
+  });
+
+  it("preserves RATE_LIMITED when the HTTP 429 response is not valid JSON", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response("Too many requests", {
+          status: 429,
+          headers: { "Content-Type": "text/plain" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "RATE_LIMITED",
+    });
+  });
+
+  it("falls back to SERVICE_UNAVAILABLE for malformed server error payloads", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response("null", {
+          status: 503,
+          headers: { "Content-Type": "application/json" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "SERVICE_UNAVAILABLE",
+    });
+  });
+
+  it("does not accept unknown error codes from the server", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ error: { code: "SOME_UNKNOWN_INTERNAL_CODE" } }), {
+          status: 503,
+          headers: { "Content-Type": "application/json" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "SERVICE_UNAVAILABLE",
     });
   });
 });

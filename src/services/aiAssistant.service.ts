@@ -13,21 +13,14 @@ export type ChatErrorCode =
   | "SERVICE_CONFIGURATION_ERROR"
   | "INTERNAL_ERROR";
 
-interface ChatResponse {
-  reply?: string;
-  error?: {
-    code?: string;
-  };
-}
-
-const CHAT_ERROR_CODES: ChatErrorCode[] = [
+const CHAT_ERROR_CODES = new Set<ChatErrorCode>([
   "EMPTY_RESPONSE",
   "SERVICE_UNAVAILABLE",
   "QUOTA_EXHAUSTED",
   "RATE_LIMITED",
   "SERVICE_CONFIGURATION_ERROR",
   "INTERNAL_ERROR",
-];
+]);
 
 export class ChatServiceError extends Error {
   readonly code: ChatErrorCode;
@@ -39,15 +32,32 @@ export class ChatServiceError extends Error {
   }
 }
 
-function isChatErrorCode(code: string): code is ChatErrorCode {
-  return CHAT_ERROR_CODES.includes(code as ChatErrorCode);
+/**
+ * Checks whether a value is a plain object-like record.
+ * This prevents unsafe property access on null, arrays and primitives.
+ */
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function getErrorCode(status: number, response: ChatResponse): ChatErrorCode {
-  const code = response.error?.code;
+/**
+ * Checks whether a value matches one of the known API error codes.
+ */
+function isChatErrorCode(code: unknown): code is ChatErrorCode {
+  return typeof code === "string" && CHAT_ERROR_CODES.has(code as ChatErrorCode);
+}
 
-  if (typeof code === "string" && isChatErrorCode(code)) {
-    return code;
+/**
+ * Extracts a known error code from an untrusted API response.
+ * Falls back to the HTTP status when the response has no recognized code.
+ */
+function getErrorCode(status: number, payload: unknown): ChatErrorCode {
+  if (isRecord(payload) && isRecord(payload.error)) {
+    const code = payload.error.code;
+
+    if (isChatErrorCode(code)) {
+      return code;
+    }
   }
 
   if (status === 429) {
@@ -61,6 +71,9 @@ function getErrorCode(status: number, response: ChatResponse): ChatErrorCode {
   return "INTERNAL_ERROR";
 }
 
+/**
+ * Sends a message to the AI Worker and validates its response.
+ */
 export async function sendMessage(
   message: string,
   locale: Locale,
@@ -84,27 +97,31 @@ export async function sendMessage(
     throw new ChatServiceError("SERVICE_UNAVAILABLE");
   }
 
-  let data: ChatResponse;
+  let payload: unknown;
 
   try {
-    data = (await response.json()) as ChatResponse;
+    payload = await response.json();
   } catch {
     if (!response.ok) {
-      throw new ChatServiceError(
-        response.status >= 500 ? "SERVICE_UNAVAILABLE" : "INTERNAL_ERROR",
-      );
+      throw new ChatServiceError(getErrorCode(response.status, null));
     }
 
     throw new ChatServiceError("EMPTY_RESPONSE");
   }
 
   if (!response.ok) {
-    throw new ChatServiceError(getErrorCode(response.status, data));
+    throw new ChatServiceError(getErrorCode(response.status, payload));
   }
 
-  if (typeof data.reply !== "string" || !data.reply.trim()) {
+  if (!isRecord(payload) || typeof payload.reply !== "string") {
     throw new ChatServiceError("EMPTY_RESPONSE");
   }
 
-  return data.reply.trim();
+  const reply = payload.reply.trim();
+
+  if (!reply) {
+    throw new ChatServiceError("EMPTY_RESPONSE");
+  }
+
+  return reply;
 }

@@ -1,8 +1,10 @@
 .timeline {
   position: relative;
-  max-width: 850px;
-  margin-left: 8px;
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
 }
+
 .timeline::before {
   content: "";
   position: absolute;
@@ -12,13 +14,15 @@
   width: 1px;
   background: linear-gradient(var(--cyan), rgba(88, 166, 255, 0.08));
 }
+
 .item {
   position: relative;
   display: grid;
-  grid-template-columns: 42px 1fr;
+  grid-template-columns: 42px minmax(0, 1fr);
   gap: 23px;
   margin-bottom: 24px;
 }
+
 .marker {
   z-index: 1;
   width: 42px;
@@ -30,26 +34,32 @@
   background: #102338;
   border: 1px solid rgba(84, 214, 232, 0.25);
 }
+
 .card {
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 25px;
 }
+
 .top {
   display: flex;
   justify-content: space-between;
   gap: 20px;
 }
+
 .top h3 {
   margin: 0 0 5px;
   font-size: 1.1rem;
 }
+
 .company {
   color: var(--cyan);
   margin: 0;
   font-size: 0.87rem;
 }
+
 .period {
   color: var(--muted);
   font:
@@ -57,23 +67,27 @@
     monospace;
   white-space: nowrap;
 }
+
 .description {
   color: #b4c0d1;
   line-height: 1.7;
   font-size: 0.9rem;
 }
+
 .card ul {
   padding-left: 19px;
   color: var(--muted);
   font-size: 0.85rem;
   line-height: 1.9;
 }
+
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 18px;
 }
+
 .tag {
   padding: 6px 9px;
   color: #a9c5e8;
@@ -84,6 +98,7 @@
     0.65rem "DM Mono",
     monospace;
 }
+
 .recommendation {
   display: inline-flex;
   align-items: center;
@@ -93,9 +108,11 @@
   font-size: 0.82rem;
   font-weight: 600;
 }
+
 .recommendation svg {
   flex: 0 0 auto;
 }
+
 .recommendation:hover {
   text-decoration: underline;
 }
@@ -105,20 +122,25 @@
     flex-direction: column;
     gap: 8px;
   }
+
   .item {
     gap: 13px;
-    grid-template-columns: 36px 1fr;
+    grid-template-columns: 36px minmax(0, 1fr);
   }
+
   .marker {
     width: 36px;
     height: 36px;
   }
+
   .timeline::before {
     left: 17px;
   }
+
   .card {
     padding: 19px;
   }
+
   .quote {
     margin-left: 0;
     padding: 19px;

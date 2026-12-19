@@ -290,7 +290,7 @@ export const profileEs = {
         "Vitest",
         "ESLint",
       ],
-      demoUrl: undefined,
+      demoUrl: "https://cv.javiermartinez.workers.dev/",
       url: "https://github.com/xavi14martinez/cv_web",
       status: "Proyecto personal",
     },

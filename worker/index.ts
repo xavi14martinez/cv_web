@@ -16,6 +16,35 @@ function isChatRequest(request: Request): boolean {
 }
 
 // -----------------------------------------------------------------------------
+// API security headers
+// -----------------------------------------------------------------------------
+
+/**
+ * Add security headers to every API response.
+ *
+ * These headers prevent caching, MIME sniffing and embedding the API response
+ * in frames. They are applied centrally to successful and failed responses.
+ */
+function addApiSecurityHeaders(response: Response): Response {
+  const headers = new Headers(response.headers);
+
+  headers.set("Cache-Control", "no-store");
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "DENY");
+  headers.set("Referrer-Policy", "no-referrer");
+  headers.set(
+    "Content-Security-Policy",
+    "default-src 'none'; frame-ancestors 'none'",
+  );
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+// -----------------------------------------------------------------------------
 // Cloudflare Worker entry point
 // -----------------------------------------------------------------------------
 
@@ -26,12 +55,16 @@ export default {
       return env.ASSETS.fetch(request);
     }
 
+    let response: Response;
+
     try {
-      return await handleChatRequest(request, env);
+      response = await handleChatRequest(request, env);
     } catch (error) {
       // Log unexpected errors without exposing internal details to visitors.
       console.error("AI Assistant internal error:", error);
-      return jsonError("INTERNAL_ERROR", 500);
+      response = jsonError("INTERNAL_ERROR", 500);
     }
+
+    return addApiSecurityHeaders(response);
   },
 };

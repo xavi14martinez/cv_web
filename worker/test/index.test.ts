@@ -26,7 +26,10 @@ function createChatRequest(
     headers?: Record<string, string>;
   } = {},
 ): Request {
-  const headers = new Headers(options.headers);
+  const headers = new Headers({
+    Origin: new URL(CHAT_URL).origin,
+    ...options.headers,
+  });
 
   if (options.contentType !== undefined) {
     headers.set("Content-Type", options.contentType);
@@ -84,6 +87,80 @@ describe("Cloudflare Worker", () => {
   });
 
   describe("Request validation", () => {
+    it("rejects requests without an Origin header", async () => {
+      const env = createEnv();
+
+      const request = new Request(CHAT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ message: "Hola" }),
+      });
+
+      const response = await worker.fetch(request, env);
+
+      expect(response.status).toBe(403);
+      expect(await readError(response)).toBe("ORIGIN_NOT_ALLOWED");
+      expect(env.RATE_LIMITER.limit).not.toHaveBeenCalled();
+    });
+
+    it("rejects requests from a different origin", async () => {
+      const env = createEnv();
+
+      const response = await worker.fetch(
+        createChatRequest(
+          { message: "Hola" },
+          {
+            headers: {
+              Origin: "https://attacker.example",
+            },
+          },
+        ),
+        env,
+      );
+
+      expect(response.status).toBe(403);
+      expect(await readError(response)).toBe("ORIGIN_NOT_ALLOWED");
+      expect(env.RATE_LIMITER.limit).not.toHaveBeenCalled();
+    });
+
+    it("rejects requests explicitly marked as cross-site", async () => {
+      const env = createEnv();
+
+      const response = await worker.fetch(
+        createChatRequest(
+          { message: "Hola" },
+          {
+            headers: {
+              "Sec-Fetch-Site": "cross-site",
+            },
+          },
+        ),
+        env,
+      );
+
+      expect(response.status).toBe(403);
+      expect(await readError(response)).toBe("ORIGIN_NOT_ALLOWED");
+    });
+
+    it("rejects invalid JSON content types that only share the same prefix", async () => {
+      const env = createEnv();
+
+      const response = await worker.fetch(
+        createChatRequest(
+          { message: "Hola" },
+          {
+            contentType: "application/jsonp",
+          },
+        ),
+        env,
+      );
+
+      expect(response.status).toBe(415);
+      expect(await readError(response)).toBe("UNSUPPORTED_CONTENT_TYPE");
+    });
+
     it("rejects null as the JSON request body", async () => {
       const env = createEnv();
 
@@ -208,7 +285,10 @@ describe("Cloudflare Worker", () => {
 
       const request = new Request(CHAT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Origin: new URL(CHAT_URL).origin,
+        },
         body: invalidUtf8,
       });
 
@@ -326,7 +406,10 @@ describe("Cloudflare Worker", () => {
 
       const request = new Request(CHAT_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Origin: new URL(CHAT_URL).origin,
+        },
         body: JSON.stringify({ message: "Hola" }),
         signal: controller.signal,
       });
@@ -700,6 +783,49 @@ describe("Cloudflare Worker", () => {
       expect(responseBody).not.toContain("test-api-key");
       expect(responseBody).not.toContain("api.groq.com");
       expect(responseBody).toContain("SERVICE_UNAVAILABLE");
+    });
+  });
+
+  describe("Security headers", () => {
+    it("adds security headers to successful API responses", async () => {
+      mockGroqResponse(
+        Response.json({
+          choices: [{ message: { content: "Respuesta" } }],
+        }),
+      );
+
+      const env = createEnv();
+      const response = await worker.fetch(createChatRequest(), env);
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get("Cache-Control")).toBe("no-store");
+      expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
+      expect(response.headers.get("X-Frame-Options")).toBe("DENY");
+      expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+      expect(response.headers.get("Content-Security-Policy")).toBe(
+        "default-src 'none'; frame-ancestors 'none'",
+      );
+    });
+
+    it("adds security headers to rejected API requests", async () => {
+      const env = createEnv();
+
+      const response = await worker.fetch(
+        createChatRequest(
+          { message: "Hola" },
+          {
+            headers: {
+              Origin: "https://attacker.example",
+            },
+          },
+        ),
+        env,
+      );
+
+      expect(response.status).toBe(403);
+      expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
+      expect(response.headers.get("X-Frame-Options")).toBe("DENY");
+      expect(response.headers.get("Cache-Control")).toBe("no-store");
     });
   });
 });

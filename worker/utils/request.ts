@@ -14,7 +14,44 @@ class InvalidBodyEncodingError extends Error {
 }
 
 /**
- * Validate the HTTP method, content type, declared payload size and API key.
+ * Validate that the request comes from the same origin as the Worker.
+ *
+ * Origin validation helps prevent cross-origin browser requests.
+ * It is not authentication: non-browser clients can forge this header.
+ */
+function validateOrigin(request: Request): Response | null {
+  const origin = request.headers.get("Origin");
+
+  if (!origin) {
+    return jsonError(AI_ERROR_CODES.ORIGIN_NOT_ALLOWED, 403);
+  }
+
+  try {
+    const parsedOrigin = new URL(origin);
+    const requestOrigin = new URL(request.url).origin;
+
+    // The Origin header must contain only the serialized origin.
+    if (
+      origin !== parsedOrigin.origin ||
+      parsedOrigin.origin !== requestOrigin
+    ) {
+      return jsonError(AI_ERROR_CODES.ORIGIN_NOT_ALLOWED, 403);
+    }
+  } catch {
+    return jsonError(AI_ERROR_CODES.ORIGIN_NOT_ALLOWED, 403);
+  }
+
+  // Reject browser requests explicitly marked as cross-site.
+  if (request.headers.get("Sec-Fetch-Site") === "cross-site") {
+    return jsonError(AI_ERROR_CODES.ORIGIN_NOT_ALLOWED, 403);
+  }
+
+  return null;
+}
+
+/**
+ * Validate the HTTP method, origin, content type, declared payload size
+ * and API key.
  *
  * Content-Length is only an early check. The actual request stream is also
  * limited to prevent clients from bypassing the payload size restriction.
@@ -27,9 +64,19 @@ export function validateRequest(request: Request, env: Env): Response | null {
     );
   }
 
-  const contentType = request.headers.get("Content-Type")?.toLowerCase();
+  const originError = validateOrigin(request);
 
-  if (!contentType?.startsWith("application/json")) {
+  if (originError) {
+    return originError;
+  }
+
+  const contentType = request.headers
+    .get("Content-Type")
+    ?.split(";")[0]
+    .trim()
+    .toLowerCase();
+
+  if (contentType !== "application/json") {
     return Response.json(
       { error: { code: AI_ERROR_CODES.UNSUPPORTED_CONTENT_TYPE } },
       { status: 415 },

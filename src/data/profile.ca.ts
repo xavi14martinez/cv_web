@@ -54,7 +54,7 @@ export const profileCa: Profile = {
     },
     {
       title: "DevOps i eines",
-      skills: ["AWS", "CI/CD", "Git"],
+      skills: ["AWS", "CI/CD", "Git", "Jira", "Confluence"],
     },
     {
       title: "Seguretat",

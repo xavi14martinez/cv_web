@@ -53,7 +53,7 @@ export const profileEn: Profile = {
     },
     {
       title: "DevOps & Tools",
-      skills: ["AWS", "CI/CD", "Git"],
+      skills: ["AWS", "CI/CD", "Git", "Jira", "Confluence"],
     },
     {
       title: "Security",

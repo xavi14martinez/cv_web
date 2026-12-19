@@ -195,8 +195,19 @@ export const profileEs = {
     {
       name: "Portfolio Web",
       description:
-        "Diseño y desarrollo de mi portafolio profesional como carta de presentación tecnológica. Aplicación web desarrollada con React y TypeScript, utilizando Vite, con diseño responsive y una estructura modular orientada a mostrar mi experiencia, formación y proyectos.",
-      tags: ["React", "TypeScript", "JavaScript", "Vite", "CSS", "ESLint"],
+        "Diseño y desarrollo de un portfolio profesional interactivo que combina una aplicación web moderna con un asistente de inteligencia artificial conversacional. Desarrollado con React y TypeScript, incorpora un backend serverless mediante Cloudflare Workers e integración con la API de Groq para ofrecer respuestas contextualizadas sobre mi experiencia, formación y proyectos. Incluye soporte multilingüe, diseño responsive y una arquitectura modular con validación de peticiones, control de uso y tests automatizados.",
+      tags: [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Vite",
+        "CSS",
+        "Cloudflare Workers",
+        "Groq API",
+        "REST API",
+        "Vitest",
+        "ESLint",
+      ],
       url: "https://github.com/xavi14martinez/cv_web",
       status: "Proyecto personal",
     },

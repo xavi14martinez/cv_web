@@ -193,8 +193,19 @@ export const profileCa: Profile = {
     {
       name: "Portfoli web",
       description:
-        "Disseny i desenvolupament del meu portafolis professional com a carta de presentació tecnològica. Aplicació web desenvolupada amb React i TypeScript, amb Vite, disseny responsiu i una estructura modular orientada a mostrar la meva experiència, formació i projectes.",
-      tags: ["React", "TypeScript", "JavaScript", "Vite", "CSS", "ESLint"],
+        "Disseny i desenvolupament d'un portafolis professional interactiu que combina una aplicació web moderna amb un assistent d'intel·ligència artificial conversacional. Desenvolupat amb React i TypeScript, incorpora un backend serverless mitjançant Cloudflare Workers i integració amb l'API de Groq per oferir respostes contextualitzades sobre la meva experiència, formació i projectes. Inclou suport multilingüe, disseny responsiu i una arquitectura modular amb validació de peticions, control d'ús i proves automatitzades.",
+      tags: [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Vite",
+        "CSS",
+        "Cloudflare Workers",
+        "Groq API",
+        "REST API",
+        "Vitest",
+        "ESLint",
+      ],
       url: "https://github.com/xavi14martinez/cv_web",
       status: "Projecte personal",
     },

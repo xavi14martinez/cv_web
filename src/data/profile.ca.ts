@@ -2,21 +2,29 @@ import type { Profile } from "./profile";
 
 export const profileCa: Profile = {
   name: "Javier Martínez Abril",
-  principalRole: "Full Stack Developer · Software Engineer",
+  principalRole: "Senior Full Stack Developer · Software Engineer",
   secondaryRole: "Tech Lead",
   tagline:
-    "Construeixo aplicacions web robustes, escalables i orientades a les persones.",
+    "Construeixo aplicacions web robustes, mantenibles i orientades a les persones.",
   location: "Mataró, Barcelona",
   email: "xavier14martinez@gmail.com",
   linkedin: "https://www.linkedin.com/in/javiermartinezabril14/",
   github: "https://github.com/xavi14martinez",
   yearsExperience: "6+",
   summary:
-    "Desenvolupador d'aplicacions web especialitzat en Node.js i TypeScript, amb experiència en frontend, backend i coordinació tècnica d'equips. M'interessa crear solucions mantenibles, millorar la qualitat del programari i participar en decisions tècniques.",
+    "Desenvolupador Full Stack especialitzat en Node.js i TypeScript, amb experiència professional en backend i frontend, especialment amb Angular. Al llarg de la meva trajectòria he participat en l'evolució de plataformes SaaS, millores d'arquitectura i integracions amb serveis externs. També he assumit responsabilitats de coordinació tècnica, planificació i acompanyament d'equips de desenvolupament, mantenint sempre una participació activa en la programació.",
+
   skillGroups: [
     {
       title: "Backend i APIs",
-      skills: ["Node.js", "LoopBack", "Express", "REST APIs", "API Integrations"],
+      skills: [
+        "Node.js",
+        "TypeScript",
+        "LoopBack",
+        "Express",
+        "REST APIs",
+        "API Integrations",
+      ],
     },
     {
       title: "Frontend",
@@ -24,7 +32,7 @@ export const profileCa: Profile = {
     },
     {
       title: "Llenguatges",
-      skills: ["TypeScript", "JavaScript"],
+      skills: ["JavaScript", "TypeScript"],
     },
     {
       title: "Bases de dades",
@@ -57,20 +65,24 @@ export const profileCa: Profile = {
       skills: ["Agile", "Scrum"],
     },
   ],
+
   experience: [
     {
       role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
       company: "Wattwin · Barcelona",
       period: "Juny 2023 – Desembre 2026",
       description:
-        "Referent tècnic de l'equip a la plataforma de gestió i comercialització d'energia.",
+        "Desenvolupament de producte i coordinació tècnica d'un equip d'aproximadament quatre desenvolupadors en una plataforma SaaS de gestió i comercialització d'energia.",
       highlights: [
-        "Participació activa en l'evolució de l'arquitectura i en les decisions tècniques del producte.",
-        "Participació en l'adopció i evolució de l'arquitectura hexagonal, contribuint a millorar la modularitat i mantenibilitat del sistema.",
-        "Desenvolupament de funcionalitats amb focus al backend i al disseny de sistemes, tenint cura de la robustesa i la seguretat.",
-        "Integració de serveis externs com Microsoft Graph per a la sincronització de correus dels clients, Signaturit per a la signatura electrònica de contractes i PVGIS per als càlculs de producció fotovoltaica.",
-        "Mentoria de l'equip, revisió de codi i bones pràctiques alineades amb els objectius de negoci.",
-        "Participació en la incorporació de Nx al monorepo per optimitzar les pipelines CI/CD mitjançant Nx Affected, executant tasques únicament als projectes afectats pels canvis i evitant execucions i compilacions innecessàries.",
+        "Coordinació tècnica d'aproximadament quatre desenvolupadors, combinant la participació directa en el desenvolupament amb l'organització i el seguiment de la feina de l'equip.",
+        "Assignació i seguiment de tasques, estimacions, priorització i participació en reunions amb els equips de producte i negoci.",
+        "Revisió de codi, mentoria i validació tècnica de lliuraments per mantenir la qualitat i la coherència de les solucions implementades.",
+        "Participació activa en l'evolució de l'arquitectura del producte i en l'adopció i millora de l'arquitectura hexagonal, contribuint a la modularitat i la mantenibilitat del sistema.",
+        "Desenvolupament de funcionalitats principalment amb Node.js i TypeScript, així com treball en frontend amb Angular.",
+        "Treball sobre un fork de LoopBack 3 per abordar problemes de qualitat i vulnerabilitats identificats mitjançant eines com SonarQube i Snyk.",
+        "Desenvolupament i integració de serveis externs: Microsoft Graph per a la sincronització de correus dels clients, Signaturit per a la signatura electrònica de contractes i PVGIS per als càlculs de producció fotovoltaica.",
+        "Introducció de proves unitàries al backend utilitzant Jest.",
+        "Participació en la incorporació de Nx al monorepo i en l'optimització de les pipelines CI/CD mitjançant Nx Affected, executant tasques únicament als projectes afectats pels canvis.",
       ],
       technologies: [
         "Node.js",
@@ -81,7 +93,6 @@ export const profileCa: Profile = {
         "Elasticsearch",
         "REST APIs",
         "Arquitectura hexagonal",
-        "Git",
         "Nx",
         "CI/CD",
         "SonarQube",
@@ -89,6 +100,7 @@ export const profileCa: Profile = {
         "Jest",
         "AWS",
         "Docker",
+        "Git",
       ],
     },
     {
@@ -96,10 +108,11 @@ export const profileCa: Profile = {
       company: "Wattwin · Barcelona",
       period: "Juliol 2021 – Juny 2023",
       description:
-        "Desenvolupament de la plataforma, amb participació en l'evolució de l'arquitectura i en la qualitat del codi.",
+        "Desenvolupament i manteniment de funcionalitats per a la plataforma SaaS de gestió i comercialització d'energia.",
       highlights: [
-        "Desenvolupament i implementació de noves funcionalitats amb metodologies àgils.",
-        "Participació en l'evolució de l'arquitectura i en la millora contínua de la qualitat del codi.",
+        "Desenvolupament i implementació de noves funcionalitats tant al backend com al frontend.",
+        "Treball amb Node.js, TypeScript i Angular dins d'una aplicació web en evolució contínua.",
+        "Participació en la millora de l'arquitectura, el manteniment del codi existent i la qualitat del producte.",
       ],
       technologies: ["Node.js", "TypeScript", "Angular", "MongoDB", "REST APIs", "Git"],
     },
@@ -107,9 +120,9 @@ export const profileCa: Profile = {
       role: "Becari en desenvolupament de programari",
       company: "Wattwin · Barcelona",
       period: "Febrer 2021 – Juliol 2021",
-      description: "Primera etapa a l'equip de desenvolupament de Wattwin.",
+      description: "Primera etapa professional a l'equip de desenvolupament de Wattwin.",
       highlights: [
-        "Incorporació a l'equip de desenvolupament i primeres aportacions al producte.",
+        "Incorporació a l'equip de desenvolupament i col·laboració en les primeres tasques de manteniment i evolució del producte.",
       ],
       technologies: [],
     },
@@ -122,9 +135,9 @@ export const profileCa: Profile = {
       highlights: [
         "Desenvolupament d'aplicacions web amb PHP i jQuery.",
         "Treball amb bases de dades MySQL.",
-        "Manteniment d'arquitectures i aplicacions existents.",
+        "Manteniment i evolució d'aplicacions existents.",
       ],
-      technologies: ["PHP", "JQuery", "MySQL", "Git"],
+      technologies: ["PHP", "jQuery", "MySQL", "Git"],
       recommendation: true,
     },
     {
@@ -161,7 +174,7 @@ export const profileCa: Profile = {
         "Instal·lació, configuració i actualització de programari.",
         "Substitució i actualització de components d'equips informàtics.",
         "Diagnosi i resolució d'incidències tècniques.",
-        "Assistència i suport informàtic al personal docent, amb orientació i ajuda en l'ús dels equips i les eines informàtiques.",
+        "Assistència i suport informàtic al personal docent.",
         "Control i inventari del material i l'equipament informàtic del centre.",
       ],
       technologies: [
@@ -174,6 +187,7 @@ export const profileCa: Profile = {
       ],
     },
   ],
+
   education: [
     {
       title: "Màster universitari en Ciberseguretat i Privacitat",
@@ -204,11 +218,12 @@ export const profileCa: Profile = {
       end: "Jul. de 2014",
     },
   ],
+
   projects: [
     {
       name: "SpecFirst",
       description:
-        "Disseny i desenvolupament d'una metodologia requirements-first per a agents de programació amb intel·ligència artificial, inspirada en Anthropic Agent Skills. Estructura el treball de l'agent des de la investigació del projecte i la validació de requisits fins a la planificació mitjançant plan.md, l'aprovació explícita, la implementació per fases i la verificació amb proves i evidències. Inclou una Skill reutilitzable, documentació, escenaris d'avaluació i un projecte d'exemple.",
+        "Disseny i desenvolupament d'una metodologia requirements-first per a agents de programació amb intel·ligència artificial, inspirada en les convencions d'Agent Skills. Estructura el treball de l'agent des de la investigació del projecte i la validació de requisits fins a la planificació mitjançant plan.md, l'aprovació explícita, la implementació per fases i la verificació amb proves i evidències. Inclou una Skill reutilitzable, documentació, escenaris d'avaluació i un projecte d'exemple.",
       tags: [
         "AI Agents",
         "Agent Skills",
@@ -225,7 +240,7 @@ export const profileCa: Profile = {
     {
       name: "Sistema d'autenticació SSO",
       description:
-        "Disseny i implementació d'un sistema de Single Sign-On com a projecte del màster de Ciberseguretat i Privacitat de la UOC. Integració de Keycloak mitjançant OpenID Connect, amb autenticació centralitzada, gestió de sessions al servidor i control d'accés basat en rols.",
+        "Disseny i implementació d'un sistema de Single Sign-On com a projecte acadèmic del màster de Ciberseguretat i Privacitat de la UOC. Integra Keycloak mitjançant OpenID Connect i el flux Authorization Code amb PKCE. Inclou validació de state i nonce, gestió de sessions al servidor, verificació de tokens JWT i control d'accés basat en rols.",
       tags: [
         "Node.js",
         "Express",
@@ -242,7 +257,7 @@ export const profileCa: Profile = {
     {
       name: "Portfoli web",
       description:
-        "Disseny i desenvolupament d'un portafolis professional interactiu que combina una aplicació web moderna amb un assistent d'intel·ligència artificial conversacional. Desenvolupat amb React i TypeScript, incorpora un backend serverless mitjançant Cloudflare Workers i integració amb l'API de Groq per oferir respostes contextualitzades sobre la meva experiència, formació i projectes. Inclou suport multilingüe, disseny responsiu i una arquitectura modular amb validació de peticions, control d'ús i proves automatitzades.",
+        "Disseny i desenvolupament d'un portafolis professional interactiu amb un assistent d'IA conversacional. Aplicació desenvolupada amb React i TypeScript, amb backend serverless mitjançant Cloudflare Workers i integració amb l'API de Groq per oferir respostes contextualitzades sobre la meva trajectòria i els meus projectes. Inclou suport multilingüe, disseny responsiu, validació de peticions, control d'ús i proves automatitzades.",
       tags: [
         "React",
         "TypeScript",
@@ -259,23 +274,24 @@ export const profileCa: Profile = {
       status: "Projecte personal",
     },
   ],
+
   leadership: [
     {
       title: "Arquitectura i decisions tècniques",
       description:
-        "Participació activa en decisions d'arquitectura, selecció de tecnologies i evolució de solucions de programari, buscant un equilibri entre mantenibilitat, escalabilitat i necessitats del negoci.",
+        "Participació activa en decisions d'arquitectura, evolució de solucions de programari i selecció d'enfocaments tècnics, buscant un equilibri entre mantenibilitat i necessitats del negoci.",
       icon: "architecture",
     },
     {
       title: "Qualitat de codi i revisions",
       description:
-        "Revisió de codi, supervisió d'implementacions i aplicació de bones pràctiques de desenvolupament per garantir la qualitat, la consistència i la mantenibilitat del programari.",
+        "Revisió de codi, validació tècnica d'implementacions i aplicació de bones pràctiques per millorar la qualitat, la coherència i la mantenibilitat del programari.",
       icon: "code-review",
     },
     {
       title: "Coordinació i planificació",
       description:
-        "Organització de tasques, estimacions, priorització de la feina i coordinació tècnica de l'equip per facilitar el seguiment i el compliment dels objectius.",
+        "Coordinació tècnica d'un equip d'aproximadament quatre desenvolupadors, incloent-hi l'assignació i el seguiment de tasques, les estimacions i la priorització de la feina.",
       icon: "coordination",
     },
     {

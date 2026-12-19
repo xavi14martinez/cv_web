@@ -4,20 +4,29 @@ import { profileEn } from "./profile.en";
 
 export const profileEs = {
   name: "Javier Martínez Abril",
-  principalRole: "Full Stack Developer · Software Engineer",
+  principalRole: "Senior Full Stack Developer · Software Engineer",
   secondaryRole: "Tech Lead",
-  tagline: "Construyo aplicaciones web robustas, escalables y orientadas a las personas.",
+  tagline:
+    "Construyo aplicaciones web robustas, mantenibles y orientadas a las personas.",
   location: "Mataró, Barcelona",
   email: "xavier14martinez@gmail.com",
   linkedin: "https://www.linkedin.com/in/javiermartinezabril14/",
   github: "https://github.com/xavi14martinez",
   yearsExperience: "6+",
   summary:
-    "Desarrollador de aplicaciones web especializado en Node.js y TypeScript, con experiencia en frontend, backend y coordinación técnica de equipos. Me interesa crear soluciones mantenibles, mejorar la calidad del software y participar en decisiones técnicas.",
+    "Desarrollador Full Stack especializado en Node.js y TypeScript, con experiencia profesional en backend y frontend, especialmente con Angular. Durante mi trayectoria he participado en la evolución de plataformas SaaS, mejoras de arquitectura e integraciones con servicios externos. También he asumido responsabilidades de coordinación técnica, planificación y acompañamiento de equipos de desarrollo, manteniendo siempre una participación activa en la programación.",
+
   skillGroups: [
     {
       title: "Backend y APIs",
-      skills: ["Node.js", "LoopBack", "Express", "REST APIs", "API Integrations"],
+      skills: [
+        "Node.js",
+        "TypeScript",
+        "LoopBack",
+        "Express",
+        "REST APIs",
+        "API Integrations",
+      ],
     },
     {
       title: "Frontend",
@@ -25,7 +34,7 @@ export const profileEs = {
     },
     {
       title: "Lenguajes",
-      skills: ["TypeScript", "JavaScript"],
+      skills: ["JavaScript", "TypeScript"],
     },
     {
       title: "Bases de datos",
@@ -58,20 +67,24 @@ export const profileEs = {
       skills: ["Agile", "Scrum"],
     },
   ],
+
   experience: [
     {
       role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
       company: "Wattwin · Barcelona",
       period: "Junio 2023 – Diciembre 2026",
       description:
-        "Referente técnico del equipo en la plataforma de gestión y comercialización de energía.",
+        "Desarrollo de producto y coordinación técnica de un equipo de aproximadamente cuatro desarrolladores en una plataforma SaaS de gestión y comercialización de energía.",
       highlights: [
-        "Participación activa en la evolución de la arquitectura y en las decisiones técnicas del producto.",
-        "Participación en la adopción y evolución de la arquitectura hexagonal, contribuyendo a mejorar la modularidad y mantenibilidad del sistema.",
-        "Desarrollo de funcionalidades con foco en el backend y el diseño de sistemas, cuidando su robustez y seguridad.",
-        "Integración de servicios externos como Microsoft Graph para la sincronización de correos de clientes, Signaturit para la firma electrónica de contratos y PVGIS para los cálculos de producción fotovoltaica.",
-        "Mentoría del equipo, revisión de código y buenas prácticas alineadas con los objetivos de negocio.",
-        "Participación en la incorporación de Nx al monorepo para optimizar las pipelines CI/CD mediante Nx Affected, ejecutando tareas únicamente en los proyectos afectados por los cambios y evitando ejecuciones y compilaciones innecesarias.",
+        "Coordinación técnica de aproximadamente cuatro desarrolladores, combinando la participación directa en el desarrollo con la organización y el seguimiento del trabajo del equipo.",
+        "Asignación y seguimiento de tareas, estimaciones, priorización y participación en reuniones con los equipos de producto y negocio.",
+        "Revisión de código, mentoría y validación técnica de entregas para mantener la calidad y coherencia de las soluciones implementadas.",
+        "Participación activa en la evolución de la arquitectura del producto y en la adopción y mejora de la arquitectura hexagonal, contribuyendo a la modularidad y mantenibilidad del sistema.",
+        "Desarrollo de funcionalidades principalmente con Node.js y TypeScript, así como trabajo en frontend con Angular.",
+        "Trabajo sobre un fork de LoopBack 3 para abordar problemas de calidad y vulnerabilidades identificados mediante herramientas como SonarQube y Snyk.",
+        "Desarrollo e integración de servicios externos: Microsoft Graph para la sincronización de correos de clientes, Signaturit para la firma electrónica de contratos y PVGIS para cálculos de producción fotovoltaica.",
+        "Introducción de pruebas unitarias en el backend utilizando Jest.",
+        "Participación en la incorporación de Nx al monorepo y en la optimización de las pipelines CI/CD mediante Nx Affected, ejecutando tareas únicamente en los proyectos afectados por los cambios.",
       ],
       technologies: [
         "Node.js",
@@ -97,10 +110,11 @@ export const profileEs = {
       company: "Wattwin · Barcelona",
       period: "Julio 2021 – Junio 2023",
       description:
-        "Desarrollo de la plataforma, con participación en la evolución de la arquitectura y en la calidad del código.",
+        "Desarrollo y mantenimiento de funcionalidades para la plataforma SaaS de gestión y comercialización de energía.",
       highlights: [
-        "Desarrollo e implementación de nuevas funcionalidades con metodologías ágiles.",
-        "Participación en la evolución de la arquitectura y en la mejora continua de la calidad del código.",
+        "Desarrollo e implementación de nuevas funcionalidades tanto en backend como en frontend.",
+        "Trabajo con Node.js, TypeScript y Angular dentro de una aplicación web en evolución continua.",
+        "Participación en la mejora de la arquitectura, el mantenimiento del código existente y la calidad del producto.",
       ],
       technologies: ["Node.js", "TypeScript", "Angular", "MongoDB", "REST APIs", "Git"],
     },
@@ -108,9 +122,9 @@ export const profileEs = {
       role: "Becario en desarrollo de software",
       company: "Wattwin · Barcelona",
       period: "Febrero 2021 – Julio 2021",
-      description: "Primera etapa en el equipo de desarrollo de Wattwin.",
+      description: "Primera etapa profesional en el equipo de desarrollo de Wattwin.",
       highlights: [
-        "Incorporación al equipo de desarrollo y primeras aportaciones al producto.",
+        "Incorporación al equipo de desarrollo y colaboración en las primeras tareas de mantenimiento y evolución del producto.",
       ],
       technologies: [],
     },
@@ -121,11 +135,11 @@ export const profileEs = {
       description:
         "Experiencia profesional como desarrollador Full Stack, participando en el desarrollo y mantenimiento de aplicaciones web.",
       highlights: [
-        "Desarrollo de aplicaciones web utilizando PHP y JQuery.",
+        "Desarrollo de aplicaciones web utilizando PHP y jQuery.",
         "Trabajo con bases de datos MySQL.",
-        "Mantenimiento de arquitecturas y aplicaciones existentes.",
+        "Mantenimiento y evolución de aplicaciones existentes.",
       ],
-      technologies: ["PHP", "JQuery", "MySQL", "Git"],
+      technologies: ["PHP", "jQuery", "MySQL", "Git"],
       recommendation: true,
     },
     {
@@ -162,7 +176,7 @@ export const profileEs = {
         "Instalación, configuración y actualización de software.",
         "Sustitución y actualización de componentes de equipos informáticos.",
         "Diagnóstico y resolución de incidencias técnicas.",
-        "Asistencia y soporte informático al personal docente, proporcionando orientación y ayuda en el uso de los equipos y herramientas informáticas.",
+        "Asistencia y soporte informático al personal docente.",
         "Control e inventariado del material y equipamiento informático del centro.",
       ],
       technologies: [
@@ -175,6 +189,7 @@ export const profileEs = {
       ],
     },
   ],
+
   education: [
     {
       title: "Máster Universitario en Ciberseguridad y Privacidad",
@@ -187,7 +202,7 @@ export const profileEs = {
       title: "Grado en Ingeniería Informática",
       institution: "Universitat Autònoma de Barcelona (UAB)",
       logo: "/images/logo-uab.png",
-      init: "Sept. de 2017 ",
+      init: "Sept. de 2017",
       end: "Jul. de 2021",
     },
     {
@@ -210,7 +225,7 @@ export const profileEs = {
     {
       name: "SpecFirst",
       description:
-        "Diseño y desarrollo de una metodología requirements-first para agentes de programación con inteligencia artificial, inspirada en Anthropic Agent Skills. Estructura el trabajo del agente desde la investigación del proyecto y la validación de requisitos hasta la planificación mediante plan.md, la aprobación explícita, la implementación por fases y la verificación con pruebas y evidencias. Incluye una Skill reutilizable, documentación, escenarios de evaluación y un proyecto de ejemplo.",
+        "Diseño y desarrollo de una metodología requirements-first para agentes de programación con inteligencia artificial, inspirada en las convenciones de Agent Skills. Estructura el trabajo del agente desde la investigación del proyecto y la validación de requisitos hasta la planificación mediante plan.md, la aprobación explícita, la implementación por fases y la verificación con pruebas y evidencias. Incluye una Skill reutilizable, documentación, escenarios de evaluación y un proyecto de ejemplo.",
       tags: [
         "AI Agents",
         "Agent Skills",
@@ -227,7 +242,7 @@ export const profileEs = {
     {
       name: "Sistema de autenticación SSO",
       description:
-        "Diseño e implementación de un sistema de Single Sign-On como proyecto del máster de Ciberseguridad y Privacidad de la UOC. Integración de Keycloak mediante OpenID Connect, con autenticación centralizada, gestión de sesiones en servidor y control de acceso basado en roles.",
+        "Diseño e implementación de un sistema de Single Sign-On como proyecto académico del máster de Ciberseguridad y Privacidad de la UOC. Integra Keycloak mediante OpenID Connect y el flujo Authorization Code con PKCE. Incluye validación de state y nonce, gestión de sesiones en servidor, verificación de tokens JWT y control de acceso basado en roles.",
       tags: [
         "Node.js",
         "Express",
@@ -244,7 +259,7 @@ export const profileEs = {
     {
       name: "Portfolio Web",
       description:
-        "Diseño y desarrollo de un portfolio profesional interactivo que combina una aplicación web moderna con un asistente de inteligencia artificial conversacional. Desarrollado con React y TypeScript, incorpora un backend serverless mediante Cloudflare Workers e integración con la API de Groq para ofrecer respuestas contextualizadas sobre mi experiencia, formación y proyectos. Incluye soporte multilingüe, diseño responsive y una arquitectura modular con validación de peticiones, control de uso y tests automatizados.",
+        "Diseño y desarrollo de un portfolio profesional interactivo con un asistente de IA conversacional. Aplicación desarrollada con React y TypeScript, con backend serverless mediante Cloudflare Workers e integración con la API de Groq para ofrecer respuestas contextualizadas sobre mi trayectoria y proyectos. Incluye soporte multilingüe, diseño responsive, validación de peticiones, control de uso y tests automatizados.",
       tags: [
         "React",
         "TypeScript",
@@ -261,23 +276,24 @@ export const profileEs = {
       status: "Proyecto personal",
     },
   ],
+
   leadership: [
     {
       title: "Arquitectura y decisiones técnicas",
       description:
-        "Participación activa en decisiones de arquitectura, selección de tecnologías y evolución de soluciones de software, buscando un equilibrio entre mantenibilidad, escalabilidad y necesidades del negocio.",
+        "Participación activa en decisiones de arquitectura, evolución de soluciones de software y selección de enfoques técnicos, buscando un equilibrio entre mantenibilidad y necesidades del negocio.",
       icon: "architecture",
     },
     {
       title: "Calidad de código y revisiones",
       description:
-        "Revisión de código, supervisión de implementaciones y aplicación de buenas prácticas de desarrollo para garantizar la calidad, consistencia y mantenibilidad del software.",
+        "Revisión de código, validación técnica de implementaciones y aplicación de buenas prácticas para mejorar la calidad, consistencia y mantenibilidad del software.",
       icon: "code-review",
     },
     {
       title: "Coordinación y planificación",
       description:
-        "Organización de tareas, estimaciones, priorización del trabajo y coordinación técnica del equipo para facilitar el seguimiento y cumplimiento de los objetivos.",
+        "Coordinación técnica de un equipo de aproximadamente cuatro desarrolladores, incluyendo asignación y seguimiento de tareas, estimaciones y priorización del trabajo.",
       icon: "coordination",
     },
     {

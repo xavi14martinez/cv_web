@@ -2,20 +2,28 @@ import type { Profile } from "./profile";
 
 export const profileEn: Profile = {
   name: "Javier Martínez Abril",
-  principalRole: "Full Stack Developer · Software Engineer",
+  principalRole: "Senior Full Stack Developer · Software Engineer",
   secondaryRole: "Tech Lead",
-  tagline: "I build robust, scalable web applications designed around people.",
+  tagline: "I build robust, maintainable web applications designed around people.",
   location: "Mataró, Barcelona",
   email: "xavier14martinez@gmail.com",
   linkedin: "https://www.linkedin.com/in/javiermartinezabril14/",
   github: "https://github.com/xavi14martinez",
   yearsExperience: "6+",
   summary:
-    "Web application developer specialized in Node.js and TypeScript, with experience in frontend, backend, and technical team coordination. I care about building maintainable solutions, improving software quality, and taking part in technical decisions.",
+    "Full Stack Developer specialized in Node.js and TypeScript, with professional experience in backend and frontend development, particularly with Angular. Throughout my career, I have contributed to the evolution of SaaS platforms, architectural improvements, and third-party service integrations. I have also taken on technical coordination, planning, and team mentoring responsibilities while remaining actively involved in software development.",
+
   skillGroups: [
     {
       title: "Backend & APIs",
-      skills: ["Node.js", "LoopBack", "Express", "REST APIs", "API Integrations"],
+      skills: [
+        "Node.js",
+        "TypeScript",
+        "LoopBack",
+        "Express",
+        "REST APIs",
+        "API Integrations",
+      ],
     },
     {
       title: "Frontend",
@@ -23,7 +31,7 @@ export const profileEn: Profile = {
     },
     {
       title: "Languages",
-      skills: ["TypeScript", "JavaScript"],
+      skills: ["JavaScript", "TypeScript"],
     },
     {
       title: "Databases",
@@ -56,20 +64,24 @@ export const profileEn: Profile = {
       skills: ["Agile", "Scrum"],
     },
   ],
+
   experience: [
     {
       role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
       company: "Wattwin · Barcelona",
       period: "June 2023 – December 2026",
       description:
-        "Technical lead for the team on the energy management and commercialization platform.",
+        "Product development and technical coordination of a team of approximately four developers on an energy management and commercialization SaaS platform.",
       highlights: [
-        "Active participation in the evolution of the architecture and the product's technical decisions.",
-        "Contributed to the adoption and evolution of hexagonal architecture, helping improve the system's modularity and maintainability.",
-        "Building features with a focus on backend and systems design, with attention to robustness and security.",
-        "Integration with external services such as Microsoft Graph for customer email synchronization, Signaturit for electronic contract signatures, and PVGIS for photovoltaic energy production calculations.",
-        "Mentoring the team, reviewing code, and establishing practices aligned with business goals.",
-        "Contributed to the adoption of Nx in the monorepo to optimize CI/CD pipelines using Nx Affected, running tasks only for projects impacted by changes and avoiding unnecessary executions and builds.",
+        "Technical coordination of approximately four developers, combining hands-on development with organizing and tracking the team's work.",
+        "Task assignment and follow-up, estimation, prioritization, and participation in meetings with product and business teams.",
+        "Code reviews, mentoring, and technical validation of deliverables to maintain the quality and consistency of implemented solutions.",
+        "Active participation in the evolution of the product architecture and in the adoption and improvement of hexagonal architecture, contributing to system modularity and maintainability.",
+        "Development of features primarily with Node.js and TypeScript, alongside frontend development with Angular.",
+        "Work on a LoopBack 3 fork to address code quality issues and vulnerabilities identified through tools such as SonarQube and Snyk.",
+        "Development and integration of external services: Microsoft Graph for customer email synchronization, Signaturit for electronic contract signatures, and PVGIS for photovoltaic energy production calculations.",
+        "Introduction of backend unit tests using Jest.",
+        "Contribution to the adoption of Nx in the monorepo and the optimization of CI/CD pipelines using Nx Affected, running tasks only for projects impacted by changes.",
       ],
       technologies: [
         "Node.js",
@@ -79,8 +91,7 @@ export const profileEn: Profile = {
         "MongoDB",
         "Elasticsearch",
         "REST APIs",
-        "Hexagonal architecture",
-        "Git",
+        "Hexagonal Architecture",
         "Nx",
         "CI/CD",
         "SonarQube",
@@ -88,6 +99,7 @@ export const profileEn: Profile = {
         "Jest",
         "AWS",
         "Docker",
+        "Git",
       ],
     },
     {
@@ -95,20 +107,22 @@ export const profileEn: Profile = {
       company: "Wattwin · Barcelona",
       period: "July 2021 – June 2023",
       description:
-        "Platform development, taking part in the evolution of the architecture and in code quality.",
+        "Development and maintenance of features for an energy management and commercialization SaaS platform.",
       highlights: [
-        "Developing and shipping new platform features using agile methods.",
-        "Taking part in the evolution of the architecture and the continuous improvement of code quality.",
+        "Development and implementation of new features across both backend and frontend.",
+        "Working with Node.js, TypeScript, and Angular within a continuously evolving web application.",
+        "Contributing to architectural improvements, maintenance of existing code, and overall product quality.",
       ],
       technologies: ["Node.js", "TypeScript", "Angular", "MongoDB", "REST APIs", "Git"],
     },
     {
-      role: "Software development intern",
+      role: "Software Development Intern",
       company: "Wattwin · Barcelona",
       period: "February 2021 – July 2021",
-      description: "First stretch on the Wattwin development team.",
+      description:
+        "First professional experience as part of the Wattwin development team.",
       highlights: [
-        "Joining the development team and making the first contributions to the product.",
+        "Joined the development team and contributed to initial product maintenance and development tasks.",
       ],
       technologies: [],
     },
@@ -117,40 +131,40 @@ export const profileEn: Profile = {
       company: "Tellmebye · Mataró",
       period: "January 2017 – November 2017",
       description:
-        "Professional experience as a full-stack developer, taking part in the development and maintenance of web applications.",
+        "Professional experience as a Full Stack Developer, contributing to the development and maintenance of web applications.",
       highlights: [
-        "Building web applications with PHP and jQuery.",
+        "Development of web applications using PHP and jQuery.",
         "Working with MySQL databases.",
-        "Maintenance of existing architectures and applications.",
+        "Maintenance and evolution of existing applications.",
       ],
-      technologies: ["PHP", "JQuery", "MySQL", "Git"],
+      technologies: ["PHP", "jQuery", "MySQL", "Git"],
       recommendation: true,
     },
     {
-      role: "Website administrator",
+      role: "Website Administrator",
       company: "Maverick Braus · Mataró",
       period: "May 2016 – October 2016",
       description:
         "Administration and management of the product catalog for an online store specializing in work equipment, workwear, and footwear.",
       highlights: [
         "Management and updating of the product catalog.",
-        "Monitoring and updating of available stock.",
+        "Monitoring and updating available stock.",
         "Adding new products and modifying existing ones.",
-        "Management of product variants, including colors and images.",
-        "Editing and updating of product photographs and visual content.",
-        "Organization and maintenance of the layout and presentation of products within the online store.",
+        "Managing product variants, including colors and images.",
+        "Editing and updating product photographs and visual content.",
+        "Organizing and maintaining the layout and presentation of products within the online store.",
       ],
       technologies: [
         "E-commerce",
-        "Catalog management",
-        "Inventory control",
-        "Product management",
-        "Web content",
-        "Image management",
+        "Catalog Management",
+        "Inventory Control",
+        "Product Management",
+        "Web Content",
+        "Image Management",
       ],
     },
     {
-      role: "IT technician",
+      role: "IT Technician",
       company: "Fundació Privada GEM · Mataró",
       period: "January 2014 – March 2014",
       description:
@@ -158,21 +172,22 @@ export const profileEn: Profile = {
       highlights: [
         "Preventive and corrective maintenance of computer equipment, covering both hardware and software.",
         "Installation, configuration, and updating of software.",
-        "Replacement and upgrading of computer equipment components.",
+        "Replacement and upgrading of computer components.",
         "Diagnosis and resolution of technical issues.",
-        "IT assistance and support for teaching staff, providing guidance and help with the use of computer equipment and tools.",
-        "Monitoring and inventory management of the institution's computer hardware and equipment.",
+        "IT assistance and support for teaching staff.",
+        "Monitoring and inventory management of the institution's IT equipment.",
       ],
       technologies: [
-        "Technical support",
+        "Technical Support",
         "Hardware",
         "Software",
-        "Equipment maintenance",
+        "Equipment Maintenance",
         "Troubleshooting",
-        "IT inventory",
+        "IT Inventory",
       ],
     },
   ],
+
   education: [
     {
       title: "Master's Degree in Cybersecurity and Privacy",
@@ -203,11 +218,12 @@ export const profileEn: Profile = {
       end: "Jul 2014",
     },
   ],
+
   projects: [
     {
       name: "SpecFirst",
       description:
-        "Design and development of a requirements-first methodology for AI coding agents, inspired by Anthropic Agent Skills. It structures an agent's workflow from project investigation and requirements validation through planning with plan.md, explicit approval, phased implementation, and evidence-based verification. Includes a reusable Skill, documentation, evaluation scenarios, and a sample project.",
+        "Design and development of a requirements-first methodology for AI coding agents, inspired by Agent Skills conventions. It structures an agent's workflow from project investigation and requirements validation through planning with plan.md, explicit approval, phased implementation, and evidence-based verification. Includes a reusable Skill, documentation, evaluation scenarios, and a sample project.",
       tags: [
         "AI Agents",
         "Agent Skills",
@@ -219,12 +235,12 @@ export const profileEn: Profile = {
         "Testing",
       ],
       url: "https://github.com/xavi14martinez/specfirst",
-      status: "Personal project",
+      status: "Personal Project",
     },
     {
-      name: "SSO authentication system",
+      name: "SSO Authentication System",
       description:
-        "Design and implementation of a Single Sign-On system as a project for the Cybersecurity and Privacy master's degree at the UOC. Keycloak integration via OpenID Connect, with centralized authentication, server-side session management, and role-based access control.",
+        "Design and implementation of a Single Sign-On system as an academic project for the UOC Master's Degree in Cybersecurity and Privacy. Integrates Keycloak through OpenID Connect using the Authorization Code flow with PKCE. Includes state and nonce validation, server-side session management, JWT verification, and role-based access control.",
       tags: [
         "Node.js",
         "Express",
@@ -236,12 +252,12 @@ export const profileEn: Profile = {
         "OAuth 2.0",
       ],
       url: "https://github.com/xavi14martinez/SSO",
-      status: "Academic project",
+      status: "Academic Project",
     },
     {
-      name: "Web portfolio",
+      name: "Web Portfolio",
       description:
-        "Design and development of an interactive professional portfolio combining a modern web application with a conversational AI assistant. Built with React and TypeScript, it features a serverless backend powered by Cloudflare Workers and integration with the Groq API to provide contextual answers about my professional experience, education, and projects. Includes multilingual support, responsive design, and a modular architecture with request validation, usage control, and automated testing.",
+        "Design and development of an interactive professional portfolio with a conversational AI assistant. Built with React and TypeScript, featuring a serverless backend powered by Cloudflare Workers and integration with the Groq API to provide contextual answers about my professional background and projects. Includes multilingual support, responsive design, request validation, usage control, and automated tests.",
       tags: [
         "React",
         "TypeScript",
@@ -255,32 +271,33 @@ export const profileEn: Profile = {
         "ESLint",
       ],
       url: "https://github.com/xavi14martinez/cv_web",
-      status: "Personal project",
+      status: "Personal Project",
     },
   ],
+
   leadership: [
     {
-      title: "Architecture and technical decisions",
+      title: "Architecture and Technical Decisions",
       description:
-        "Active participation in architecture decisions, technology choices, and the evolution of software solutions, balancing maintainability, scalability, and business needs.",
+        "Active participation in architecture decisions, the evolution of software solutions, and technical approach selection, balancing maintainability with business needs.",
       icon: "architecture",
     },
     {
-      title: "Code quality and reviews",
+      title: "Code Quality and Reviews",
       description:
-        "Code review, implementation oversight, and development best practices to keep the software consistent, maintainable, and high quality.",
+        "Code reviews, technical validation of implementations, and development best practices to improve software quality, consistency, and maintainability.",
       icon: "code-review",
     },
     {
-      title: "Coordination and planning",
+      title: "Coordination and Planning",
       description:
-        "Organizing tasks, estimates, and priorities, and coordinating the team technically so work stays on track and goals are met.",
+        "Technical coordination of a team of approximately four developers, including task assignment and follow-up, estimation, and work prioritization.",
       icon: "coordination",
     },
     {
-      title: "Mentoring and team development",
+      title: "Mentoring and Team Development",
       description:
-        "Supporting other developers with technical guidance, problem solving, and knowledge sharing, encouraging learning and collaboration.",
+        "Supporting other developers through technical guidance, problem-solving, and knowledge sharing, encouraging learning and collaboration.",
       icon: "mentoring",
     },
   ],

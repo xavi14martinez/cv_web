@@ -64,7 +64,6 @@ export const profileEn: Profile = {
       skills: ["Agile", "Scrum"],
     },
   ],
-
   experience: [
     {
       role: "Senior Full Stack Developer · Software Engineer · Tech Lead",
@@ -218,8 +217,25 @@ export const profileEn: Profile = {
       end: "Jul 2014",
     },
   ],
-
   projects: [
+    {
+      name: "Product List",
+      description:
+        "Product catalogue web application built with Angular. Features product search, category filters, sorting by price, title, rating and stock, pagination, and product detail pages with image galleries. Uses Signals and httpResource for reactive data handling, lazy-loaded routes, unit and E2E testing, accessibility analysis, and deployment on Cloudflare Workers.",
+      tags: [
+        "Angular 22",
+        "TypeScript 6",
+        "Signals",
+        "httpResource",
+        "Playwright",
+        "Vitest",
+        "ESLint",
+        "Cloudflare Workers",
+      ],
+      demoUrl: "https://product-list-angular.javiermartinez.workers.dev/",
+      url: "https://github.com/xavi14martinez/Product-List-Angular",
+      status: "Personal Project",
+    },
     {
       name: "SpecFirst",
       description:
@@ -234,6 +250,7 @@ export const profileEn: Profile = {
         "TypeScript",
         "Testing",
       ],
+      demoUrl: undefined,
       url: "https://github.com/xavi14martinez/specfirst",
       status: "Personal Project",
     },
@@ -251,6 +268,7 @@ export const profileEn: Profile = {
         "Docker",
         "OAuth 2.0",
       ],
+      demoUrl: undefined,
       url: "https://github.com/xavi14martinez/SSO",
       status: "Academic Project",
     },
@@ -270,11 +288,11 @@ export const profileEn: Profile = {
         "Vitest",
         "ESLint",
       ],
+      demoUrl: undefined,
       url: "https://github.com/xavi14martinez/cv_web",
       status: "Personal Project",
     },
   ],
-
   leadership: [
     {
       title: "Architecture and Technical Decisions",

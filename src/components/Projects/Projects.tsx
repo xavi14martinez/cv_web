@@ -6,13 +6,21 @@ import styles from "./Projects.module.css";
 
 export default function Projects() {
   const { profile, copy } = useI18n();
+
+  // Reference to the horizontally scrollable projects container.
   const trackRef = useRef<HTMLDivElement>(null);
+
+  // Track the active carousel page and the number of visible cards.
   const [activePage, setActivePage] = useState(0);
   const [cardsPerPage, setCardsPerPage] = useState(2);
 
+  // Retrieve projects from the currently selected language profile.
   const projects = profile.projects;
+
+  // Calculate the total number of pages based on the current layout.
   const pageCount = Math.max(1, Math.ceil(projects.length / cardsPerPage));
 
+  // Adapt the carousel layout to the screen size.
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 680px)");
 
@@ -30,12 +38,15 @@ export default function Projects() {
     };
   }, []);
 
+  // Scroll to the first card of the requested carousel page.
   const goToPage = useCallback(
     (page: number) => {
       const track = trackRef.current;
       if (!track) return;
 
+      // Keep navigation within the available carousel pages.
       const nextPage = Math.max(0, Math.min(page, pageCount - 1));
+
       const firstCard = track.children[nextPage * cardsPerPage] as
         HTMLElement | undefined;
 
@@ -51,6 +62,7 @@ export default function Projects() {
     [cardsPerPage, pageCount],
   );
 
+  // Update the active page when the user manually scrolls the carousel.
   const handleScroll = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -68,6 +80,7 @@ export default function Projects() {
       />
 
       <div className={styles.carousel}>
+        {/* Carousel navigation controls and current page indicator. */}
         <div className={styles.controls}>
           <span className={styles.counter}>
             {String(activePage + 1).padStart(2, "0")} /{" "}
@@ -97,6 +110,7 @@ export default function Projects() {
           </div>
         </div>
 
+        {/* Render project cards inside the horizontally scrollable track. */}
         <div className={styles.track} ref={trackRef} onScroll={handleScroll}>
           {projects.map((project) => (
             <article className={styles.card} key={project.name}>
@@ -108,6 +122,7 @@ export default function Projects() {
               <h3>{project.name}</h3>
               <p>{project.description}</p>
 
+              {/* Display the technologies and tools used in the project. */}
               <div className={styles.tags}>
                 {project.tags.map((tag) => (
                   <span className={styles.tag} key={tag}>
@@ -116,16 +131,30 @@ export default function Projects() {
                 ))}
               </div>
 
-              {project.url && (
-                <a
-                  className={styles.link}
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {copy.projects.view} <ArrowUpRight size={16} />
-                </a>
-              )}
+              {/* Provide separate links to the source code and live demo. */}
+              <div className={styles.links}>
+                {project.url && (
+                  <a
+                    className={styles.link}
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {copy.projects.view} <ArrowUpRight size={16} />
+                  </a>
+                )}
+
+                {project.demoUrl && (
+                  <a
+                    className={styles.link}
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Demo <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </div>
             </article>
           ))}
         </div>

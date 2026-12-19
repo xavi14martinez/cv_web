@@ -130,6 +130,13 @@
     monospace;
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
 .link {
   display: inline-flex;
   align-items: center;

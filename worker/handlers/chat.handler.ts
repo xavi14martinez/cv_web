@@ -23,7 +23,8 @@ import { AI_ERROR_CODES } from "../errors";
 /**
  * Parse and validate the chat request body.
  *
- * Normalize the locale and conversation history before returning the request.
+ * Validate the top-level JSON structure and message type before accessing
+ * request properties. Normalize the locale and conversation history.
  */
 async function parseChatRequest(
   request: Request,
@@ -34,19 +35,29 @@ async function parseChatRequest(
     return body;
   }
 
-  const message = body.message?.trim();
+  // The request body must be a JSON object, not null, an array or a primitive.
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    return jsonError(AI_ERROR_CODES.INVALID_MESSAGE, 400);
+  }
+
+  const requestBody = body as Record<string, unknown>;
+  const rawMessage = requestBody.message;
+
+  // Only non-empty string messages are accepted.
+  if (typeof rawMessage !== "string") {
+    return jsonError(AI_ERROR_CODES.INVALID_MESSAGE, 400);
+  }
+
+  const message = rawMessage.trim();
 
   if (!message || message.length > MAX_MESSAGE_LENGTH) {
-    return Response.json(
-      { error: { code: AI_ERROR_CODES.INVALID_MESSAGE } },
-      { status: 400 },
-    );
+    return jsonError(AI_ERROR_CODES.INVALID_MESSAGE, 400);
   }
 
   return {
     message,
-    locale: normalizeLocale(body.locale),
-    history: normalizeChatHistory(body.history),
+    locale: normalizeLocale(requestBody.locale),
+    history: normalizeChatHistory(requestBody.history),
   };
 }
 
@@ -125,8 +136,14 @@ export async function handleChatRequest(
   // Generate the system prompt using the locale and profile knowledge.
   const systemPrompt = buildSystemPrompt(locale, knowledge);
 
-  // Send the conversation to Groq.
-  const groqResponse = await requestGroq(env, systemPrompt, history, message);
+  // Send the conversation to Groq and propagate client cancellation.
+  const groqResponse = await requestGroq(
+    env,
+    systemPrompt,
+    history,
+    message,
+    request.signal,
+  );
 
   if (!groqResponse) {
     return jsonError(AI_ERROR_CODES.SERVICE_UNAVAILABLE, 503);

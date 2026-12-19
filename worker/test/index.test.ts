@@ -84,6 +84,57 @@ describe("Cloudflare Worker", () => {
   });
 
   describe("Request validation", () => {
+    it("rejects null as the JSON request body", async () => {
+      const env = createEnv();
+
+      const response = await worker.fetch(createChatRequest("null"), env);
+
+      expect(response.status).toBe(400);
+      expect(await readError(response)).toBe("INVALID_MESSAGE");
+    });
+
+    it("rejects primitive JSON values as the request body", async () => {
+      const env = createEnv();
+
+      const response = await worker.fetch(createChatRequest('"Hola"'), env);
+
+      expect(response.status).toBe(400);
+      expect(await readError(response)).toBe("INVALID_MESSAGE");
+    });
+
+    it("rejects arrays as the JSON request body", async () => {
+      const env = createEnv();
+
+      const response = await worker.fetch(createChatRequest([]), env);
+
+      expect(response.status).toBe(400);
+      expect(await readError(response)).toBe("INVALID_MESSAGE");
+    });
+
+    it("rejects messages that are not strings", async () => {
+      const env = createEnv();
+
+      const response = await worker.fetch(
+        createChatRequest({ message: 123 }),
+        env,
+      );
+
+      expect(response.status).toBe(400);
+      expect(await readError(response)).toBe("INVALID_MESSAGE");
+    });
+
+    it("rejects requests without a message property", async () => {
+      const env = createEnv();
+
+      const response = await worker.fetch(
+        createChatRequest({ locale: "es" }),
+        env,
+      );
+
+      expect(response.status).toBe(400);
+      expect(await readError(response)).toBe("INVALID_MESSAGE");
+    });
+
     it("rejects methods other than POST", async () => {
       const env = createEnv();
 
@@ -240,6 +291,84 @@ describe("Cloudflare Worker", () => {
   });
 
   describe("Groq integration", () => {
+    it("passes an abort signal to the Groq request", async () => {
+      const fetchMock = mockGroqResponse(
+        Response.json({
+          choices: [{ message: { content: "Respuesta" } }],
+        }),
+      );
+      const env = createEnv();
+
+      await worker.fetch(createChatRequest(), env);
+
+      const requestInit = fetchMock.mock.calls[0]?.[1] as RequestInit;
+
+      expect(requestInit.signal).toBeInstanceOf(AbortSignal);
+    });
+
+    it("cancels the Groq request when the visitor disconnects", async () => {
+      const controller = new AbortController();
+
+      const fetchMock = vi.fn(
+        (_input: RequestInfo | URL, init?: RequestInit) =>
+          new Promise<Response>((_resolve, reject) => {
+            init?.signal?.addEventListener(
+              "abort",
+              () => reject(new DOMException("Aborted", "AbortError")),
+              { once: true },
+            );
+          }),
+      );
+
+      vi.stubGlobal("fetch", fetchMock);
+
+      const env = createEnv();
+
+      const request = new Request(CHAT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "Hola" }),
+        signal: controller.signal,
+      });
+
+      const responsePromise = worker.fetch(request, env);
+
+      await vi.waitFor(() => {
+        expect(fetchMock).toHaveBeenCalledOnce();
+      });
+
+      controller.abort();
+
+      const response = await responsePromise;
+
+      expect(response.status).toBe(503);
+      expect(await readError(response)).toBe("SERVICE_UNAVAILABLE");
+    });
+
+    it("handles null as a successful Groq response payload", async () => {
+      mockGroqResponse(Response.json(null));
+      const env = createEnv();
+
+      const response = await worker.fetch(createChatRequest(), env);
+
+      expect(response.status).toBe(502);
+      expect(await readError(response)).toBe("SERVICE_UNAVAILABLE");
+    });
+
+    it("handles malformed Groq error payloads without throwing", async () => {
+      mockGroqResponse(
+        Response.json(null, {
+          status: 500,
+        }),
+      );
+      const env = createEnv();
+
+      const response = await worker.fetch(createChatRequest(), env);
+
+      expect(response.status).toBe(502);
+      expect(await readError(response)).toBe("SERVICE_UNAVAILABLE");
+    });
+
     it("returns the assistant reply when Groq responds successfully", async () => {
       const fetchMock = mockGroqResponse(
         Response.json({

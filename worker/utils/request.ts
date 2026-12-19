@@ -1,7 +1,7 @@
 import { MAX_BODY_BYTES } from "../config";
-import { jsonError } from "./http-response";
-import type { ChatRequestBody, Env } from "../types";
 import { AI_ERROR_CODES } from "../errors";
+import type { Env } from "../types";
+import { jsonError } from "./http-response";
 
 /**
  * Represents an invalid UTF-8 request body.
@@ -107,12 +107,15 @@ async function readLimitedBody(request: Request): Promise<string | null> {
 /**
  * Read and parse the JSON request body.
  *
+ * The parsed value is intentionally returned as unknown. Its structure must
+ * be validated by the chat handler before accessing any properties.
+ *
  * Expected client errors are returned as HTTP responses. Unexpected errors
  * are allowed to propagate to the Worker-level error handler.
  */
 export async function parseRequestBody(
   request: Request,
-): Promise<ChatRequestBody | Response> {
+): Promise<unknown | Response> {
   let rawBody: string | null;
 
   try {
@@ -136,7 +139,7 @@ export async function parseRequestBody(
   }
 
   try {
-    return JSON.parse(rawBody) as ChatRequestBody;
+    return JSON.parse(rawBody) as unknown;
   } catch {
     return Response.json(
       { error: { code: AI_ERROR_CODES.INVALID_JSON } },

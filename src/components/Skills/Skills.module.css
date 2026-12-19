@@ -1,17 +1,47 @@
+.groups {
+  display: grid;
+  gap: 25px;
+}
+
+.group {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+}
+
+.groupTitle {
+  margin: 0 0 16px;
+  color: var(--cyan);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 13px;
 }
+
 .card {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 17px 13px;
+  min-width: 0;
+  padding: 13px;
   border: 1px solid var(--line);
   background: var(--panel);
   border-radius: 10px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
+
+.card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
 .symbol {
   display: grid;
   place-items: center;
@@ -24,26 +54,36 @@
     0.72rem "DM Mono",
     monospace;
 }
-.card strong,
-.card small {
-  display: block;
-}
+
 .card strong {
+  min-width: 0;
   font-size: 0.8rem;
-}
-.card small {
-  color: var(--muted);
-  font-size: 0.68rem;
-  margin-top: 4px;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 900px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
 @media (max-width: 680px) {
+  .group {
+    padding: 16px;
+  }
+
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    gap: 9px;
+    padding: 11px 9px;
+  }
+
+  .symbol {
+    flex-basis: 32px;
+    height: 32px;
   }
 }

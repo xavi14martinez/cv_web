@@ -12,13 +12,20 @@ export default function Skills() {
         title={copy.skills.title}
         description={copy.skills.description}
       />
-      <div className={styles.grid}>
-        {profile.skills.map((skill) => (
-          <div className={styles.card} key={skill.name}>
-            <span className={styles.symbol}>{skill.name.slice(0, 2).toUpperCase()}</span>
-            <div>
-              <strong>{skill.name}</strong>
-              <small>{skill.level}</small>
+
+      <div className={styles.groups}>
+        {profile.skillGroups.map((group) => (
+          <div className={styles.group} key={group.title}>
+            <h3 className={styles.groupTitle}>{group.title}</h3>
+
+            <div className={styles.grid}>
+              {group.skills.map((skill) => (
+                <div className={styles.card} key={skill}>
+                  <span className={styles.symbol}>{skill.slice(0, 2).toUpperCase()}</span>
+
+                  <strong>{skill}</strong>
+                </div>
+              ))}
             </div>
           </div>
         ))}

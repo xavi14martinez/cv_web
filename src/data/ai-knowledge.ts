@@ -37,8 +37,13 @@ Enlace: ${project.url}
     )
     .join("\n");
 
-  const skills = profile.skills
-    .map((skill) => `- ${skill.name} (${skill.level})`)
+  const skills = profile.skillGroups
+    .map(
+      (group) => `
+### ${group.title}
+${group.skills.map((skill) => `- ${skill}`).join("\n")}
+`,
+    )
     .join("\n");
 
   return `

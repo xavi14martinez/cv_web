@@ -13,17 +13,49 @@ export const profileCa: Profile = {
   yearsExperience: "6+",
   summary:
     "Desenvolupador d'aplicacions web especialitzat en Node.js i TypeScript, amb experiència en frontend, backend i coordinació tècnica d'equips. M'interessa crear solucions mantenibles, millorar la qualitat del programari i participar en decisions tècniques.",
-  skills: [
-    { name: "Node.js", level: "Backend" },
-    { name: "TypeScript", level: "Llenguatge" },
-    { name: "Angular", level: "Frontend" },
-    { name: "JavaScript", level: "Llenguatge" },
-    { name: "LoopBack", level: "Backend" },
-    { name: "MongoDB", level: "Dades" },
-    { name: "REST APIs", level: "Arquitectura" },
-    { name: "Git", level: "Eines" },
-    { name: "Elasticsearch", level: "Dades" },
-    { name: "Arquitectura hexagonal", level: "Arquitectura" },
+  skillGroups: [
+    {
+      title: "Backend i APIs",
+      skills: ["Node.js", "LoopBack", "Express", "REST APIs", "API Integrations"],
+    },
+    {
+      title: "Frontend",
+      skills: ["Angular", "Angular Material", "React", "RxJS", "HTML5", "CSS", "SCSS"],
+    },
+    {
+      title: "Llenguatges",
+      skills: ["TypeScript", "JavaScript"],
+    },
+    {
+      title: "Bases de dades",
+      skills: ["MongoDB", "Elasticsearch", "MySQL"],
+    },
+    {
+      title: "Arquitectura i enginyeria",
+      skills: [
+        "Clean Architecture",
+        "Arquitectura Hexagonal",
+        "SOLID",
+        "Design Patterns",
+        "Nx",
+      ],
+    },
+    {
+      title: "Testing i qualitat de codi",
+      skills: ["Jest", "Vitest", "SonarQube", "ESLint", "Postman", "Code Review"],
+    },
+    {
+      title: "DevOps i eines",
+      skills: ["AWS", "CI/CD", "Git"],
+    },
+    {
+      title: "Seguretat",
+      skills: ["Snyk"],
+    },
+    {
+      title: "Metodologies",
+      skills: ["Agile", "Scrum"],
+    },
   ],
   experience: [
     {

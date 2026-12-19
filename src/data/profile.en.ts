@@ -12,17 +12,49 @@ export const profileEn: Profile = {
   yearsExperience: "6+",
   summary:
     "Web application developer specialized in Node.js and TypeScript, with experience in frontend, backend, and technical team coordination. I care about building maintainable solutions, improving software quality, and taking part in technical decisions.",
-  skills: [
-    { name: "Node.js", level: "Backend" },
-    { name: "TypeScript", level: "Language" },
-    { name: "Angular", level: "Frontend" },
-    { name: "JavaScript", level: "Language" },
-    { name: "LoopBack", level: "Backend" },
-    { name: "MongoDB", level: "Data" },
-    { name: "REST APIs", level: "Architecture" },
-    { name: "Git", level: "Tools" },
-    { name: "Elasticsearch", level: "Data" },
-    { name: "Hexagonal Architecture", level: "Architecture" },
+  skillGroups: [
+    {
+      title: "Backend & APIs",
+      skills: ["Node.js", "LoopBack", "Express", "REST APIs", "API Integrations"],
+    },
+    {
+      title: "Frontend",
+      skills: ["Angular", "Angular Material", "React", "RxJS", "HTML5", "CSS", "SCSS"],
+    },
+    {
+      title: "Languages",
+      skills: ["TypeScript", "JavaScript"],
+    },
+    {
+      title: "Databases",
+      skills: ["MongoDB", "Elasticsearch", "MySQL"],
+    },
+    {
+      title: "Architecture & Engineering",
+      skills: [
+        "Clean Architecture",
+        "Hexagonal Architecture",
+        "SOLID",
+        "Design Patterns",
+        "Nx",
+      ],
+    },
+    {
+      title: "Testing & Code Quality",
+      skills: ["Jest", "Vitest", "SonarQube", "ESLint", "Postman", "Code Review"],
+    },
+    {
+      title: "DevOps & Tools",
+      skills: ["AWS", "CI/CD", "Git"],
+    },
+    {
+      title: "Security",
+      skills: ["Snyk"],
+    },
+    {
+      title: "Methodologies",
+      skills: ["Agile", "Scrum"],
+    },
   ],
   experience: [
     {

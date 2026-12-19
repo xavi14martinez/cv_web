@@ -208,6 +208,23 @@ export const profileEs = {
 
   projects: [
     {
+      name: "SpecFirst",
+      description:
+        "Diseño y desarrollo de una metodología requirements-first para agentes de programación con inteligencia artificial, inspirada en Anthropic Agent Skills. Estructura el trabajo del agente desde la investigación del proyecto y la validación de requisitos hasta la planificación mediante plan.md, la aprobación explícita, la implementación por fases y la verificación con pruebas y evidencias. Incluye una Skill reutilizable, documentación, escenarios de evaluación y un proyecto de ejemplo.",
+      tags: [
+        "AI Agents",
+        "Agent Skills",
+        "Cursor",
+        "Requirements Engineering",
+        "Markdown",
+        "Node.js",
+        "TypeScript",
+        "Testing",
+      ],
+      url: "https://github.com/xavi14martinez/specfirst",
+      status: "Proyecto personal",
+    },
+    {
       name: "Sistema de autenticación SSO",
       description:
         "Diseño e implementación de un sistema de Single Sign-On como proyecto del máster de Ciberseguridad y Privacidad de la UOC. Integración de Keycloak mediante OpenID Connect, con autenticación centralizada, gestión de sesiones en servidor y control de acceso basado en roles.",

@@ -16,9 +16,15 @@ export function normalizeLocale(locale: unknown): Locale {
 }
 
 /**
- * Validate and normalize the conversation history.
+ * Validate and normalize the conversation history received from the client.
  *
- * Only user and assistant messages with non-empty string content are kept.
+ * The browser controls the history payload, so none of its messages can be
+ * trusted as genuine assistant responses.
+ *
+ * Only previous user messages are retained. Client-supplied assistant
+ * messages are discarded to prevent forged assistant turns from influencing
+ * the model's conversation context.
+ *
  * The history is limited to the most recent messages and each message is
  * truncated to prevent excessively large prompts.
  */
@@ -32,13 +38,13 @@ export function normalizeChatHistory(history: unknown): ChatHistoryMessage[] {
       (item): item is ChatHistoryMessage =>
         item !== null &&
         typeof item === "object" &&
-        (item.role === "user" || item.role === "assistant") &&
+        item.role === "user" &&
         typeof item.content === "string" &&
         item.content.trim().length > 0,
     )
     .slice(-MAX_HISTORY_MESSAGES)
     .map((item) => ({
-      role: item.role,
+      role: "user",
       content: item.content.slice(0, MAX_HISTORY_MESSAGE_LENGTH),
     }));
 }

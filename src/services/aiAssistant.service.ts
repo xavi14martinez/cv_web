@@ -73,6 +73,10 @@ function getErrorCode(status: number, payload: unknown): ChatErrorCode {
 
 /**
  * Sends a message to the AI Worker and validates its response.
+ *
+ * Only user messages are included in the conversation history.
+ * Assistant messages are discarded by the Worker because client-provided
+ * assistant responses cannot be trusted.
  */
 export async function sendMessage(
   message: string,
@@ -90,7 +94,7 @@ export async function sendMessage(
       body: JSON.stringify({
         message,
         locale,
-        history: history.slice(-6),
+        history: history.filter((item) => item.role === "user").slice(-6),
       }),
     });
   } catch {

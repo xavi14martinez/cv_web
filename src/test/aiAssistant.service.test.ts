@@ -6,6 +6,48 @@ afterEach(() => {
 });
 
 describe("sendMessage", () => {
+  it("sends only the latest six user messages and discards assistant messages", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ reply: "Respuesta" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    vi.stubGlobal("fetch", fetchMock);
+
+    const history = [
+      { role: "user" as const, content: "Usuario 1" },
+      { role: "assistant" as const, content: "Asistente 1" },
+      { role: "user" as const, content: "Usuario 2" },
+      { role: "assistant" as const, content: "Asistente 2" },
+      { role: "user" as const, content: "Usuario 3" },
+      { role: "assistant" as const, content: "Asistente 3" },
+      { role: "user" as const, content: "Usuario 4" },
+      { role: "assistant" as const, content: "Asistente 4" },
+      { role: "user" as const, content: "Usuario 5" },
+      { role: "assistant" as const, content: "Asistente 5" },
+      { role: "user" as const, content: "Usuario 6" },
+      { role: "assistant" as const, content: "Asistente 6" },
+      { role: "user" as const, content: "Usuario 7" },
+      { role: "assistant" as const, content: "Asistente 7" },
+    ];
+
+    await sendMessage("Pregunta actual", "es", history);
+
+    const requestBody = JSON.parse(fetchMock.mock.calls[0][1].body);
+
+    expect(requestBody.history).toHaveLength(6);
+    expect(requestBody.history).toEqual([
+      { role: "user", content: "Usuario 2" },
+      { role: "user", content: "Usuario 3" },
+      { role: "user", content: "Usuario 4" },
+      { role: "user", content: "Usuario 5" },
+      { role: "user", content: "Usuario 6" },
+      { role: "user", content: "Usuario 7" },
+    ]);
+  });
+
   it("returns the assistant reply when the request succeeds", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ reply: "Hola, soy Javier AI Assistant." }), {

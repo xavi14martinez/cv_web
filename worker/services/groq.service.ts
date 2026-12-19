@@ -64,7 +64,7 @@ export async function requestGroq(
           },
         ],
         temperature: 0.2,
-        max_completion_tokens: 1400,
+        max_completion_tokens: 700,
         include_reasoning: false,
         stream: false,
       }),

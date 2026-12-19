@@ -7,6 +7,7 @@ import type {
   Env,
 } from "../types";
 import { jsonError } from "../utils/http-response";
+import { normalizeMarkdownTables } from "../utils/markdown";
 
 // -----------------------------------------------------------------------------
 // Shared validation helpers
@@ -246,7 +247,7 @@ export async function handleGroqResponse(
     return jsonError(AI_ERROR_CODES.SERVICE_UNAVAILABLE, 502);
   }
 
-  const reply = content.trim();
+  const reply = normalizeMarkdownTables(content.trim());
 
   if (!reply) {
     return jsonError(AI_ERROR_CODES.EMPTY_RESPONSE, 502);

@@ -47,7 +47,7 @@ export function validateRequest(request: Request, env: Env): Response | null {
 
   if (!env.GROQ_API_KEY) {
     console.error("AI Assistant: GROQ_API_KEY is not configured.");
-    return jsonError("SERVICE_CONFIGURATION_ERROR", 500);
+    return jsonError(AI_ERROR_CODES.SERVICE_CONFIGURATION_ERROR, 500);
   }
 
   return null;
@@ -130,7 +130,7 @@ export async function parseRequestBody(
 
   if (rawBody === null) {
     return Response.json(
-      { error: { code: "REQUEST_TOO_LARGE" } },
+      { error: { code: AI_ERROR_CODES.REQUEST_TOO_LARGE } },
       { status: 413 },
     );
   }

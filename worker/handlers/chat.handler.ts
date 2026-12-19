@@ -129,7 +129,7 @@ export async function handleChatRequest(
   const groqResponse = await requestGroq(env, systemPrompt, history, message);
 
   if (!groqResponse) {
-    return jsonError("SERVICE_UNAVAILABLE", 503);
+    return jsonError(AI_ERROR_CODES.SERVICE_UNAVAILABLE, 503);
   }
 
   // Convert the provider response into the format expected by the frontend.

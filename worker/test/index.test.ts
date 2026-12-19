@@ -339,6 +339,69 @@ describe("Cloudflare Worker", () => {
   });
 
   describe("Rate limiting", () => {
+    it("uses the Cloudflare connecting IP as the rate limit key", async () => {
+      const env = createEnv();
+
+      await worker.fetch(
+        createChatRequest(
+          { message: "Hola" },
+          {
+            headers: {
+              Origin: new URL(CHAT_URL).origin,
+              "cf-connecting-ip": "203.0.113.10",
+            },
+          },
+        ),
+        env,
+      );
+
+      expect(env.RATE_LIMITER.limit).toHaveBeenCalledWith({
+        key: "203.0.113.10",
+      });
+    });
+
+    it("does not trust X-Forwarded-For for rate limiting", async () => {
+      const env = createEnv();
+
+      await worker.fetch(
+        createChatRequest(
+          { message: "Hola" },
+          {
+            headers: {
+              Origin: new URL(CHAT_URL).origin,
+              "cf-connecting-ip": "203.0.113.10",
+              "X-Forwarded-For": "198.51.100.99",
+            },
+          },
+        ),
+        env,
+      );
+
+      expect(env.RATE_LIMITER.limit).toHaveBeenCalledWith({
+        key: "203.0.113.10",
+      });
+    });
+
+    it("uses the local development fallback when the client IP is unavailable", async () => {
+      const env = createEnv();
+
+      await worker.fetch(
+        createChatRequest(
+          { message: "Hola" },
+          {
+            headers: {
+              Origin: new URL(CHAT_URL).origin,
+            },
+          },
+        ),
+        env,
+      );
+
+      expect(env.RATE_LIMITER.limit).toHaveBeenCalledWith({
+        key: "local-development",
+      });
+    });
+
     it("rejects requests when the rate limit has been reached", async () => {
       const env = createEnv({
         RATE_LIMITER: {

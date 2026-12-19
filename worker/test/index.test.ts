@@ -548,7 +548,7 @@ describe("Cloudflare Worker", () => {
       );
     });
 
-    it("sends the selected locale and only the latest six valid history messages", async () => {
+    it("sends the selected locale and only the latest two valid history messages", async () => {
       const fetchMock = mockGroqResponse(
         Response.json({
           choices: [{ message: { content: "Respuesta" } }],
@@ -584,9 +584,9 @@ describe("Cloudflare Worker", () => {
       expect(requestBody.messages[0].content).toContain(
         "Responde inicialmente en inglés",
       );
-      expect(requestBody.messages).toHaveLength(6);
+      expect(requestBody.messages).toHaveLength(4);
       expect(requestBody.messages.slice(1).map((item) => item.content)).toEqual(
-        ["Mensaje 1", "Mensaje 3", "Mensaje 5", "Mensaje 7", "Pregunta actual"],
+        ["Mensaje 5", "Mensaje 7", "Pregunta actual"],
       );
       expect(
         requestBody.messages.slice(1).every((item) => item.role === "user"),
@@ -713,7 +713,7 @@ describe("Cloudflare Worker", () => {
   });
 
   describe("Edge cases and input normalization", () => {
-    it("truncates history messages to 1200 characters", async () => {
+    it("truncates history messages to 600 characters", async () => {
       const fetchMock = mockGroqResponse(
         Response.json({
           choices: [{ message: { content: "Respuesta" } }],
@@ -739,7 +739,7 @@ describe("Cloudflare Worker", () => {
         messages: { role: string; content: string }[];
       };
 
-      expect(requestBody.messages[1].content).toHaveLength(1200);
+      expect(requestBody.messages[1].content).toHaveLength(600);
     });
 
     it("ignores invalid conversation history entries", async () => {

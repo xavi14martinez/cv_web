@@ -1,52 +1,124 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 17px;
+.carousel {
+  width: 100%;
 }
-.card {
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.counter {
+  color: var(--muted);
+  font:
+    0.78rem "DM Mono",
+    monospace;
+  letter-spacing: 0.12em;
+}
+
+.arrows {
+  display: flex;
+  gap: 9px;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    opacity 0.2s;
+}
+
+.arrow:hover:not(:disabled) {
+  background: rgba(84, 214, 232, 0.08);
+  border-color: var(--cyan);
+}
+
+.arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.track {
   position: relative;
-  min-height: 275px;
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  display: flex;
+  flex: 0 0 calc((100% - 18px) / 2);
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 25px;
+  scroll-snap-align: start;
   transition:
     transform 0.2s,
     border-color 0.2s;
 }
+
 .card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: rgba(84, 214, 232, 0.35);
 }
+
 .top {
   display: flex;
   align-items: center;
   gap: 12px;
   color: var(--cyan);
 }
+
 .status {
   color: var(--cyan);
   font:
-    0.62rem "DM Mono",
+    0.68rem "DM Mono",
     monospace;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
+
 .card h3 {
-  margin: 22px 0 9px;
+  margin: 22px 0 10px;
   font-size: 1.2rem;
 }
+
 .card p {
   color: var(--muted);
-  line-height: 1.75;
-  font-size: 0.86rem;
+  line-height: 1.65;
+  font-size: 0.9rem;
 }
+
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 17px;
 }
+
 .tag {
   padding: 6px 9px;
   color: #a9c5e8;
@@ -54,20 +126,67 @@
   border: 1px solid rgba(88, 166, 255, 0.13);
   border-radius: 5px;
   font:
-    0.65rem "DM Mono",
+    0.68rem "DM Mono",
     monospace;
 }
+
 .link {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 7px;
-  margin-top: 17px;
+  margin-top: 22px;
   color: var(--cyan);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 680px) {
-  .grid {
-    grid-template-columns: 1fr;
+  .controls {
+    margin-bottom: 14px;
+  }
+
+  .arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .track {
+    gap: 12px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .card {
+    flex: 0 0 100%;
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .card h3 {
+    margin: 17px 0 8px;
+    font-size: 1.1rem;
+  }
+
+  .card p {
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .tags {
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  .tag {
+    padding: 5px 8px;
+    font-size: 0.64rem;
+  }
+
+  .link {
+    margin-top: 18px;
   }
 }

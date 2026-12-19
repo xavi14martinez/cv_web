@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Bot } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import styles from "./AIAssistant.module.css";
@@ -177,7 +178,7 @@ export default function AIAssistant() {
         aria-label={isOpen ? copy.aiAssistant.close : copy.aiAssistant.open}
         aria-expanded={isOpen}
       >
-        {isOpen ? "×" : "AI"}
+        {isOpen ? "×" : <Bot size={22} strokeWidth={1.8} />}
       </button>
     </div>
   );

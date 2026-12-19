@@ -14,6 +14,7 @@ import { jsonError } from "../utils/http-response";
 import { buildSystemPrompt } from "../services/prompt.service";
 
 import { handleGroqResponse, requestGroq } from "../services/groq.service";
+import { AI_ERROR_CODES } from "../errors";
 
 // -----------------------------------------------------------------------------
 // Request parsing
@@ -37,7 +38,7 @@ async function parseChatRequest(
 
   if (!message || message.length > MAX_MESSAGE_LENGTH) {
     return Response.json(
-      { error: { code: "INVALID_MESSAGE" } },
+      { error: { code: AI_ERROR_CODES.INVALID_MESSAGE } },
       { status: 400 },
     );
   }
@@ -71,13 +72,13 @@ async function checkRateLimit(
     });
 
     if (!success) {
-      return jsonError("RATE_LIMITED", 429, 60);
+      return jsonError(AI_ERROR_CODES.RATE_LIMITED, 429, 60);
     }
 
     return null;
   } catch (error) {
     console.error("Rate limiter unavailable:", error);
-    return jsonError("SERVICE_UNAVAILABLE", 503, 30);
+    return jsonError(AI_ERROR_CODES.SERVICE_UNAVAILABLE, 503, 30);
   }
 }
 

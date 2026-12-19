@@ -1,6 +1,7 @@
 import { MAX_BODY_BYTES } from "../config";
 import { jsonError } from "./http-response";
 import type { ChatRequestBody, Env } from "../types";
+import { AI_ERROR_CODES } from "../errors";
 
 /**
  * Represents an invalid UTF-8 request body.
@@ -21,7 +22,7 @@ class InvalidBodyEncodingError extends Error {
 export function validateRequest(request: Request, env: Env): Response | null {
   if (request.method !== "POST") {
     return Response.json(
-      { error: { code: "METHOD_NOT_ALLOWED" } },
+      { error: { code: AI_ERROR_CODES.METHOD_NOT_ALLOWED } },
       { status: 405 },
     );
   }
@@ -30,7 +31,7 @@ export function validateRequest(request: Request, env: Env): Response | null {
 
   if (!contentType?.startsWith("application/json")) {
     return Response.json(
-      { error: { code: "UNSUPPORTED_CONTENT_TYPE" } },
+      { error: { code: AI_ERROR_CODES.UNSUPPORTED_CONTENT_TYPE } },
       { status: 415 },
     );
   }
@@ -39,7 +40,7 @@ export function validateRequest(request: Request, env: Env): Response | null {
 
   if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
     return Response.json(
-      { error: { code: "REQUEST_TOO_LARGE" } },
+      { error: { code: AI_ERROR_CODES.REQUEST_TOO_LARGE } },
       { status: 413 },
     );
   }
@@ -119,7 +120,7 @@ export async function parseRequestBody(
   } catch (error) {
     if (error instanceof InvalidBodyEncodingError) {
       return Response.json(
-        { error: { code: "INVALID_ENCODING" } },
+        { error: { code: AI_ERROR_CODES.INVALID_ENCODING } },
         { status: 400 },
       );
     }
@@ -137,6 +138,9 @@ export async function parseRequestBody(
   try {
     return JSON.parse(rawBody) as ChatRequestBody;
   } catch {
-    return Response.json({ error: { code: "INVALID_JSON" } }, { status: 400 });
+    return Response.json(
+      { error: { code: AI_ERROR_CODES.INVALID_JSON } },
+      { status: 400 },
+    );
   }
 }

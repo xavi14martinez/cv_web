@@ -1,5 +1,7 @@
 import type { Locale } from "../src/i18n/locale";
 
+export type { AIErrorCode } from "./errors";
+
 export interface RateLimit {
   limit(options: { key: string }): Promise<{ success: boolean }>;
 }
@@ -44,11 +46,3 @@ export interface GroqResponsePayload {
     };
   }[];
 }
-
-export type AIErrorCode =
-  | "EMPTY_RESPONSE"
-  | "SERVICE_UNAVAILABLE"
-  | "QUOTA_EXHAUSTED"
-  | "RATE_LIMITED"
-  | "SERVICE_CONFIGURATION_ERROR"
-  | "INTERNAL_ERROR";

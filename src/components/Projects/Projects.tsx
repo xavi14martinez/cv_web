@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, FolderGit2 } from "lucide-react";
 import { useI18n } from "../../i18n/useI18n";
 import SectionTitle from "../SectionTitle/SectionTitle";
@@ -6,56 +6,39 @@ import styles from "./Projects.module.css";
 
 export default function Projects() {
   const { profile, copy } = useI18n();
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activePage, setActivePage] = useState(0);
-  const [cardsPerPage, setCardsPerPage] = useState(2);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const projects = profile.projects;
-  const pageCount = Math.max(1, Math.ceil(projects.length / cardsPerPage));
+  const projectCount = projects.length;
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 680px)");
+  const goToProject = useCallback(
+    (direction: -1 | 1) => {
+      if (projectCount <= 1) return;
 
-    const updateLayout = () => {
-      setCardsPerPage(mediaQuery.matches ? 1 : 2);
-      setActivePage(0);
-      trackRef.current?.scrollTo({ left: 0 });
-    };
-
-    updateLayout();
-    mediaQuery.addEventListener("change", updateLayout);
-
-    return () => mediaQuery.removeEventListener("change", updateLayout);
-  }, []);
-
-  const goToPage = useCallback(
-    (page: number) => {
-      const track = trackRef.current;
-      if (!track) return;
-
-      const nextPage = Math.max(0, Math.min(page, pageCount - 1));
-      const firstCard = track.children[nextPage * cardsPerPage] as
-        HTMLElement | undefined;
-
-      if (!firstCard) return;
-
-      track.scrollTo({
-        left: firstCard.offsetLeft - track.offsetLeft,
-        behavior: "smooth",
+      setActiveIndex((current) => {
+        return (current + direction + projectCount) % projectCount;
       });
-
-      setActivePage(nextPage);
     },
-    [cardsPerPage, pageCount],
+    [projectCount],
   );
 
-  const handleScroll = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
+  const getPosition = (index: number) => {
+    if (projectCount <= 1) return "active";
 
-    const page = Math.round(track.scrollLeft / track.clientWidth);
-    setActivePage(Math.min(page, pageCount - 1));
-  }, [pageCount]);
+    let distance = (index - activeIndex + projectCount) % projectCount;
+
+    if (distance > projectCount / 2) {
+      distance -= projectCount;
+    }
+
+    if (distance === 0) return "active";
+    if (distance === -1) return "previous";
+    if (distance === 1) return "next";
+
+    if (Math.abs(distance) === 2) return "far";
+
+    return "hidden";
+  };
 
   return (
     <section className="section container" id="proyectos">
@@ -66,104 +49,88 @@ export default function Projects() {
       />
 
       <div className={styles.carousel}>
-        <div className={styles.controls}>
-          <span className={styles.counter}>
-            {String(activePage + 1).padStart(2, "0")} /{" "}
-            {String(pageCount).padStart(2, "0")}
-          </span>
-
-          <div className={styles.arrows}>
+        <div className={styles.carouselStage}>
+          <div className={styles.controls}>
             <button
               className={styles.arrow}
               type="button"
-              onClick={() => goToPage(activePage - 1)}
-              disabled={activePage === 0}
+              onClick={() => goToProject(-1)}
+              disabled={projectCount <= 1}
               aria-label={copy.projects.previous}
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={22} />
             </button>
 
             <button
               className={styles.arrow}
               type="button"
-              onClick={() => goToPage(activePage + 1)}
-              disabled={activePage >= pageCount - 1}
+              onClick={() => goToProject(1)}
+              disabled={projectCount <= 1}
               aria-label={copy.projects.next}
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={22} />
             </button>
           </div>
-        </div>
 
-        <div className={styles.track} ref={trackRef} onScroll={handleScroll}>
-          {projects.map((project) => (
-            <article className={styles.card} key={project.name}>
-              <div className={styles.top}>
-                <div className={styles.projectHeading}>
-                  <FolderGit2 size={21} />
-                  <h3>{project.name}</h3>
-                </div>
+          <div className={styles.track}>
+            {projects.map((project, index) => {
+              const position = getPosition(index);
+              const isActive = position === "active";
 
-                <span className={styles.status}>{project.status}</span>
-              </div>
+              return (
+                <article
+                  className={`${styles.card} ${styles[`card${position.charAt(0).toUpperCase()}${position.slice(1)}`]}`}
+                  key={project.name}
+                  aria-hidden={!isActive}
+                >
+                  <div className={styles.top}>
+                    <div className={styles.projectHeading}>
+                      <FolderGit2 size={21} />
+                      <h3>{project.name}</h3>
+                    </div>
 
-              <p>{project.description}</p>
+                    <span className={styles.status}>{project.status}</span>
+                  </div>
 
-              {project.engineering.length > 0 && (
-                <div className={styles.details}>
-                  <h4>{project.engineeringTitle}</h4>
-                  <ul>
-                    {project.engineering.map((item) => (
-                      <li key={item}>{item}</li>
+                  <p className={styles.description}>{project.description}</p>
+
+                  <div className={styles.tags}>
+                    {project.tags.map((tag) => (
+                      <span className={styles.tag} key={tag}>
+                        {tag}
+                      </span>
                     ))}
-                  </ul>
-                </div>
-              )}
+                  </div>
 
-              {project.quality.length > 0 && (
-                <div className={styles.details}>
-                  <h4>{project.qualityTitle}</h4>
-                  <ul>
-                    {project.quality.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+                  <div className={styles.links}>
+                    {project.url && (
+                      <a
+                        className={styles.link}
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        tabIndex={isActive ? 0 : -1}
+                      >
+                        {copy.projects.view} <ArrowUpRight size={16} />
+                      </a>
+                    )}
 
-              <div className={styles.tags}>
-                {project.tags.map((tag) => (
-                  <span className={styles.tag} key={tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div className={styles.links}>
-                {project.url && (
-                  <a
-                    className={styles.link}
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {copy.projects.view} <ArrowUpRight size={16} />
-                  </a>
-                )}
-
-                {project.demoUrl && (
-                  <a
-                    className={styles.link}
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {copy.projects.demo} <ArrowUpRight size={16} />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+                    {project.demoUrl && (
+                      <a
+                        className={styles.link}
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        tabIndex={isActive ? 0 : -1}
+                      >
+                        {copy.projects.demo} <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

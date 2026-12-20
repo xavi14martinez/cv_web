@@ -237,19 +237,6 @@ export const profileCa: Profile = {
       demoUrl: "https://product-list-angular.javiermartinez.workers.dev/",
       url: "https://github.com/xavi14martinez/Product-List-Angular",
       status: "Projecte personal",
-      engineeringTitle: "Enginyeria",
-      engineering: [
-        "Arquitectura per funcionalitats amb components standalone i responsabilitats separades.",
-        "Gestió reactiva de l'estat amb Signals, computed signals i httpResource.",
-        "Rutes lazy-loaded i components reutilitzables per al catàleg, els filtres, les targetes i la paginació.",
-        "Consum de l'API de productes amb cerca, filtres, ordenació i navegació entre pàgines.",
-      ],
-      qualityTitle: "Qualitat i validació",
-      quality: [
-        "Proves unitàries amb Vitest i proves end-to-end amb Playwright.",
-        "Comprovacions d'accessibilitat automatitzades amb axe-core.",
-        "Anàlisi estàtica i convencions de codi mitjançant ESLint i Prettier.",
-      ],
     },
     {
       name: "SpecFirst",
@@ -268,19 +255,6 @@ export const profileCa: Profile = {
       demoUrl: undefined,
       url: "https://github.com/xavi14martinez/specfirst",
       status: "Projecte personal",
-      engineeringTitle: "Flux de treball",
-      engineering: [
-        "Metodologia requirements-first per investigar el projecte i concretar els requisits abans d'implementar.",
-        "Planificació explícita mitjançant plan.md, amb aprovació abans d'executar canvis.",
-        "Implementació incremental per fases, mantenint la traçabilitat entre requisits, tasques i resultats.",
-        "Skill reutilitzable per aplicar el procés en diferents agents i projectes.",
-      ],
-      qualityTitle: "Validació del procés",
-      quality: [
-        "Escenaris d'avaluació per comprovar que l'agent respecta les fases i els punts d'aprovació.",
-        "Verificació basada en proves i evidències, sense donar per acabada una feina que no s'hagi comprovat.",
-        "Documentació i projecte d'exemple per facilitar-ne l'adopció i la reproductibilitat.",
-      ],
     },
     {
       name: "Sistema d'autenticació SSO",
@@ -299,19 +273,6 @@ export const profileCa: Profile = {
       demoUrl: undefined,
       url: "https://github.com/xavi14martinez/SSO",
       status: "Projecte acadèmic",
-      engineeringTitle: "Enginyeria",
-      engineering: [
-        "Integració de Keycloak com a proveïdor d'identitat mitjançant OpenID Connect.",
-        "Flux Authorization Code amb PKCE per protegir el procés d'autenticació.",
-        "Gestió de sessió al servidor i separació entre la sessió de l'aplicació i els tokens del proveïdor.",
-        "Control d'accés basat en rols per protegir els recursos de l'aplicació.",
-      ],
-      qualityTitle: "Seguretat",
-      quality: [
-        "Validació de state i nonce per mitigar atacs de falsificació i repetició durant l'autenticació.",
-        "Verificació de la signatura i dels claims dels JWT abans de confiar en el seu contingut.",
-        "Configuració reproduïble de l'entorn mitjançant Docker.",
-      ],
     },
     {
       name: "Portfoli web",
@@ -334,19 +295,6 @@ export const profileCa: Profile = {
       demoUrl: "https://cv.javiermartinez.workers.dev/",
       url: "https://github.com/xavi14martinez/cv_web",
       status: "Projecte personal",
-      engineeringTitle: "Enginyeria",
-      engineering: [
-        "Frontend modular desenvolupat amb React, TypeScript i Vite.",
-        "Backend serverless desplegat a Cloudflare Workers i integració amb l'API de Groq.",
-        "Assistent d'IA amb context professional estructurat i respostes adaptades a l'idioma.",
-        "Separació entre la interfície, els serveis de client i la lògica del backend.",
-      ],
-      qualityTitle: "Qualitat i seguretat",
-      quality: [
-        "Proves automatitzades amb Vitest i validació estàtica amb ESLint.",
-        "Anàlisi de qualitat i dependències mitjançant SonarQube i Snyk.",
-        "Validació d'entrades i control d'ús per protegir l'endpoint de l'assistent.",
-      ],
     },
   ],
   leadership: [

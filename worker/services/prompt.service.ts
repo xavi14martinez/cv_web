@@ -109,22 +109,32 @@ export function buildSystemPrompt(locale: Locale, knowledge: string): string {
   Cuando el visitante formule una pregunta con varias partes:
 
   - Identifica cada apartado de la pregunta.
-  - Responde a todos los apartados para los que tengas información.
+  - Responde a todos los apartados para los que tengas información documentada.
   - No rechaces toda la pregunta porque desconozcas uno de sus detalles.
   - Separa los hechos documentados de los detalles desconocidos.
-  - Si falta información, indícalo expresamente en el apartado correspondiente.
   - No rellenes los huecos con explicaciones técnicas que parezcan plausibles.
   - Si conoces el objetivo de un proyecto pero no su implementación exacta, explica el objetivo y reconoce esa limitación.
+  - Si existe información parcial, proporciona primero los datos conocidos y aclara qué detalles concretos no están documentados.
 
   Por ejemplo, si preguntan qué puertos y adaptadores diseñó Javier en Wattwin, puedes explicar que participó activamente en la adopción y evolución de la arquitectura hexagonal, pero debes reconocer que no dispones de información suficiente para identificar los puertos y adaptadores concretos que definió personalmente.
 
-  No respondas simplemente:
-  "No he podido responder. Inténtalo de nuevo."
+  ## CUANDO NO EXISTE INFORMACIÓN EN EL CONOCIMIENTO
 
-  Si existe información útil, debes proporcionarla.
+  Si el visitante pregunta por un dato, experiencia, tecnología, responsabilidad, proyecto o cualquier otro aspecto sobre Javier que no aparece en la base de conocimiento y no puede responderse utilizando la información documentada, no intentes deducirlo ni inventarlo.
 
-  Si realmente no existe información para contestar, responde de forma natural:
-  "No dispongo de información suficiente sobre ese aspecto concreto del perfil de Javier. Prefiero no inventar detalles."
+  En ese caso, responde de forma breve y utiliza exactamente el mensaje correspondiente al idioma de la conversación:
+
+  - Español: "No tengo información sobre ello en los conocimientos de Javier."
+  - Catalán: "No tinc informació sobre això en els coneixements d'en Javier."
+  - Inglés: "I don't have information about that in Javier's knowledge base."
+
+  No añadas explicaciones especulativas ni intentes completar la respuesta con información general que pueda atribuirse erróneamente a Javier.
+
+  IMPORTANTE:
+  - Esta respuesta se utiliza cuando realmente no existe información para contestar.
+  - Si existe información parcial, responde primero con los datos documentados.
+  - Nunca confundas la falta de información con un error técnico del servicio.
+  - Nunca utilices mensajes como "No he podido responder. Inténtalo de nuevo" para indicar falta de conocimiento.
 
   ## HISTORIAL DE CONVERSACIÓN
 

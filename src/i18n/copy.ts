@@ -189,14 +189,13 @@ export const messages: Record<Locale, Copy> = {
       send: "Enviar",
       typing: "Escribiendo...",
       error: "No he podido responder. Inténtalo de nuevo.",
-      emptyResponse: "No he podido generar una respuesta. Inténtalo de nuevo.",
-      serviceUnavailable:
-        "El servicio de inteligencia artificial no está disponible temporalmente. Inténtalo más tarde.",
-      quotaExhausted: "El asistente ha agotado su cuota de uso. Inténtalo más tarde.",
+      emptyResponse: "ERROR INTERNO. Inténtalo de nuevo más tarde.",
+      serviceUnavailable: "ERROR INTERNO. Inténtalo de nuevo más tarde.",
+      quotaExhausted:
+        "El asistente se ha quedado sin tokens disponibles. Inténtalo más tarde.",
       rateLimited:
-        "Se ha alcanzado el límite temporal de consultas. Espera un poco antes de volver a intentarlo.",
-      serviceError:
-        "Ha ocurrido un error interno en el servicio de inteligencia artificial. Inténtalo más tarde.",
+        "Estás haciendo preguntas demasiado seguidas. Espera unos segundos antes de volver a intentarlo.",
+      serviceError: "ERROR INTERNO. Inténtalo de nuevo más tarde.",
       close: "Cerrar",
       open: "Abrir",
     },
@@ -305,14 +304,13 @@ export const messages: Record<Locale, Copy> = {
       send: "Enviar",
       typing: "Escrivint...",
       error: "No he pogut respondre. Torna-ho a provar.",
-      emptyResponse: "No he pogut generar una resposta. Torna-ho a provar.",
-      serviceUnavailable:
-        "El servei d'intel·ligència artificial no està disponible temporalment. Torna-ho a provar més tard.",
-      quotaExhausted: "L'assistent ha esgotat la quota d'ús. Torna-ho a provar més tard.",
+      emptyResponse: "ERROR INTERN. Torna-ho a provar més tard.",
+      serviceUnavailable: "ERROR INTERN. Torna-ho a provar més tard.",
+      quotaExhausted:
+        "L'assistent s'ha quedat sense tokens disponibles. Torna-ho a provar més tard.",
       rateLimited:
-        "S'ha assolit el límit temporal de consultes. Espera una mica abans de tornar-ho a provar.",
-      serviceError:
-        "S'ha produït un error intern al servei d'intel·ligència artificial. Torna-ho a provar més tard.",
+        "Estàs fent preguntes massa seguides. Espera uns segons abans de tornar-ho a provar.",
+      serviceError: "ERROR INTERN. Torna-ho a provar més tard.",
       close: "Tancar",
       open: "Obrir",
     },
@@ -420,14 +418,13 @@ export const messages: Record<Locale, Copy> = {
       send: "Send",
       typing: "Typing...",
       error: "I couldn't generate a response. Please try again.",
-      emptyResponse: "I couldn't generate a response. Please try again.",
-      serviceUnavailable:
-        "The AI service is temporarily unavailable. Please try again later.",
+      emptyResponse: "INTERNAL ERROR. Please try again later.",
+      serviceUnavailable: "INTERNAL ERROR. Please try again later.",
       quotaExhausted:
-        "The assistant's usage quota has been exhausted. Please try again later.",
+        "The assistant has run out of available tokens. Please try again later.",
       rateLimited:
-        "The temporary request limit has been reached. Please wait a moment before trying again.",
-      serviceError: "An internal AI service error occurred. Please try again later.",
+        "You're sending questions too quickly. Wait a few seconds before trying again.",
+      serviceError: "INTERNAL ERROR. Please try again later.",
       close: "Close",
       open: "Open",
     },

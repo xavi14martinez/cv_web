@@ -94,7 +94,7 @@ export async function sendMessage(
       body: JSON.stringify({
         message,
         locale,
-        history: history.filter((item) => item.role === "user").slice(-6),
+        history: history.slice(-6),
       }),
     });
   } catch {

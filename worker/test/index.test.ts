@@ -548,7 +548,7 @@ describe("Cloudflare Worker", () => {
       );
     });
 
-    it("sends the selected locale and only the latest two valid history messages", async () => {
+    it("sends the selected locale and only valid user history messages", async () => {
       const fetchMock = mockGroqResponse(
         Response.json({
           choices: [{ message: { content: "Respuesta" } }],
@@ -584,9 +584,9 @@ describe("Cloudflare Worker", () => {
       expect(requestBody.messages[0].content).toContain(
         "Responde inicialmente en inglés",
       );
-      expect(requestBody.messages).toHaveLength(4);
+      expect(requestBody.messages).toHaveLength(6);
       expect(requestBody.messages.slice(1).map((item) => item.content)).toEqual(
-        ["Mensaje 5", "Mensaje 7", "Pregunta actual"],
+        ["Mensaje 1", "Mensaje 3", "Mensaje 5", "Mensaje 7", "Pregunta actual"],
       );
       expect(
         requestBody.messages.slice(1).every((item) => item.role === "user"),

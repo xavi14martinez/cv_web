@@ -6,7 +6,7 @@
 export const MAX_MESSAGE_LENGTH = 2000;
 
 // Limit conversation history to control prompt size and token consumption.
-export const MAX_HISTORY_MESSAGES = 2;
+export const MAX_HISTORY_MESSAGES = 6;
 export const MAX_HISTORY_MESSAGE_LENGTH = 600;
 
 // Maximum size of the incoming HTTP request body.

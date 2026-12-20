@@ -89,6 +89,22 @@ describe("sendMessage", () => {
     expect(requestBody.history[5].content).toBe("Mensaje 8");
   });
 
+  it("throws INVALID_MESSAGE when the Worker rejects the message", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ error: { code: "INVALID_MESSAGE" } }), {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        }),
+      ),
+    );
+
+    await expect(sendMessage("Hola", "es", [])).rejects.toMatchObject({
+      code: "INVALID_MESSAGE",
+    });
+  });
+
   it("throws SERVICE_UNAVAILABLE when the network request fails", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Network error")));
 

@@ -93,7 +93,7 @@ export default function Projects() {
               type="button"
               onClick={() => goToPage(activePage - 1)}
               disabled={activePage === 0}
-              aria-label="Proyectos anteriores"
+              aria-label={copy.projects.previous}
             >
               <ChevronLeft size={20} />
             </button>
@@ -103,7 +103,7 @@ export default function Projects() {
               type="button"
               onClick={() => goToPage(activePage + 1)}
               disabled={activePage >= pageCount - 1}
-              aria-label="Proyectos siguientes"
+              aria-label={copy.projects.next}
             >
               <ChevronRight size={20} />
             </button>
@@ -151,7 +151,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Demo <ArrowUpRight size={16} />
+                    {copy.projects.demo} <ArrowUpRight size={16} />
                   </a>
                 )}
               </div>

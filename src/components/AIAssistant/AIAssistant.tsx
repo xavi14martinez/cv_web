@@ -3,7 +3,11 @@ import { Bot } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import styles from "./AIAssistant.module.css";
-import { ChatServiceError, sendMessage } from "../../services/aiAssistant.service";
+import {
+  ChatServiceError,
+  MAX_MESSAGE_LENGTH,
+  sendMessage,
+} from "../../services/aiAssistant.service";
 import { normalizeAssistantMarkdown } from "../../utils/assistantMarkdown";
 import { useI18n } from "../../i18n/useI18n";
 
@@ -73,6 +77,10 @@ export default function AIAssistant() {
 
       if (error instanceof ChatServiceError) {
         switch (error.code) {
+          case "INVALID_MESSAGE":
+            errorMessage = copy.aiAssistant.error;
+            break;
+
           case "EMPTY_RESPONSE":
             errorMessage = copy.aiAssistant.emptyResponse;
             break;
@@ -168,6 +176,7 @@ export default function AIAssistant() {
               onChange={(event) => setInput(event.target.value)}
               placeholder={copy.aiAssistant.placeholder}
               aria-label={copy.aiAssistant.placeholderAria}
+              maxLength={MAX_MESSAGE_LENGTH}
               disabled={isLoading}
             />
 

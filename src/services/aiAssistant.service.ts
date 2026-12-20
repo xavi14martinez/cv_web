@@ -1,11 +1,14 @@
 import type { Locale } from "../i18n/locale";
 
+export const MAX_MESSAGE_LENGTH = 2000;
+
 export interface ChatHistoryMessage {
   role: "assistant" | "user";
   content: string;
 }
 
 export type ChatErrorCode =
+  | "INVALID_MESSAGE"
   | "EMPTY_RESPONSE"
   | "SERVICE_UNAVAILABLE"
   | "QUOTA_EXHAUSTED"
@@ -14,6 +17,7 @@ export type ChatErrorCode =
   | "INTERNAL_ERROR";
 
 const CHAT_ERROR_CODES = new Set<ChatErrorCode>([
+  "INVALID_MESSAGE",
   "EMPTY_RESPONSE",
   "SERVICE_UNAVAILABLE",
   "QUOTA_EXHAUSTED",

@@ -55,6 +55,9 @@ export type Copy = {
     title: string;
     description: string;
     view: string;
+    demo: string;
+    previous: string;
+    next: string;
   };
   contact: {
     eyebrow: string;
@@ -166,6 +169,9 @@ export const messages: Record<Locale, Copy> = {
       title: "Proyectos",
       description: "Trabajo propio, del problema a una solución que se puede enseñar.",
       view: "Ver proyecto",
+      demo: "Ver demostración",
+      previous: "Proyectos anteriores",
+      next: "Proyectos siguientes",
     },
     contact: {
       eyebrow: "07 / CONTACTO",
@@ -281,6 +287,9 @@ export const messages: Record<Locale, Copy> = {
       title: "Projectes",
       description: "Feina pròpia, del problema a una solució que es pot ensenyar.",
       view: "Veure el projecte",
+      demo: "Veure la demostració",
+      previous: "Projectes anteriors",
+      next: "Projectes següents",
     },
     contact: {
       eyebrow: "07 / CONTACTE",
@@ -395,6 +404,9 @@ export const messages: Record<Locale, Copy> = {
       title: "Projects",
       description: "Work of my own, from a problem to a solution worth showing.",
       view: "View project",
+      demo: "View demo",
+      previous: "Previous projects",
+      next: "Next projects",
     },
     contact: {
       eyebrow: "07 / CONTACT",

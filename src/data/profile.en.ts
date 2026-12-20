@@ -237,6 +237,19 @@ export const profileEn: Profile = {
       demoUrl: "https://product-list-angular.javiermartinez.workers.dev/",
       url: "https://github.com/xavi14martinez/Product-List-Angular",
       status: "Personal Project",
+      engineeringTitle: "Engineering",
+      engineering: [
+        "Feature-oriented architecture with standalone components and clearly separated responsibilities.",
+        "Reactive state management with Signals, computed signals, and httpResource.",
+        "Lazy-loaded routes and reusable components for the catalogue, filters, product cards, and pagination.",
+        "Product API integration with search, filtering, sorting, and page navigation.",
+      ],
+      qualityTitle: "Quality & validation",
+      quality: [
+        "Unit tests with Vitest and end-to-end tests with Playwright.",
+        "Automated accessibility checks with axe-core.",
+        "Static analysis and code conventions enforced with ESLint and Prettier.",
+      ],
     },
     {
       name: "SpecFirst",
@@ -255,6 +268,19 @@ export const profileEn: Profile = {
       demoUrl: undefined,
       url: "https://github.com/xavi14martinez/specfirst",
       status: "Personal Project",
+      engineeringTitle: "Workflow design",
+      engineering: [
+        "Requirements-first methodology to investigate the project and clarify requirements before implementation.",
+        "Explicit planning through plan.md, with approval required before changes are executed.",
+        "Incremental phased implementation, maintaining traceability between requirements, tasks, and outcomes.",
+        "Reusable Skill to apply the workflow across different agents and projects.",
+      ],
+      qualityTitle: "Process validation",
+      quality: [
+        "Evaluation scenarios to verify that the agent follows the phases and approval checkpoints.",
+        "Evidence-based verification, avoiding completion claims without checking the results.",
+        "Documentation and a sample project to support adoption and reproducibility.",
+      ],
     },
     {
       name: "SSO Authentication System",
@@ -273,6 +299,19 @@ export const profileEn: Profile = {
       demoUrl: undefined,
       url: "https://github.com/xavi14martinez/SSO",
       status: "Academic Project",
+      engineeringTitle: "Engineering",
+      engineering: [
+        "Keycloak integration as the identity provider through OpenID Connect.",
+        "Authorization Code flow with PKCE to protect the authentication process.",
+        "Server-side session management, separating the application session from provider tokens.",
+        "Role-based access control to protect application resources.",
+      ],
+      qualityTitle: "Security",
+      quality: [
+        "State and nonce validation to mitigate forgery and replay attacks during authentication.",
+        "JWT signature and claims verification before trusting token contents.",
+        "Reproducible environment configuration using Docker.",
+      ],
     },
     {
       name: "Web Portfolio",
@@ -295,6 +334,19 @@ export const profileEn: Profile = {
       demoUrl: "https://cv.javiermartinez.workers.dev/",
       url: "https://github.com/xavi14martinez/cv_web",
       status: "Personal Project",
+      engineeringTitle: "Engineering",
+      engineering: [
+        "Modular frontend built with React, TypeScript, and Vite.",
+        "Serverless backend deployed on Cloudflare Workers and integrated with the Groq API.",
+        "AI assistant using structured professional context and language-adaptive responses.",
+        "Separation between the interface, client services, and backend logic.",
+      ],
+      qualityTitle: "Quality & security",
+      quality: [
+        "Automated tests with Vitest and static validation with ESLint.",
+        "Code quality and dependency analysis with SonarQube and Snyk.",
+        "Input validation and usage controls to protect the assistant endpoint.",
+      ],
     },
   ],
   leadership: [

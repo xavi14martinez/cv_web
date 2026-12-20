@@ -20,6 +20,11 @@ export type Copy = {
     years: string;
     photoAlt: string;
     workMode: string;
+    profileRole: string;
+    experienceLabel: string;
+    leadershipLabel: string;
+    technologiesLabel: string;
+    profileIndex: string;
   };
   about: {
     eyebrow: string;
@@ -117,6 +122,11 @@ export const messages: Record<Locale, Copy> = {
       years: "AÑOS DE EXPERIENCIA",
       photoAlt: "Fotografía profesional de",
       workMode: "Barcelona, presencial o híbrido · Remoto",
+      profileRole: "SENIOR FULL STACK · TECH LEAD",
+      experienceLabel: "EXPERIENCIA",
+      leadershipLabel: "Liderazgo técnico con implicación directa en el desarrollo",
+      technologiesLabel: "Tecnologías principales",
+      profileIndex: "01 / PERFIL",
     },
     about: {
       eyebrow: "01 / SOBRE MÍ",
@@ -235,6 +245,11 @@ export const messages: Record<Locale, Copy> = {
       years: "ANYS D'EXPERIÈNCIA",
       photoAlt: "Fotografia professional d'en",
       workMode: "Barcelona, presencial o híbrid · Remot",
+      profileRole: "SENIOR FULL STACK · TECH LEAD",
+      experienceLabel: "EXPERIÈNCIA",
+      leadershipLabel: "Lideratge tècnic amb implicació directa en el desenvolupament",
+      technologiesLabel: "Tecnologies principals",
+      profileIndex: "01 / PERFIL",
     },
     about: {
       eyebrow: "01 / SOBRE MI",
@@ -353,6 +368,11 @@ export const messages: Record<Locale, Copy> = {
       years: "YEARS OF EXPERIENCE",
       photoAlt: "Professional photo of",
       workMode: "Barcelona, on-site or hybrid · Remote",
+      profileRole: "SENIOR FULL STACK · TECH LEAD",
+      experienceLabel: "EXPERIENCE",
+      leadershipLabel: "Hands-on technical leadership",
+      technologiesLabel: "Core technologies",
+      profileIndex: "01 / PROFILE",
     },
     about: {
       eyebrow: "01 / ABOUT",

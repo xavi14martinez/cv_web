@@ -6,25 +6,60 @@
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
 }
+
 .nav {
   height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+
 .brand {
-  font-size: 1.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.brandMark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--blue), var(--cyan));
+  color: #ffffff;
+  font-size: 1.12rem;
   font-weight: 800;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.09em;
+  padding-right: 2px;
+  box-shadow: 0 3px 12px rgba(88, 166, 255, 0.16);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
 }
-.brand span {
-  color: var(--cyan);
+
+.brand:hover .brandMark {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow:
+    0 5px 18px rgba(88, 166, 255, 0.28),
+    0 0 16px rgba(84, 214, 232, 0.16);
 }
+
+.brand:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
 .brandRow {
   display: flex;
   align-items: center;
   gap: 14px;
 }
+
 .langToggle {
   display: inline-flex;
   align-items: center;
@@ -33,6 +68,7 @@
   border-radius: 999px;
   background: rgba(16, 24, 39, 0.55);
 }
+
 .langToggle button {
   border: 0;
   background: transparent;
@@ -45,16 +81,20 @@
     monospace;
   letter-spacing: 0.06em;
 }
+
 .langToggle button[aria-pressed="true"] {
   color: #07131c;
   background: var(--cyan);
 }
+
 .langToggle button:hover {
   color: var(--text);
 }
+
 .langToggle button[aria-pressed="true"]:hover {
   color: #07131c;
 }
+
 .links {
   display: flex;
   align-items: center;
@@ -62,9 +102,11 @@
   color: var(--muted);
   font-size: 0.83rem;
 }
+
 .links a:hover {
   color: var(--cyan);
 }
+
 .contact {
   display: inline-flex;
   align-items: center;
@@ -74,6 +116,7 @@
   padding: 10px 14px;
   border-radius: 8px;
 }
+
 .menuToggle {
   display: none;
   color: var(--text);
@@ -85,9 +128,11 @@
   .nav {
     height: 66px;
   }
+
   .menuToggle {
     display: block;
   }
+
   .links {
     display: none;
     position: absolute;
@@ -101,10 +146,22 @@
     align-items: stretch;
     gap: 20px;
   }
+
   .open {
     display: flex;
   }
+
   .contact {
     justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandMark {
+    transition: none;
+  }
+
+  .brand:hover .brandMark {
+    transform: none;
   }
 }

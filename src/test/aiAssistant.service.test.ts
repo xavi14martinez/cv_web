@@ -6,7 +6,7 @@ afterEach(() => {
 });
 
 describe("sendMessage", () => {
-  it("sends only the latest six conversation messages", async () => {
+  it("sends only the latest six user messages", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ reply: "Respuesta" }), {
         status: 200,
@@ -39,12 +39,12 @@ describe("sendMessage", () => {
 
     expect(requestBody.history).toHaveLength(6);
     expect(requestBody.history).toEqual([
+      { role: "user", content: "Usuario 2" },
+      { role: "user", content: "Usuario 3" },
+      { role: "user", content: "Usuario 4" },
       { role: "user", content: "Usuario 5" },
-      { role: "assistant", content: "Asistente 5" },
       { role: "user", content: "Usuario 6" },
-      { role: "assistant", content: "Asistente 6" },
       { role: "user", content: "Usuario 7" },
-      { role: "assistant", content: "Asistente 7" },
     ]);
   });
 
@@ -64,7 +64,7 @@ describe("sendMessage", () => {
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 
-  it("sends the selected locale and only the last six history messages", async () => {
+  it("sends the selected locale and only the last six user messages", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ reply: "Resposta" }), {
         status: 200,

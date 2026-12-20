@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Bot } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -13,19 +13,24 @@ type Message = {
   content: string;
 };
 
+const MAX_LOCAL_MESSAGES = 40;
+
 export default function AIAssistant() {
   const { locale, copy } = useI18n();
+  const nextMessageId = useRef(0);
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([]);
 
-  const [messages, setMessages] = useState<Message[]>([
+  const displayedMessages: Message[] = [
     {
-      id: 1,
+      id: -1,
       role: "assistant",
       content: copy.aiAssistant.welcome,
     },
-  ]);
+    ...messages,
+  ];
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -35,12 +40,12 @@ export default function AIAssistant() {
     if (!trimmedMessage || isLoading) return;
 
     const userMessage: Message = {
-      id: Date.now(),
+      id: nextMessageId.current++,
       role: "user",
       content: trimmedMessage,
     };
 
-    setMessages((previous) => [...previous, userMessage]);
+    setMessages((previous) => [...previous, userMessage].slice(-MAX_LOCAL_MESSAGES));
     setInput("");
     setIsLoading(true);
 
@@ -48,20 +53,21 @@ export default function AIAssistant() {
       const response = await sendMessage(
         trimmedMessage,
         locale,
-        messages.map(({ role, content }) => ({
+        displayedMessages.map(({ role, content }) => ({
           role,
           content,
         })),
       );
 
-      setMessages((previous) => [
-        ...previous,
-        {
-          id: Date.now() + 1,
-          role: "assistant",
-          content: response,
-        },
-      ]);
+      const assistantMessage: Message = {
+        id: nextMessageId.current++,
+        role: "assistant",
+        content: response,
+      };
+
+      setMessages((previous) =>
+        [...previous, assistantMessage].slice(-MAX_LOCAL_MESSAGES),
+      );
     } catch (error) {
       let errorMessage = copy.aiAssistant.error;
 
@@ -90,14 +96,15 @@ export default function AIAssistant() {
         }
       }
 
-      setMessages((previous) => [
-        ...previous,
-        {
-          id: Date.now() + 1,
-          role: "assistant",
-          content: errorMessage,
-        },
-      ]);
+      const assistantMessage: Message = {
+        id: nextMessageId.current++,
+        role: "assistant",
+        content: errorMessage,
+      };
+
+      setMessages((previous) =>
+        [...previous, assistantMessage].slice(-MAX_LOCAL_MESSAGES),
+      );
     } finally {
       setIsLoading(false);
     }
@@ -125,7 +132,7 @@ export default function AIAssistant() {
           </header>
 
           <div className={styles.messages} aria-live="polite">
-            {messages.map((message) => (
+            {displayedMessages.map((message) => (
               <div
                 key={message.id}
                 className={

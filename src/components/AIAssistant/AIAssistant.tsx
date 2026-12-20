@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Bot } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -22,6 +22,11 @@ const MAX_LOCAL_MESSAGES = 40;
 export default function AIAssistant() {
   const { locale, copy } = useI18n();
   const nextMessageId = useRef(0);
+  const floatingButtonRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const messagesRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
+
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -35,6 +40,45 @@ export default function AIAssistant() {
     },
     ...messages,
   ];
+
+  useEffect(() => {
+    if (isOpen) {
+      wasOpenRef.current = true;
+      inputRef.current?.focus();
+      return;
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      floatingButtonRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const messagesContainer = messagesRef.current;
+
+    if (messagesContainer) {
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+  }, [isOpen, displayedMessages.length, isLoading]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -124,7 +168,7 @@ export default function AIAssistant() {
         <section className={styles.chatWindow} aria-label={copy.aiAssistant.title}>
           <header className={styles.header}>
             <div>
-              <span className={styles.status} />
+              <span className={styles.status} aria-hidden="true" />
               <strong>{copy.aiAssistant.title}</strong>
               <p>{copy.aiAssistant.subtitle}</p>
             </div>
@@ -139,7 +183,15 @@ export default function AIAssistant() {
             </button>
           </header>
 
-          <div className={styles.messages} aria-live="polite">
+          <div
+            ref={messagesRef}
+            className={styles.messages}
+            role="log"
+            aria-label={copy.aiAssistant.title}
+            aria-live="polite"
+            aria-relevant="additions"
+            aria-busy={isLoading}
+          >
             {displayedMessages.map((message) => (
               <div
                 key={message.id}
@@ -165,12 +217,15 @@ export default function AIAssistant() {
             ))}
 
             {isLoading && (
-              <div className={styles.assistantMessage}>{copy.aiAssistant.typing}</div>
+              <div className={styles.assistantMessage} aria-hidden="true">
+                {copy.aiAssistant.typing}
+              </div>
             )}
           </div>
 
           <form className={styles.inputArea} onSubmit={handleSubmit}>
             <input
+              ref={inputRef}
               type="text"
               value={input}
               onChange={(event) => setInput(event.target.value)}
@@ -188,6 +243,7 @@ export default function AIAssistant() {
       )}
 
       <button
+        ref={floatingButtonRef}
         type="button"
         className={styles.floatingButton}
         onClick={() => setIsOpen((previous) => !previous)}

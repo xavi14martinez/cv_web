@@ -49,7 +49,15 @@ export const profileEn: Profile = {
     },
     {
       title: "Testing & Code Quality",
-      skills: ["Jest", "Vitest", "SonarQube", "ESLint", "Postman", "Code Review"],
+      skills: [
+        "Jest",
+        "Vitest",
+        "SonarQube",
+        "ESLint",
+        "Postman",
+        "Code Review",
+        "Playwright",
+      ],
     },
     {
       title: "DevOps & Tools",
@@ -219,23 +227,25 @@ export const profileEn: Profile = {
   ],
   projects: [
     {
-      name: "Product List",
+      name: "Doomy",
       description:
-        "Product catalogue web application built with Angular. Features product search, category filters, sorting by price, title, rating and stock, pagination, and product detail pages with image galleries. Uses Signals and httpResource for reactive data handling, lazy-loaded routes, unit and E2E testing, accessibility analysis, and deployment on Cloudflare Workers.",
+        "Frontend marketplace built with Angular that simulates a complete shopping experience. Features a product catalogue with search, filters and sorting, product detail pages, a persistent shopping cart, simulated checkout, order management, user profile and preferences. Integrates DummyJSON to retrieve products and uses localStorage to preserve demo experience data. Also includes PDF invoice generation, modular architecture, lazy-loaded routes, unit and E2E tests, accessibility analysis, and deployment on Cloudflare Workers.",
       tags: [
         "Angular 22",
         "TypeScript 6",
         "Signals",
         "httpResource",
-        "Playwright",
+        "DummyJSON",
         "Vitest",
+        "Playwright",
+        "Accessibility",
         "ESLint",
         "Cloudflare Workers",
         "SonarQube",
         "Snyk",
       ],
-      demoUrl: "https://product-list-angular.javiermartinez.workers.dev/",
-      url: "https://github.com/xavi14martinez/Product-List-Angular",
+      demoUrl: "https://doomy.javiermartinez.workers.dev/",
+      url: "https://github.com/xavi14martinez/Doomy",
       status: "Personal Project",
     },
     {

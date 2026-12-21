@@ -52,7 +52,15 @@ export const profileEs = {
     },
     {
       title: "Testing y calidad de código",
-      skills: ["Jest", "Vitest", "SonarQube", "ESLint", "Postman", "Code Review"],
+      skills: [
+        "Jest",
+        "Vitest",
+        "SonarQube",
+        "ESLint",
+        "Postman",
+        "Code Review",
+        "Playwright",
+      ],
     },
     {
       title: "DevOps y herramientas",
@@ -221,23 +229,25 @@ export const profileEs = {
   ],
   projects: [
     {
-      name: "Product List",
+      name: "Doomy",
       description:
-        "Aplicación web de catálogo de productos desarrollada con Angular. Incluye búsqueda, filtros por categoría, ordenación por precio, título, valoración y stock, paginación y páginas de detalle con galería de imágenes. Utiliza Signals y httpResource para la gestión reactiva de datos, con rutas lazy-loaded, pruebas unitarias y E2E, análisis de accesibilidad y despliegue en Cloudflare Workers.",
+        "Marketplace frontend desarrollado con Angular que simula una experiencia de compra completa. Incluye catálogo de productos con búsqueda, filtros y ordenación, fichas de producto, carrito persistente, checkout simulado, gestión de pedidos, perfil de usuario y preferencias. Integra DummyJSON para obtener los productos y utiliza localStorage para conservar los datos de la experiencia de demostración. Incorpora generación de facturas PDF, arquitectura modular, rutas lazy-loaded, pruebas unitarias y E2E, análisis de accesibilidad y despliegue en Cloudflare Workers.",
       tags: [
         "Angular 22",
         "TypeScript 6",
         "Signals",
         "httpResource",
-        "Playwright",
+        "DummyJSON",
         "Vitest",
+        "Playwright",
+        "Accessibility",
         "ESLint",
         "Cloudflare Workers",
         "SonarQube",
         "Snyk",
       ],
-      demoUrl: "https://product-list-angular.javiermartinez.workers.dev/",
-      url: "https://github.com/xavi14martinez/Product-List-Angular",
+      demoUrl: "https://doomy.javiermartinez.workers.dev/",
+      url: "https://github.com/xavi14martinez/Doomy",
       status: "Proyecto personal",
     },
     {

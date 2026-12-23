@@ -89,6 +89,8 @@ export async function requestGroq(
 /**
  * Convert provider error information into an application-level error code.
  *
+ * Classification prioritizes explicit provider error codes over HTTP status
+ * because Groq may use different HTTP statuses for token-related rate limits.
  * Provider messages are inspected internally but never returned to visitors.
  */
 function classifyGroqError(
@@ -103,7 +105,7 @@ function classifyGroqError(
     " ",
   );
 
-  // Groq may return different status codes for exhausted account credits.
+  // Identify exhausted account credits before checking rate limits.
   const quotaIndicators = [
     "insufficient_quota",
     "quota_exceeded",
@@ -121,10 +123,13 @@ function classifyGroqError(
     return AI_ERROR_CODES.QUOTA_EXHAUSTED;
   }
 
-  if (status === 429) {
+  // Groq can report token rate limits with HTTP 413 instead of HTTP 429.
+  // The provider error code is more reliable than the HTTP status here.
+  if (providerCode === "rate_limit_exceeded" || status === 429) {
     return AI_ERROR_CODES.RATE_LIMITED;
   }
 
+  // Invalid credentials or insufficient permissions indicate configuration.
   if (status === 401 || status === 403) {
     return AI_ERROR_CODES.SERVICE_CONFIGURATION_ERROR;
   }

@@ -130,10 +130,11 @@ export async function handleChatRequest(
 
   const { message, locale, history } = parsedRequest;
 
-  // Build the knowledge base using the profile for the selected locale.
-  const knowledge = buildAIKnowledge(profiles[locale]);
+  // Build a question-specific knowledge context to reduce unnecessary tokens.
+  // The complete source knowledge remains available for other questions.
+  const knowledge = buildAIKnowledge(profiles[locale], message);
 
-  // Generate the system prompt using the locale and profile knowledge.
+  // Generate the system prompt using the locale and selected profile knowledge.
   const systemPrompt = buildSystemPrompt(locale, knowledge);
 
   // Send the conversation to Groq and propagate client cancellation.

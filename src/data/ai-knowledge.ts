@@ -1,6 +1,18 @@
 import type { Profile } from "./profile";
 
-export function buildAIKnowledge(profile: Profile): string {
+/**
+ * Build the portfolio knowledge base for the AI assistant.
+ *
+ * The complete knowledge base is preserved and generated from the selected
+ * localized profile. A question-specific selector can reduce the amount of
+ * information sent to the AI provider without deleting any source content.
+ *
+ * @param profile - The localized professional profile.
+ * @param query - The visitor's current question.
+ * @returns The complete or filtered portfolio knowledge.
+ */
+export function buildAIKnowledge(profile: Profile, query = ""): string {
+  // Format the professional experience entries.
   const experience = profile.experience
     .map(
       (job) => `
@@ -15,6 +27,7 @@ Tecnologías: ${job.technologies.join(", ") || "No especificadas"}
     )
     .join("\n");
 
+  // Format the academic background entries.
   const education = profile.education
     .map(
       (item) => `
@@ -25,6 +38,7 @@ Tecnologías: ${job.technologies.join(", ") || "No especificadas"}
     )
     .join("\n");
 
+  // Format the projects registered in the portfolio.
   const projects = profile.projects
     .map(
       (project) => `
@@ -37,6 +51,7 @@ Enlace: ${project.url}
     )
     .join("\n");
 
+  // Format the grouped technical skills.
   const skills = profile.skillGroups
     .map(
       (group) => `
@@ -46,7 +61,9 @@ ${group.skills.map((skill) => `- ${skill}`).join("\n")}
     )
     .join("\n");
 
-  return `
+  // Keep the original knowledge content intact.
+  // Filtering is performed only after the complete string is generated.
+  const knowledge = `
 # PERFIL PROFESIONAL
 
 Nombre: ${profile.name}
@@ -403,4 +420,182 @@ Si preguntan por disponibilidad laboral, puede indicarse que su etapa en Wattwin
 28. No reveles información privada, credenciales, secretos, claves ni datos internos de configuración del portfolio.
 
 `.trim();
+
+  return selectRelevantKnowledge(knowledge, query);
+}
+
+/**
+ * Select the knowledge sections relevant to the visitor's question.
+ *
+ * The original knowledge base is not modified or discarded. This function
+ * only decides which existing sections are included in the current request.
+ *
+ * If the question cannot be classified confidently, the complete knowledge
+ * base is returned to avoid omitting potentially relevant information.
+ */
+function selectRelevantKnowledge(knowledge: string, query: string): string {
+  // Normalize accents and casing so Spanish, Catalan and English keywords
+  // can be matched without requiring separate variants for accented letters.
+  const normalizedQuery = query
+    .toLocaleLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  // Split only at level-two headings. Nested level-three headings remain
+  // inside their parent section and therefore stay together.
+  const sections = knowledge.split(/(?=^## )/m);
+
+  const matches = (patterns: RegExp[]) =>
+    patterns.some((pattern) => pattern.test(normalizedQuery));
+
+  // Identify the main subject of the visitor's question.
+  const asksAboutExperience = matches([
+    /\bexperien/,
+    /\btrabaj/,
+    /\bemple/,
+    /\bcarrera\b/,
+    /\btrayectoria\b/,
+    /\bcargo\b/,
+    /\bpuesto\b/,
+    /\bresponsabil/,
+    /\btech lead\b/,
+    /\bwattwin\b/,
+    /\bdesarrollador\b/,
+    /\bdeveloper\b/,
+  ]);
+
+  const asksAboutEducation = matches([
+    /\bformacion\b/,
+    /\bestudios?\b/,
+    /\bmaster\b/,
+    /\buniversidad\b/,
+    /\bgrado\b/,
+    /\bcursos?\b/,
+    /\btitulacion\b/,
+    /\beducation\b/,
+    /\bdegree\b/,
+  ]);
+
+  const asksAboutProjects = matches([
+    /\bproyecto/,
+    /\bspecfirst\b/,
+    /\bportfolio\b/,
+    /\bsso\b/,
+    /\bkeycloak\b/,
+    /\basistente\b/,
+    /\binteligencia artificial\b/,
+    /\bagentes?\b/,
+    /\bproject/,
+  ]);
+
+  const asksAboutSkills = matches([
+    /\btecnolog/,
+    /\bstack\b/,
+    /\blenguaje/,
+    /\bframework/,
+    /\bprogramacion\b/,
+    /\bconocimientos?\b/,
+    /\bcompetencias?\b/,
+    /\bangular\b/,
+    /\bnode\b/,
+    /\btypescript\b/,
+    /\bjavascript\b/,
+    /\bskills?\b/,
+    /\bexperience with\b/,
+  ]);
+
+  const asksAboutContact = matches([
+    /\bcontact/,
+    /\bemail\b/,
+    /\bcorreo\b/,
+    /\blinkedin\b/,
+    /\bgithub\b/,
+  ]);
+
+  const asksAboutAvailability = matches([
+    /\bdisponib/,
+    /\bincorpor/,
+    /\bbusca.*trabajo\b/,
+    /\bnueva.*oportunidad/,
+    /\bsituacion profesional\b/,
+    /\bavailability\b/,
+    /\bavailable\b/,
+  ]);
+
+  // An unclassified question receives the complete knowledge base.
+  // This is a conservative fallback that prioritizes answer completeness.
+  const hasSpecificTopic =
+    asksAboutExperience ||
+    asksAboutEducation ||
+    asksAboutProjects ||
+    asksAboutSkills ||
+    asksAboutContact ||
+    asksAboutAvailability;
+
+  if (!hasSpecificTopic) {
+    return knowledge;
+  }
+
+  return sections
+    .filter((section, index) => {
+      // The first section contains the basic professional identity.
+      if (index === 0) {
+        return true;
+      }
+
+      const heading = section.split("\n", 1)[0].toLocaleLowerCase();
+
+      // The summary provides useful context for all professional questions.
+      if (heading === "## resumen") {
+        return true;
+      }
+
+      if (heading === "## contacto") {
+        return asksAboutContact;
+      }
+
+      if (heading === "## tecnologías y competencias") {
+        return asksAboutSkills || asksAboutExperience;
+      }
+
+      if (heading === "## experiencia profesional") {
+        return asksAboutExperience || asksAboutSkills;
+      }
+
+      if (heading === "## formación") {
+        return asksAboutEducation;
+      }
+
+      if (heading === "## proyectos registrados en el portfolio") {
+        return asksAboutProjects;
+      }
+
+      if (heading === "## proyectos destacados y contexto adicional") {
+        return asksAboutProjects;
+      }
+
+      if (heading === "## contexto profesional: wattwin") {
+        return asksAboutExperience || asksAboutSkills;
+      }
+
+      if (heading === "## conocimientos adicionales") {
+        return asksAboutSkills;
+      }
+
+      if (heading === "## inteligencia artificial") {
+        return asksAboutProjects || asksAboutSkills;
+      }
+
+      if (heading === "## situación profesional") {
+        return asksAboutAvailability || asksAboutExperience;
+      }
+
+      if (heading === "## reglas de precisión y fiabilidad") {
+        return true;
+      }
+
+      // Unknown sections are retained rather than silently discarded.
+      return true;
+    })
+    .join("\n");
 }

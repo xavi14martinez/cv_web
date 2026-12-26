@@ -227,6 +227,26 @@ export const profileCa: Profile = {
   ],
   projects: [
     {
+      name: "Where We Meet",
+      description:
+        "Aplicació web i mòbil que ajuda els grups a trobar un punt de trobada geogràficament just i descobrir llocs propers. Permet afegir les ubicacions dels participants, calcular un punt de trobada equilibrat i visualitzar-lo juntament amb els establiments propers en un mapa interactiu. Inclou cerca d'ubicacions, gestió de participants, filtres per categoria i opcions per compartir llocs. Desenvolupada amb React, TypeScript, Vite i MapLibre GL JS, utilitza Photon per cercar adreces i dades d'OpenStreetMap mitjançant Overpass API. El desplegament web utilitza Cloudflare Workers i l'aplicació està preparada per a iOS i Android mitjançant Capacitor.",
+      tags: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "MapLibre GL JS",
+        "Photon",
+        "OpenStreetMap",
+        "Overpass API",
+        "Cloudflare Workers",
+        "Capacitor",
+        "Vitest",
+        "Oxlint",
+      ],
+      demoUrl: "https://wherewemeet.javiermartinez.workers.dev/",
+      status: "Projecte personal",
+    },
+    {
       name: "Doomy",
       description:
         "Marketplace frontend desenvolupat amb Angular que simula una experiència de compra completa. Inclou un catàleg de productes amb cerca, filtres i ordenació, fitxes de producte, carretó persistent, checkout simulat, gestió de comandes, perfil d'usuari i preferències. Integra DummyJSON per obtenir els productes i utilitza localStorage per conservar les dades de l'experiència de demostració. Incorpora generació de factures PDF, arquitectura modular, rutes lazy-loaded, proves unitàries i E2E, anàlisi d'accessibilitat i desplegament a Cloudflare Workers.",

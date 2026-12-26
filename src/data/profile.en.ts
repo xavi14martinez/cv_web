@@ -227,6 +227,26 @@ export const profileEn: Profile = {
   ],
   projects: [
     {
+      name: "Where We Meet",
+      description:
+        "A web and mobile application that helps groups find a fair geographical meeting point and discover nearby places. Users can add participants' locations, calculate a balanced meeting point, and view it alongside nearby establishments on an interactive map. It includes location search, participant management, category filters, and options for sharing places. Built with React, TypeScript, Vite, and MapLibre GL JS, it uses Photon for address search and OpenStreetMap data through the Overpass API. The web application is deployed on Cloudflare Workers and is prepared for iOS and Android through Capacitor.",
+      tags: [
+        "React",
+        "TypeScript",
+        "Vite",
+        "MapLibre GL JS",
+        "Photon",
+        "OpenStreetMap",
+        "Overpass API",
+        "Cloudflare Workers",
+        "Capacitor",
+        "Vitest",
+        "Oxlint",
+      ],
+      demoUrl: "https://wherewemeet.javiermartinez.workers.dev/",
+      status: "Personal Project",
+    },
+    {
       name: "Doomy",
       description:
         "Frontend marketplace built with Angular that simulates a complete shopping experience. Features a product catalogue with search, filters and sorting, product detail pages, a persistent shopping cart, simulated checkout, order management, user profile and preferences. Integrates DummyJSON to retrieve products and uses localStorage to preserve demo experience data. Also includes PDF invoice generation, modular architecture, lazy-loaded routes, unit and E2E tests, accessibility analysis, and deployment on Cloudflare Workers.",

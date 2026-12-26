@@ -46,7 +46,8 @@ Proyecto: ${project.name}
 Descripción: ${project.description}
 Tecnologías: ${project.tags.join(", ")}
 Tipo: ${project.status}
-Enlace: ${project.url}
+Demo: ${project.demoUrl ?? "No disponible"}
+Repositorio: ${project.url ?? "No disponible"}
 `,
     )
     .join("\n");
@@ -258,7 +259,71 @@ IMPORTANTE:
 - No atribuirle experiencia profesional en desarrollo de LLM.
 - Su uso de Cursor como herramienta de programación tampoco equivale a experiencia desarrollando IA.
 
-### 4. Pruebas técnicas
+### 4. Where We Meet - Punto de encuentro geográfico
+
+Clasificación: Proyecto personal destacado.
+Demo pública: https://wherewemeet.javiermartinez.workers.dev/
+
+Importancia:
+Proyecto personal que combina desarrollo frontend, cartografía interactiva, servicios geográficos y despliegue serverless. Permite mostrar la capacidad de Javier para desarrollar una aplicación completa, desde la experiencia de usuario hasta su despliegue y validación.
+
+Objetivo:
+Ayudar a un grupo de personas a encontrar un punto de encuentro geográficamente justo a partir de sus ubicaciones y descubrir establecimientos cercanos donde reunirse.
+
+Funcionalidades:
+- Añadir, editar, reordenar y eliminar participantes.
+- Buscar ubicaciones mediante autocompletado de direcciones.
+- Calcular un punto de encuentro geográfico equilibrado para el grupo.
+- Mostrar las ubicaciones de los participantes y el punto de encuentro en un mapa interactivo.
+- Buscar establecimientos próximos al punto de encuentro.
+- Filtrar establecimientos por categoría: restaurantes, cafeterías, bares y pubs.
+- Ordenar establecimientos por distancia.
+- Sincronizar la selección de establecimientos entre el mapa y el listado.
+- Abrir establecimientos en Google Maps.
+- Compartir establecimientos mediante las opciones disponibles en el dispositivo.
+- Interfaz adaptable a escritorio y dispositivos móviles.
+
+Tecnologías:
+- React.
+- TypeScript.
+- Vite.
+- MapLibre GL JS para el mapa interactivo.
+- Photon para la búsqueda y el autocompletado de ubicaciones.
+- OpenStreetMap como fuente de datos geográficos.
+- Overpass API para consultar establecimientos cercanos.
+- Cloudflare Workers para el despliegue web y la gestión de las peticiones de búsqueda de establecimientos.
+- Wrangler para la configuración y el despliegue en Cloudflare.
+- Capacitor para preparar la aplicación para iOS y Android.
+- Vitest y React Testing Library para pruebas.
+- Oxlint para análisis estático del código.
+
+Arquitectura y despliegue:
+- La aplicación web se despliega en Cloudflare Workers.
+- Las consultas de establecimientos cercanos se gestionan mediante un Worker.
+- La clave de acceso utilizada para el servicio de Overpass se configura como secreto en Cloudflare y no se incluye en el bundle público del frontend.
+- La aplicación utiliza servicios y datos geográficos externos para resolver búsquedas y mostrar establecimientos.
+- La aplicación está preparada para ejecutarse en plataformas iOS y Android mediante Capacitor.
+
+Calidad y validación:
+- Incluye pruebas automatizadas.
+- Dispone de comprobaciones de lint, TypeScript, tests y build mediante el comando pnpm check.
+- Cuenta con integración de calidad de código y análisis de seguridad mediante SonarCloud, GitHub Actions y Snyk.
+- El despliegue se valida previamente mediante un proceso de dry-run.
+
+Estado:
+- Aplicación web desplegada y funcional.
+- Aplicaciones iOS y Android preparadas y probadas en entornos de desarrollo.
+- No afirmar que las aplicaciones estén publicadas en App Store o Google Play.
+
+IMPORTANTE:
+- Es una herramienta para encontrar un punto de encuentro geográfico, no un planificador de rutas.
+- No utiliza transporte público para calcular el punto de encuentro.
+- No afirmar que calcula tiempos de viaje o distancias recorridas mediante transporte.
+- No inventar funcionalidades que no estén documentadas.
+- La demo pública es el enlace que se debe compartir con visitantes.
+- El repositorio de Where We Meet es privado: no mostrar ni proporcionar enlaces al repositorio.
+
+### 5. Pruebas técnicas
 
 Estos repositorios corresponden a pruebas técnicas realizadas por Javier. No son sus proyectos personales destacados ni deben presentarse como proyectos principales de su portfolio.
 
@@ -486,6 +551,12 @@ function selectRelevantKnowledge(knowledge: string, query: string): string {
     /\binteligencia artificial\b/,
     /\bagentes?\b/,
     /\bproject/,
+    /\bwhere we meet\b/,
+    /\bwherewemeet\b/,
+    /\bpunto de encuentro\b/,
+    /\bmeeting point\b/,
+    /\bopenstreetmap\b/,
+    /\boverpass\b/,
   ]);
 
   const asksAboutSkills = matches([
@@ -494,8 +565,8 @@ function selectRelevantKnowledge(knowledge: string, query: string): string {
     /\blenguaje/,
     /\bframework/,
     /\bprogramacion\b/,
-    /\bconocimientos?\b/,
-    /\bcompetencias?\b/,
+    /\bconocimientos?/,
+    /\bcompetencias?/,
     /\bangular\b/,
     /\bnode\b/,
     /\btypescript\b/,

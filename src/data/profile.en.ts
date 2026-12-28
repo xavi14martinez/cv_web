@@ -227,6 +227,32 @@ export const profileEn: Profile = {
   ],
   projects: [
     {
+      name: "FrontForgeKit",
+      description:
+        "A modular CLI built with Node.js and TypeScript to create frontend projects and extend existing ones. It scaffolds projects with React and Vite or Angular CLI, automatically detects frameworks and package managers, initializes projects, and diagnoses their configuration. Includes 13 optional modules covering testing, E2E, accessibility, code quality, security, CI/CD, Cloudflare, Capacitor, Docker, formatting, performance, and Git Hooks. Published on npm.",
+      tags: [
+        "Node.js",
+        "TypeScript",
+        "CLI",
+        "React",
+        "Angular",
+        "Vite",
+        "Vitest",
+        "Playwright",
+        "SonarQube",
+        "Snyk",
+        "Cloudflare",
+        "Capacitor",
+        "Docker",
+        "pnpm",
+        "npm",
+      ],
+      demoUrl: undefined,
+      url: "https://github.com/xavi14martinez/FrontForgeKit",
+      status: "Personal Project",
+      npmUrl: "https://www.npmjs.com/package/frontforgekit",
+    },
+    {
       name: "Where We Meet",
       description:
         "A web and mobile application that helps groups find a fair geographical meeting point and discover nearby places. Users can add participants' locations, calculate a balanced meeting point, and view it alongside nearby establishments on an interactive map. It includes location search, participant management, category filters, and options for sharing places. Built with React, TypeScript, Vite, and MapLibre GL JS, it uses Photon for address search and OpenStreetMap data through the Overpass API. The web application is deployed on Cloudflare Workers and is prepared for iOS and Android through Capacitor.",
@@ -245,6 +271,7 @@ export const profileEn: Profile = {
       ],
       demoUrl: "https://wherewemeet.javiermartinez.workers.dev/",
       status: "Personal Project",
+      npmUrl: undefined,
     },
     {
       name: "Doomy",
@@ -267,6 +294,7 @@ export const profileEn: Profile = {
       demoUrl: "https://doomy.javiermartinez.workers.dev/",
       url: "https://github.com/xavi14martinez/Doomy",
       status: "Personal Project",
+      npmUrl: undefined,
     },
     {
       name: "SpecFirst",
@@ -285,6 +313,7 @@ export const profileEn: Profile = {
       demoUrl: undefined,
       url: "https://github.com/xavi14martinez/specfirst",
       status: "Personal Project",
+      npmUrl: undefined,
     },
     {
       name: "SSO Authentication System",
@@ -303,6 +332,7 @@ export const profileEn: Profile = {
       demoUrl: undefined,
       url: "https://github.com/xavi14martinez/SSO",
       status: "Academic Project",
+      npmUrl: undefined,
     },
     {
       name: "Web Portfolio",
@@ -325,6 +355,7 @@ export const profileEn: Profile = {
       demoUrl: "https://cv.javiermartinez.workers.dev/",
       url: "https://github.com/xavi14martinez/cv_web",
       status: "Personal Project",
+      npmUrl: undefined,
     },
   ],
   leadership: [

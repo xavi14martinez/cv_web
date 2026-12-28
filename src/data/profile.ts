@@ -229,6 +229,32 @@ export const profileEs = {
   ],
   projects: [
     {
+      name: "FrontForgeKit",
+      description:
+        "Herramienta CLI modular desarrollada con Node.js y TypeScript para crear proyectos frontend y ampliar proyectos existentes. Permite generar proyectos con React y Vite o Angular CLI, detectar automáticamente frameworks y gestores de paquetes, inicializar proyectos y diagnosticar su configuración. Incluye 13 módulos opcionales para incorporar testing, E2E, accesibilidad, calidad de código, seguridad, CI/CD, Cloudflare, Capacitor, Docker, formateo, rendimiento y Git Hooks. Publicada en npm.",
+      tags: [
+        "Node.js",
+        "TypeScript",
+        "CLI",
+        "React",
+        "Angular",
+        "Vite",
+        "Vitest",
+        "Playwright",
+        "SonarQube",
+        "Snyk",
+        "Cloudflare",
+        "Capacitor",
+        "Docker",
+        "pnpm",
+        "npm",
+      ],
+      demoUrl: undefined,
+      url: "https://github.com/xavi14martinez/FrontForgeKit",
+      status: "Proyecto personal",
+      npmUrl: "https://www.npmjs.com/package/frontforgekit",
+    },
+    {
       name: "Where We Meet",
       description:
         "Aplicación web y móvil para ayudar a grupos a encontrar un punto de encuentro geográficamente justo y descubrir lugares cercanos. Permite añadir las ubicaciones de los participantes, calcular un punto de encuentro equilibrado y visualizarlo junto con los establecimientos próximos en un mapa interactivo. Incluye búsqueda de ubicaciones, gestión de participantes, filtros por categoría y opciones para compartir lugares. Desarrollada con React, TypeScript, Vite y MapLibre GL JS, utiliza Photon para la búsqueda de direcciones y datos de OpenStreetMap mediante Overpass API. El despliegue web utiliza Cloudflare Workers y la aplicación está preparada para iOS y Android mediante Capacitor.",
@@ -247,6 +273,7 @@ export const profileEs = {
       ],
       demoUrl: "https://wherewemeet.javiermartinez.workers.dev/",
       status: "Proyecto personal",
+      npmUrl: undefined,
     },
     {
       name: "Doomy",
@@ -269,6 +296,7 @@ export const profileEs = {
       demoUrl: "https://doomy.javiermartinez.workers.dev/",
       url: "https://github.com/xavi14martinez/Doomy",
       status: "Proyecto personal",
+      npmUrl: undefined,
     },
     {
       name: "SpecFirst",
@@ -287,6 +315,7 @@ export const profileEs = {
       demoUrl: undefined,
       url: "https://github.com/xavi14martinez/specfirst",
       status: "Proyecto personal",
+      npmUrl: undefined,
     },
     {
       name: "Sistema de autenticación SSO",
@@ -305,6 +334,7 @@ export const profileEs = {
       demoUrl: undefined,
       url: "https://github.com/xavi14martinez/SSO",
       status: "Proyecto académico",
+      npmUrl: undefined,
     },
     {
       name: "Portfolio Web",
@@ -327,6 +357,7 @@ export const profileEs = {
       demoUrl: "https://cv.javiermartinez.workers.dev/",
       url: "https://github.com/xavi14martinez/cv_web",
       status: "Proyecto personal",
+      npmUrl: undefined,
     },
   ],
   leadership: [

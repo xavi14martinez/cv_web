@@ -63,6 +63,7 @@ export type Copy = {
     demo: string;
     previous: string;
     next: string;
+    npm: string;
   };
   contact: {
     eyebrow: string;
@@ -182,6 +183,7 @@ export const messages: Record<Locale, Copy> = {
       demo: "Ver demostración",
       previous: "Proyectos anteriores",
       next: "Proyectos siguientes",
+      npm: "Ver en npm",
     },
     contact: {
       eyebrow: "07 / CONTACTO",
@@ -305,6 +307,7 @@ export const messages: Record<Locale, Copy> = {
       demo: "Veure la demostració",
       previous: "Projectes anteriors",
       next: "Projectes següents",
+      npm: "Veure en npm",
     },
     contact: {
       eyebrow: "07 / CONTACTE",
@@ -427,6 +430,7 @@ export const messages: Record<Locale, Copy> = {
       demo: "View demo",
       previous: "Previous projects",
       next: "Next projects",
+      npm: "View on npm",
     },
     contact: {
       eyebrow: "07 / CONTACT",

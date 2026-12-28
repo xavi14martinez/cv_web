@@ -4,6 +4,9 @@ import { useI18n } from "../../i18n/useI18n";
 import SectionTitle from "../SectionTitle/SectionTitle";
 import styles from "./Projects.module.css";
 
+/**
+ * Renders the projects section with a navigable project carousel.
+ */
 export default function Projects() {
   const { profile, copy } = useI18n();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -11,6 +14,10 @@ export default function Projects() {
   const projects = profile.projects;
   const projectCount = projects.length;
 
+  /**
+   * Moves the carousel to the previous or next project.
+   * Navigation wraps around when reaching either end.
+   */
   const goToProject = useCallback(
     (direction: -1 | 1) => {
       if (projectCount <= 1) return;
@@ -22,6 +29,9 @@ export default function Projects() {
     [projectCount],
   );
 
+  /**
+   * Calculates the visual position of a project relative to the active card.
+   */
   const getPosition = (index: number) => {
     if (projectCount <= 1) return "active";
 
@@ -124,6 +134,18 @@ export default function Projects() {
                         tabIndex={isActive ? 0 : -1}
                       >
                         {copy.projects.demo} <ArrowUpRight size={16} />
+                      </a>
+                    )}
+
+                    {project.npmUrl && (
+                      <a
+                        className={styles.link}
+                        href={project.npmUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        tabIndex={isActive ? 0 : -1}
+                      >
+                        {copy.projects.npm} <ArrowUpRight size={16} />
                       </a>
                     )}
                   </div>
